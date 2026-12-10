@@ -134,3 +134,10 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Answer given:** the road page, `control-room/plans/road.html` (private page for him: the artifact titled "NJO website: the whole road"). It supersedes `mix-plan.html` and the earlier order in this file.
 - **Two questions are with him:** is this the road (yes or changes); and was the shipyard wrong in idea, in look, or both.
 - **Do nothing else until he answers.** No pictures, no scene ideas. Picture credits: 596.37 left.
+
+## Update, 11 Dec 2026, late night (one test picture beside the approved study waits for his eye)
+
+- He could not judge the road page ("I can't design by words, I must see") and feels lost about the concept.
+- **Shown to him** on the private picture page (slug `2cadf33c-2491-4d66-adee-e3a3555cac4b`): the approved chess frame, and under it one new picture as the screen would look: an old master in a ruff studies a plain pink drinks can through a magnifying glass by a window, with the word ПРОДУКТ on the dark wall (chapter III, product and innovation). Raw file outside the repo (`njo-inputs/art-raw/part3c/j.png`).
+- **Waiting for: yes, or what looks wrong.** If yes: this is the look for every next chapter, and chapter III gets its other two figures (the range, the launch) painted the same way before it is built.
+- Picture credits: about 592 left.

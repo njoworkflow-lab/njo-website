@@ -41,6 +41,17 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 - **Build of every chapter:** enter with the giant word, three figures visited with one short line each, end on one glowing thing whose light opens the next painting (lantern, laptop and moon are built).
 - **Order:** 0 Opening · I Approach · II Strategy and analytics · III Product and innovation (inventor's workshop) · IV Branding and design (painter's atelier, the vase) · V Creative and media production (court theatre, his films) · VI Digital and promotion (market square) · VII Technology and USHA (clockmaker's workshop, storm night) · VIII Diagnosis (doctor's room, the eleven symptoms) · IX Cases and clients (library) · X The world (harbour) · XI How we start (the quay; boat, yacht, liner; the reserved table). Figures in III to XI are drafts, settled one chapter at a time, in words before any picture.
 
+**His answer to the road page (same night): "I can't design by words, I must see."** And on the shipyard: "so bad, 2019 AI cheap idea and generating… what is good about scenes 1 or 2 is that maybe you can see such a thing in real… still the impact of our elements is not good… I can't understand whether we are following the voyage concept or moving in time or what we are doing. I feel lost."
+
+**What this adds to the rules (my reading, tested on one picture that waits for his eye):**
+
+- **Never ask him to judge words or a long page.** Show a picture beside an approved frame and ask one thing.
+- **"Could be seen in real":** the picture must pass as a real museum painting. Quiet natural light, restrained dark palette, human scale, a plain believable action. No epic vistas, no orange sunset glow, no cathedral-size fantasy halls, no crowds of props.
+- **Close, like the frames he actually sees.** On the site he sees the study as close frames of two or three people. A wide establishing shot with tiny figures was never what he approved.
+- **The thing of today is the hero:** large, in the middle, pink, held or used seriously (the pink chess piece in the hand). Small pink details at the edge have no impact.
+- **The concept in his words, short:** old paintings; people of the past doing NJO's work; one thing of today in pink in the middle of each. Not a trip through time, not a visible sea voyage; the captain only opens and closes the site.
+- **How the test picture was made (repeat this recipe):** two close frames of the approved study given as style references (`site/art/still-strategy-3.webp` and `-2.webp`), the words "a new painting by the same hand and in the same series", morning window light, one figure three-quarter length on the right, the left half quiet wall for the chapter word. Do not let the picture copy people or objects from the references (one variant copied the pink headphones).
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
