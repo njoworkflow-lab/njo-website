@@ -47,6 +47,6 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - Draft PR 2 "Proof scene" (branch `claude/proof-scene`, stacked on the bootstrap branch): the engine with the real painted layers and the measured typefaces. See `site/README.md`.
 - The proof scene is on a private page for the owner: https://claude.ai/artifact/Pkk6e679RmrVXmy3vtPZKt
 - New owner rules: the lead decides technical questions; picture credits are spent at the lead's judgement (`DECISIONS.md`).
-- Credits: about 22.5 of 731 spent on ten painted layers.
+- Credits: 32.5 spent on ten painted layers; 698.6 left.
 - **Waiting on the owner:** his judgement of the proof scene on his phone and laptop (look and smoothness); "merge" for PR 1.
 - **Next after his judgement:** fix what he names; one real 3D object in the proof scene; then the stack decision and the words for all twelve stops.

@@ -69,7 +69,7 @@ Method: each candidate was drawn letter by letter at the same capital height as 
 
 ## 10 Dec 2026 · Proof scene: the paintings
 
-- Ten painted layers were generated in one round (two skies, far clouds, waves, the fish captain in his boat, a balloon, three figures, a ribbon) from NJO's own brand illustrations as references, and all ten were accepted on the first pass. Cost: about 22.5 credits of 731.
+- Ten painted layers were generated in one round (two skies, far clouds, waves, the fish captain in his boat, a balloon, three figures, a ribbon) from NJO's own brand illustrations as references, and all ten were accepted on the first pass. Cost: 32.5 credits by the account balance (731.1 before, 698.6 after).
 - Judged by eye on a contact sheet for manner, NJO's characters and clean edges. The `njo-art-judge` script was not run on them.
 - The raw files stay outside the repo; `site/art/` holds the cut and compressed layers.
 - The light burst of the melt is tied to a point on a painted layer (the captain's lantern), so it stays on the flame at every screen size.
