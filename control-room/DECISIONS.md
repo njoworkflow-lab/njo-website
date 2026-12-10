@@ -156,3 +156,6 @@ Round five as built:
 
 **Open, for the owner (asked 10 Dec):** the direction of the next chapters. Lead's proposal: one voyage. Each chapter is a port on the captain's road, each a grand oil painting of another world and hour, with people of that time at work and today's tools in NJO Pink; his four ideas fit it as chapters.
 
+
+- 2026-12-10 · **The visible idea: a world inside every thing; the journey is the hidden layer** (owner) · he chose it over the gallery option · each scene is found inside an object of the one before; the captain hides in every world; the end pulls back out to the sea.
+- 2026-12-10 · **Work one part at a time, each tied to the reference and to the sources** (owner) · for every part, in this order: (1) re-study the matching part of the reference: its scene idea, its formation, its motion (`control-room/plans/reference-study.md`, and the live reference again); (2) list the slides of `sources/` this part must carry; (3) name the object and the world inside it, and what is added beyond the reference; (4) one still for the owner's eye; (5) build; (6) check against the reference and against `sources/`; only then the next part. Style, method and formation come from the reference; no picture, text or composition of it is copied.
