@@ -52,6 +52,11 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 - **The concept in his words, short:** old paintings; people of the past doing NJO's work; one thing of today in pink in the middle of each. Not a trip through time, not a visible sea voyage; the captain only opens and closes the site.
 - **How the test picture was made (repeat this recipe):** two close frames of the approved study given as style references (`site/art/still-strategy-3.webp` and `-2.webp`), the words "a new painting by the same hand and in the same series", morning window light, one figure three-quarter length on the right, the left half quiet wall for the chapter word. Do not let the picture copy people or objects from the references (one variant copied the pink headphones).
 
+**His verdict on the test picture (old master with the pink can, morning window): "as a concept it's not bad."** Two faults, both mine to catch before he sees a picture:
+
+- **"The angle is not nice and the table angle is wrong… you must have the skills to judge the generated thing, not take it; review and critique first, for all the next things."** From now on every picture goes through `.claude/skills/njo-art-judge` (its sheet, the 100% look, and the blind check by a fresh helper) before he sees it. A picture with a known defect is fixed or repainted, never shown with an apology.
+- **"In the scene before we are at night, so how do we have morning light in the next scene?"** The light moves forward through the site and never jumps: 0 sunset · I sunset in the hall · II night in the study · III deep night, candle and moon · then first light, morning and day, one step per chapter. Decide each chapter's hour before painting it.
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
