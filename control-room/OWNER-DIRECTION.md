@@ -2,6 +2,21 @@
 
 Written 11 Dec 2026 from the owner's own words. If anything else in the repo disagrees with this file, this file wins until the owner says otherwise. Update it whenever he changes direction.
 
+## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
+
+**What happened.** After the mix plan I put the reference's frame on the page (a chapter list, pills, and paper sheets under the hall and the study filled with text taken from the decks) and showed stills of a lone painter at a canvas. His verdict, word for word: "this is just a chaos… the added content is very forced in design and so bad… we said we will not do this and we will make the whole website as one solid story line and really what you did is you just copied the content from the PDFs and added them… the images are really so bad and very fiction and without any meaning… we had a good path and I told you it's really perfect what we did in scene 1 and 2… I think you got lost… let's continue how we thought our ideas and crazy scenes and elements, how we did in the first two scenes… like that it's just chaos and a very cheap version." All of it was taken off the same hour; the preview is back to the approved version.
+
+**The method of scenes 1 and 2 (the only approved way to build a part):**
+
+1. **The scene is the content.** One real old-world place in rich oil. In it, a few figures or things, and each one stands for one piece of NJO's content (the hall: three statues = business, creative, technology; the study: three groups = research, strategy, analytics).
+2. **The camera visits each in turn**, and one short line, rewritten for the scene, is painted beside it. Never a pasted block of deck text, never a list, never a sheet, card grid or table.
+3. **Every modern object means something** and appears once on the whole site. A figure with nothing to say (a painter at a canvas) is decoration and was rejected as "without any meaning".
+4. **Crazy and witty, from NJO's own world first:** the fish captain, the statues, the vase, the flamingo, the rook, the paper boat, and the jokes and metaphors of the decks themselves (`sources/notes/`, `brand/visual-world.md`): the catch of the day, the boarding pass, the prescription form, Pandora's box, the labyrinth, Atlas with a disco ball.
+5. **One solid story line:** no interface furniture breaking it. No chapter list, no sheets, no rows of buttons. (His earlier "Yes, bring them back" on the plan page is withdrawn by this verdict.)
+6. **Closeness to the reference** now means its quality, its hero paintings, its giant words, its motion and its melts. It does not mean its sheets, cards or menus.
+7. **Coverage** is reached by turning each page of `sources/` into a figure, a thing, a visit or a whole scene, part by part, and checking the content map. Not by pouring the decks onto the page.
+8. **Before building a part:** one still for his eye. Before painting a still: write down what each figure or thing in it stands for. If one stands for nothing, take it out.
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
@@ -37,7 +52,7 @@ No shade under text; text is part of the composition · no handwritten face and 
 
 **Helpers and cost (owner, 11 Dec 2026):** the strongest model is for design work only: scenes, art direction, the stage. Every helper started for reading, inventories, studies, checks or mechanical edits is given a cheaper model **by name** when it is started; a helper started without a named model takes the session's model, which is the mistake made on 11 Dec. Route each task with `njo-route` before delegating.
 
-**Answered (11 Dec 2026):** the chapter list, the small buttons and the rising sheets come back, as in the reference. This replaces his earlier "no buttons at all" and "no reading sheets".
+**The chapter list, small buttons and rising sheets:** he said yes on the plan page, saw them built, and rejected them the same day (section 0). They are off. Do not bring them back unless he asks in his own words.
 
 **Modern objects in the scenes (11 Dec 2026, on the first stills of part III):** "that scene is not following the same vibe of the first two approved scenes, it's totally fictitious" (it was set on the Moon) and "if we keep repeating the headphones it will look like a website selling headphones; we have a lot of other elements, or we can even create". So: (1) every scene is a real, believable old-world place in the manner of the hall and the study, never science fiction; (2) no modern object is used twice across the site: headphones are used up (the technology statue, the researcher), so are the pink trainers, the pink laptop, the pink chess piece and the pink balloon; (3) take new objects from NJO's own world (`brand/visual-world.md`, the decks) or invent them.
 

@@ -1,6 +1,6 @@
 /* NJO proof scene: the brand's own lettering (brand/visual-world.md, section 2) painted inside the scenes.
    The page in screen heights: opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2210
-   (the same numbers as in js/scenes.js). The sheets of paper are not counted: the story waits while one passes. */
+   (the same numbers as in js/scenes.js). */
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -11,7 +11,7 @@
 @font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --blush: #FFE4E8; --sheet: #E7E4D8; --card: #D8D4C5;
+  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --blush: #FFE4E8;
   --display: "Oswald", "Arial Narrow", Arial, sans-serif;
   --text: "Manrope", Arial, sans-serif;
   /* the colour of the lettering: a light pink taken from the paintings, never black; --mark is the small square of an eyebrow */
@@ -25,8 +25,7 @@ html { background: var(--ink); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--blush); font-family: var(--text); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-p, h1, h2, h3, ol, ul, dl, dd { margin: 0; }
-ol, ul { padding: 0; list-style: none; }
+p, h1, h2 { margin: 0; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 50; }
 .skip:focus { left: 8px; }
@@ -45,30 +44,14 @@ ol, ul { padding: 0; list-style: none; }
 .is-ready .veil { opacity: 0; visibility: hidden; }
 @keyframes breathe { 50% { opacity: .35; } }
 
-/* the frame that stays on screen: the mark and the name at the top left, the language at the top right,
-   the list of chapters at the bottom left. Over a sheet of paper it turns to ink. */
-.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; padding: 14px clamp(14px, 1.2vw, 22px); font: 600 12px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blush); transition: color .25s ease; }
-.bar .logo img { width: 38px; height: auto; transition: filter .25s ease; }
+/* top bar: the mark, where you are, the language. Nothing else. */
+.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 2vw, 30px); font: 500 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blush); }
+.bar .logo img { width: 40px; height: auto; }
 .bar .grow { flex: 1; }
-.pill { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 99px; padding: 9px 14px 8px; cursor: pointer; }
-.menu { display: none; }
-.lang { display: flex; border: 1px solid currentColor; border-radius: 99px; padding: 2px; }
-.lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; border-radius: 99px; padding: 8px 12px 7px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--blush); color: var(--ink); }
-.lang button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.edition { position: fixed; z-index: 30; top: 66px; left: clamp(14px, 1.2vw, 22px); font: 700 17px/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; color: var(--blush); transition: color .25s ease; }
-.chapters { position: fixed; z-index: 30; left: clamp(14px, 1.2vw, 22px); bottom: 22px; width: 200px; color: var(--blush); transition: color .25s ease; }
-.chapters li > * { display: flex; align-items: baseline; gap: 6px; font: 700 17px/1.1 var(--display); letter-spacing: .015em; text-transform: uppercase; text-decoration: none; }
-.chapters li > *::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted transparent; transform: translateY(-3px); }
-.chapters i { order: 2; font: 500 11px/1 var(--text); font-style: normal; letter-spacing: .04em; opacity: .7; min-width: 22px; text-align: center; }
-.chapters .soon { opacity: .5; }
-.chapters a:hover > span { text-decoration: underline; text-underline-offset: 3px; }
-.chapters a[aria-current="true"]::after { border-bottom-color: currentColor; }
-.chapters a[aria-current="true"] i { opacity: 1; color: var(--pink); font-weight: 700; }
-.legal { font: 500 11px/1.35 var(--text); margin-top: 22px; opacity: .8; }
-.bar-on-sheet .bar, .name-on-sheet .edition, .list-on-sheet .chapters { color: var(--ink); }
-.bar-on-sheet .bar .logo img { filter: invert(1); }
-.bar-on-sheet .lang button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.lang { display: flex; gap: 16px; }
+.lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 10px 0 8px; cursor: pointer; opacity: .6; border-bottom: 1px solid transparent; }
+.lang button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
+.lang button:hover { opacity: 1; }
 
 main { position: relative; z-index: 1; overflow-x: clip; }
 .scene { position: relative; }
@@ -124,105 +107,12 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #strategy .s-three { --top: 30vh; --left: 13vw; --w: 28vw; }
 .s-end { --top: 16vh; --left: 8vw; --w: 30vw; }
 
-/* a sheet of paper rises over the painting and is read like a page; the scene under it waits (js/main.js).
-   Its text starts a fifth of the way in, as the titles do; the list of chapters stays in the margin. */
-/* the colour is given as a picture on purpose: a plain opaque box over the painting makes some browsers stop
-   drawing part of the painting next to it */
-.sheet { position: relative; z-index: 2; background: linear-gradient(var(--sheet), var(--sheet)); color: var(--ink); padding: 8vw 4vw 11vw 20vw; }
-.sheet.torn::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: max(20px, 2.2vw); background: var(--sheet); clip-path: polygon(0.00% 47%, 0.67% 57%, 1.33% 51%, 2.00% 31%, 2.67% 6%, 3.33% 21%, 4.00% 8%, 4.67% 28%, 5.33% 24%, 6.00% 4%, 6.67% 4%, 7.33% 4%, 8.00% 18%, 8.67% 21%, 9.33% 16%, 10.00% 4%, 10.67% 12%, 11.33% 4%, 12.00% 4%, 12.67% 17%, 13.33% 6%, 14.00% 7%, 14.67% 17%, 15.33% 32%, 16.00% 43%, 16.67% 55%, 17.33% 67%, 18.00% 84%, 18.67% 92%, 19.33% 96%, 20.00% 96%, 20.67% 95%, 21.33% 76%, 22.00% 82%, 22.67% 96%, 23.33% 91%, 24.00% 70%, 24.67% 22%, 25.33% 34%, 26.00% 23%, 26.67% 35%, 27.33% 37%, 28.00% 51%, 28.67% 41%, 29.33% 35%, 30.00% 55%, 30.67% 41%, 31.33% 29%, 32.00% 33%, 32.67% 12%, 33.33% 6%, 34.00% 26%, 34.67% 26%, 35.33% 65%, 36.00% 77%, 36.67% 90%, 37.33% 96%, 38.00% 54%, 38.67% 39%, 39.33% 4%, 40.00% 4%, 40.67% 4%, 41.33% 9%, 42.00% 4%, 42.67% 4%, 43.33% 19%, 44.00% 18%, 44.67% 4%, 45.33% 4%, 46.00% 38%, 46.67% 40%, 47.33% 44%, 48.00% 65%, 48.67% 73%, 49.33% 67%, 50.00% 79%, 50.67% 92%, 51.33% 79%, 52.00% 96%, 52.67% 96%, 53.33% 96%, 54.00% 96%, 54.67% 59%, 55.33% 48%, 56.00% 68%, 56.67% 87%, 57.33% 96%, 58.00% 84%, 58.67% 70%, 59.33% 76%, 60.00% 91%, 60.67% 96%, 61.33% 78%, 62.00% 96%, 62.67% 96%, 63.33% 82%, 64.00% 74%, 64.67% 95%, 65.33% 91%, 66.00% 96%, 66.67% 80%, 67.33% 96%, 68.00% 80%, 68.67% 96%, 69.33% 89%, 70.00% 96%, 70.67% 96%, 71.33% 96%, 72.00% 96%, 72.67% 83%, 73.33% 74%, 74.00% 78%, 74.67% 74%, 75.33% 92%, 76.00% 91%, 76.67% 96%, 77.33% 96%, 78.00% 96%, 78.67% 75%, 79.33% 84%, 80.00% 69%, 80.67% 79%, 81.33% 71%, 82.00% 74%, 82.67% 57%, 83.33% 45%, 84.00% 57%, 84.67% 60%, 85.33% 78%, 86.00% 83%, 86.67% 84%, 87.33% 82%, 88.00% 81%, 88.67% 90%, 89.33% 96%, 90.00% 96%, 90.67% 96%, 91.33% 79%, 92.00% 61%, 92.67% 42%, 93.33% 54%, 94.00% 39%, 94.67% 46%, 95.33% 63%, 96.00% 51%, 96.67% 46%, 97.33% 68%, 98.00% 53%, 98.67% 53%, 99.33% 40%, 100.00% 54%, 100% 101%, 0 101%); }
-.sheet .eyebrow { color: var(--ink); }
-.sheet .pk { color: var(--pink); }
-.sh-block + .sh-block { margin-top: 10vw; }
-.sh-title { font: 700 4.7vw/.98 var(--display); text-transform: uppercase; letter-spacing: -.006em; max-width: 15em; text-wrap: balance; }
-.sh-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 30vw)); gap: 3vw; margin-top: 2.6vw; }
-.sh-text { font: 500 max(15px, 1.22vw)/1.5 var(--text); }
-.sh-text.strong { font: 600 max(18px, 1.75vw)/1.16 var(--display); text-transform: uppercase; letter-spacing: .004em; }
-.cards { display: grid; gap: 1vw; margin-top: 4.2vw; }
-.c4 { grid-template-columns: repeat(4, 1fr); }
-.c3 { grid-template-columns: repeat(3, 1fr); }
-.cards li { position: relative; background: var(--card); padding: 1.5vw 1.5vw 1.7vw; min-height: 13.5vw; display: flex; flex-direction: column; gap: .9vw; overflow: hidden; }
-.cards b { font: 700 max(12px, .95vw)/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
-.cards p { font: 700 max(17px, 1.62vw)/1.06 var(--display); text-transform: uppercase; margin-top: auto; text-wrap: balance; }
-.cards small { font: 500 max(13px, 1vw)/1.42 var(--text); }
-.cards.plain li { min-height: 0; background: none; border-top: 1px solid rgba(20,17,15,.35); padding: 1.2vw 0 .8vw; }
-.cards.plain p { margin-top: 0; }
-/* three worlds: each statue of the hall, close, on the dark of its painting */
-.worlds li { background: var(--ink); color: var(--blush); min-height: 31vw; justify-content: flex-end; }
-.worlds img { position: absolute; top: 5%; left: 50%; width: auto; height: 150%; max-width: none; transform: translateX(-50%); }
-.worlds li::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(rgba(20,17,15,0), rgba(20,17,15,.94) 62%); }
-.worlds b, .worlds p { position: relative; z-index: 1; }
-.worlds b { color: var(--blush); }
-.worlds p { font: 500 max(14px, 1.08vw)/1.42 var(--text); text-transform: none; margin-top: 0; }
-/* the numbers: each with what it counts under it */
-.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; margin-top: 4.2vw; }
-.nums div { border-top: 1px solid rgba(20,17,15,.35); padding: 1.1vw 0 1.6vw; }
-.nums dt { font: 700 5.3vw/.9 var(--display); letter-spacing: -.01em; white-space: nowrap; }
-.nums dt small { font-size: .46em; letter-spacing: 0; margin-left: .12em; }
-.nums dd { font: 500 max(13px, 1.02vw)/1.35 var(--text); margin-top: .8vw; max-width: 22ch; }
-.nums .hot { grid-row: span 2; background: var(--pink); color: #fff; border: 0; padding: 1.5vw; display: flex; flex-direction: column; justify-content: flex-end; }
-.nums .hot dt { font-size: 8.6vw; }
-.nums .hot dd { font: 700 max(17px, 1.62vw)/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
-.offices { margin-top: 2.4vw; font: 500 max(14px, 1.1vw)/1.5 var(--text); }
-.offices b { font: 700 max(12px, .95vw)/1 var(--display); letter-spacing: .2em; text-transform: uppercase; margin-right: 1.2em; }
-.sh-foot { margin-top: 1.6vw; font: 500 max(11px, .82vw)/1.5 var(--text); max-width: 78ch; opacity: .78; }
-/* the owners' symptoms: what was said, the diagnosis, the prescription */
-.rx { columns: 2; column-gap: 3vw; margin-top: 4.2vw; }
-.rx li { break-inside: avoid; display: grid; grid-template-columns: 3.2vw 1fr; column-gap: .4vw; row-gap: .55vw; border-top: 1px solid rgba(20,17,15,.35); padding: 1.15vw 0 1.5vw; }
-.rx b { grid-row: span 3; font: 700 max(13px, 1.05vw)/1.3 var(--display); letter-spacing: .08em; color: var(--pink); }
-.rx q { font: 700 max(16px, 1.42vw)/1.1 var(--display); text-transform: uppercase; quotes: "«" "»"; text-wrap: pretty; }
-:lang(en) .rx q { quotes: "“" "”"; }
-.rx p { font: 500 max(13px, 1vw)/1.42 var(--text); }
-.rx i { font: 700 max(10px, .78vw)/1 var(--display); font-style: normal; letter-spacing: .16em; text-transform: uppercase; margin-right: .5em; opacity: .62; }
-.cure { margin-top: 3vw; background: var(--pink); color: #fff; padding: 1.7vw 2vw; display: flex; gap: 1.6vw; align-items: baseline; font: 600 max(17px, 1.75vw)/1.16 var(--display); text-transform: uppercase; }
-.cure b { font: 700 2.6vw/1 var(--display); }
-
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   /* sizes follow the width of the screen, but never grow past what its height can hold */
   :root { --head: min(7.6vw, 4.3vh); --lead: min(5vw, 2.9vh); --eyebrow: 12px; --gap: 12px; --foot: 12px; }
-  .bar { gap: 10px; padding: 12px 16px; font-size: 11px; }
+  .bar { gap: 14px; padding: 12px 16px; font-size: 12px; }
+  .bar .marker { display: none; }
   .bar .logo img { width: 34px; }
-  .edition { display: none; }
-  /* on a phone the list of chapters is behind a small button that says where you are */
-  .menu { display: block; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .chapters { inset: 0; width: auto; z-index: 29; background: var(--ink); color: var(--blush); padding: 92px 24px 24px; display: none; flex-direction: column; justify-content: space-between; overflow: auto; }
-  .bar-on-sheet .bar { background: var(--sheet); }
-  .menu-open .bar { background: none; }
-  .menu-open .chapters { display: flex; }
-  .menu-open .bar { color: var(--blush); }
-  .menu-open .bar .logo img { filter: none; }
-  .menu-open .lang button[aria-pressed="true"] { background: var(--blush); color: var(--ink); }
-  .chapters li > * { font-size: min(8.4vw, 5.4vh); line-height: 1.16; }
-  .chapters i { font-size: 13px; min-width: 34px; }
-  .list-on-sheet .chapters { color: var(--blush); }
-  .sheet { padding: 64px 20px 96px; }
-  .sh-block + .sh-block { margin-top: 84px; }
-  .sh-title { font-size: min(10.4vw, 52px); }
-  .sh-cols { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
-  .sh-text.strong { font-size: 21px; }
-  .cards, .nums, .rx { margin-top: 34px; }
-  .cards { gap: 10px; }
-  .c4 { grid-template-columns: 1fr 1fr; }
-  .c3 { grid-template-columns: 1fr; }
-  .cards li { padding: 16px; min-height: 150px; gap: 10px; }
-  .c3 li { min-height: 0; }
-  .c3 p { margin-top: 6px; }
-  .cards p { font-size: 19px; }
-  .cards.plain li { padding: 14px 0 8px; }
-  .worlds li { min-height: 88vw; }
-  .nums { grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .nums div { padding: 12px 0 18px; }
-  .nums dt { font-size: min(13vw, 62px); }
-  .nums dd { margin-top: 8px; }
-  .nums .hot { grid-column: span 2; grid-row: auto; padding: 16px; margin-bottom: 14px; }
-  .nums .hot dt { font-size: min(27vw, 130px); }
-  .offices { margin-top: 22px; }
-  .offices b { display: block; margin-bottom: 8px; }
-  .sh-foot { margin-top: 16px; }
-  .rx { columns: 1; }
-  .rx li { grid-template-columns: 38px 1fr; row-gap: 7px; padding: 14px 0 18px; }
-  .rx q { font-size: 18px; }
-  .cure { margin-top: 28px; padding: 18px; gap: 14px; font-size: 19px; }
-  .cure b { font-size: 30px; }
   .scene .say, #approach .say, #strategy .say { --top: 11vh; --left: 20px; --w: min(100vw - 40px, 46vh); }
   .scene .s-title { --top: 12vh; --left: max(7vw, 50vw - 26vh); --w: min(86vw, 52vh); }
   .scene .s-cap { --top: 12vh; }
@@ -232,5 +122,5 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
-  #stage, #stills, #stills img, .veil, .bar, .edition, .chapters { transition: none; }
+  #stage, #stills, #stills img, .veil { transition: none; }
 }
