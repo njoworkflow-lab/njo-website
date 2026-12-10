@@ -83,12 +83,12 @@ Every slide carries a section tag ("NN // …") and a running label top right ("
 | 10 | Our projects (a map) | "7 countries. 3 continents. One team." "NJO's representative offices are in Russia, Georgia, Egypt, UAE, Saudi Arabia, Qatar and Togo. We know local markets from inside and help brands grow at home and in new markets." Handwritten: "every project is a separate adventure" | Pink world map with routes from Egypt to the other six countries; a fish head | geography, number | chapter: offices (the age-of-sail harbour) | needs source (7 offices; what "representative office" means in each country) |
 | 11 | Case · Egypt: Abu Auf | "From a local brand to an international FMCG business." 70%+ market-share growth after rebranding · 64% average annual revenue growth over 2 years · 400+ stores by the end of 2025. About: Egyptian producer of coffee, nuts, snacks and food, founded in 2010; grew into a large retail chain. NJO: comprehensive rebranding: logo, corporate style, packaging, store design, visual communications in social media. Note: "This is only part of the results. All figures are in the 'Cases' presentation." | Store photo; Abu Auf logo | case, client name, number | door page: case library (Abu Auf) | needs client approval; needs source |
 | 12 | Case · Egypt: Fresh Food Market and Metro Hyper | Retail brands of Mansour Group. 229 stores (the group's chain in Egypt) · 40 Metro Markets supermarkets · 5 Fresh Food Market stores · 150K+ outlets in distribution. About: Mansour Group, one of the largest private business groups in the Middle East, revenue over $7.5bn; Metro Markets since 1998, Fresh Food Market since 2014. NJO: market and audience research, brand concepts, packaging, marketing communications, promotion of the retail formats | Store interior with a "SUSHI" sign; Metro and Fresh Food Market logos | case, client name, number | door page: case library (Mansour Group retail) | needs client approval; needs source (all figures are the client's scale, not NJO's result: say so); confirm (no result of NJO's work is given) |
-| 13 | Case · Qatar: Q-Shirt | "When a T-shirt becomes part of the journey." "FIFA chose Q-Shirt as an official fan product." 8 stadiums (the championship map on the shirt) · GPS (a personal map of the fan's journey). About: a technological fan T-shirt for the football World Cup 2022 in Qatar: 8 stadiums, 32 teams. NJO: the Q-Shirt concept, the shirt design, a digital function with GPS: visited places light up on the shirt and form a map | Maroon shirt with a map; phone screen ("Q-SHIRT, Al-Janob Stadium, Congratulations…, Get your gift"); the World Cup Qatar 2022 emblem | case, client name, product innovation, number | door page: case library (Q-Shirt) | needs client approval; needs source ("chosen by FIFA as an official fan product": written proof; use of the tournament emblem needs the rights holder's permission); confirm (who the client was) |
+| 13 | Case · Qatar: Q-Shirt | "When a T-shirt becomes part of the journey." "FIFA chose Q-Shirt as an official fan product." 8 stadiums (the championship map on the shirt) · GPS (a personal map of the fan's journey). About: a technological fan T-shirt for the football World Cup 2022 in Qatar: 8 stadiums, 32 teams. NJO: the Q-Shirt concept, the shirt design, a digital function with GPS: visited places light up on the shirt and form a map | Maroon shirt with a map; phone screen ("Q-SHIRT, Al-Janob Stadium, Congratulations…, Get your gift"); the World Cup Qatar 2022 emblem | case, client name, number | door page: case library (Q-Shirt) | needs client approval; needs source ("chosen by FIFA as an official fan product": written proof; use of the tournament emblem needs the rights holder's permission); confirm (who the client was) |
 | 14 | Case · Georgia: Visit Georgia | "Discovering Georgia anew." "1M+ additional tourists came to Georgia in the campaign's first year." About: Georgia's Ministry of Tourism set the goal of showing the country as one of the best travel destinations. NJO: an international marketing campaign, promotion as a destination, strengthening the country's image, attracting tourists | Watercolour city panel; two photos captioned Tbilisi and Old Town; Georgia logo | case, client name, number | door page: case library (Visit Georgia) | needs client approval (a state body); needs source (1M+ and its link to the campaign) |
 | 15 | International projects | "Projects of international scale." Qatar Charity (communication campaigns and digital content for one of Qatar's largest charities) · UN (communications and creative materials for UN initiatives: protection of women and countering violence) · Qatar's Ministry of Interior and Customs (rebranding of the General Authority of Customs and of the Ministry of Interior: identity and communications). Note: "only a small part; figures and results are in the 'Cases' presentation" | Three watercolour images (hands, a woman's face, a falcon) with the four logos | case, client name | door page: case library (public sector and international projects) | needs client approval (state bodies and the UN have strict rules on the use of their names and emblems); confirm (the cases deck holds no figures for these projects) |
 | 16 | NJO in Russia | "Global view. Russian tasks. Real products." "NJO in Russia: since 2025." "The Russian market is a separate adventure. You need to understand how business works and what matters to the buyer." **VanSlad** (confectionery; one of the largest confectionery makers of the Volga region: 20+ years, 500+ products, deliveries to 80+ Russian regions and 11 countries; NJO: positioning of new products, promotion concepts, packaging design, advertising scripts, communication campaigns) · **Rodanika** [Роданика] (drinks: natural kvass, mors and lemonades; 12 years; products in 25,000 outlets; NJO: product-portfolio architecture, functional drinks and new lines, positioning, packaging, advertising) · **Aironic** (technology and wellness; developer of innovative breathing trainers, Skolkovo resident, prize-winner of the HealthNet BRICS Hub accelerator; NJO: international positioning strategy and entry to the Middle East, product and packaging redesign, development strategy) · **Axefeel** (fashion and sportswear; premium technical clothing, functional materials, UPF 50+; NJO: advertising concepts, visual solutions, digital communications) | Four client cards with product pictures | case, client name, geography, number | chapter or door page: NJO in Russia (four Russian clients) | needs client approval (all four); needs source (the clients' own facts) |
 | 17 | Our clients 1/2 | "Brands and corporations trust us." Note: "Secret of the catch: we don't keep clients on a hook; they stay themselves." Logos read (about 68): Egypt Post · Ministry of Interior (State of Qatar) · Qatar Charity · General Authority of Customs · Netflix · one Arabic lion emblem (unreadable) · VisitGeorgia · WE · Premedion · Al-Wakil Hospital · Andalusia Hospitals · Orouba Misr Developments · Project (real-estate investment) · Elbadrawy · Saudi Egyptian Developers · Louvre (subtitle unreadable) · Route-X · Yots · Body Evolution · Clever Fit · i-motion EMS · 20M · 20 Fit EMS Studio · AQ8 · Bfit · Fitness Gate · Easy Fit · SmartFit · Celéna · Perfect (eyewear) · Sharq Capital · Eden on the Bay · S.O.S Planet Wide Hackathon · Crypto Chicks · Glaucoma Care Center · Alo · Asya trading · Cairopolitan · Kandeel · WD-40 · FOGG · Bison · Epobond · Q-Madic · P.I.T. · Crystal · Motor Extreme · Motor Extreme Gold · Obsession Perfumes · Sofin · ZaZo · Kidjoy · MaxTouch · Max Bond · Q-Bond · Gladiator · Wamvo · United · Dr. Mekaneka · Lycan · Maxwell · General Aromatics · 100% · Gamma Flavors & Fragrances · El Shallal · Buster · Sien · Milva | Fish on hooks; a wall of logos | client name | door page: clients (logos grouped by kind of business) | needs client approval (every logo; Netflix, state bodies and hospitals especially: what work was done is not stated anywhere); confirm (unreadable marks; some logos are product brands of one client, for example Kandeel's portfolio) |
-| 18 | Our clients 2/2 | Box "+ your logo"; handwritten: "The place is free: make a wish to our little fish". Logos read (about 66): Seal/Fix · Perfect · DAS · Eva Cosmetics · Vaxxol Dot 3 · Linour · CCT Market · Aura · Tevo Creations · KIT · Technomart · The Mechanic Expert · Kenador · EK Miss Protein · Bonanza cosmetics · Le Boudoir Blow Dry Bar · Stripsa · Gold Time · Nova · Manta Ray · Bee Fashion · Joo Joo Eyeballs · Microblading by Irina Laura · Umbrella · stylised "PAIMA" (same lettering as the Palma storefront) · Sound Mute · Noise Off · El Makhzan · Agora · United · Health Reef · Eroos Pleasure Factory · a Sahara camp logo (partly readable) · Finewood Designer Kitchens · Elite Furniture · GS Toy · Rozyaty Kids Academy · Royal Canadian School (faint) · Tomorrow Land · ABC English Center · Maths House · Egyptian American Center · QSS · Qish · Big Ben · Fun Diggers · Peko · Talk Key · Victor · Khalil Mamoon · AQT · Tales · B LED · Vash · Neura · Vera · Boha · Amany · Tiko · Boura · Elephant · Lilveu · Dr. Zo · Saneva · Alektra · GCH. About 10 more marks unreadable (Arabic or symbol only) | Goldfish; a wall of logos with one empty card | client name | door page: clients; the "+ your logo" card → a call to action | needs client approval (every logo; one is an adult brand, one is tobacco-related: decide whether they fit the site); confirm (PAIMA/Palma, Boura, Royal Canadian School, the Sahara camp name, about 10 unreadable marks) |
+| 18 | Our clients 2/2 | Box "+ your logo"; handwritten: "The place is free: make a wish to our little fish". Logos read (about 66): Seal/Fix · Perfect · DAS · Eva Cosmetics · Vaxxol Dot 3 · Linour · CCT Market · Aura · Tevo Creations · KIT · Technomart · The Mechanic Expert · Kenador · EK Miss Protein · Bonanza cosmetics · Le Boudoir Blow Dry Bar · Stripsa · Gold Time · Nova · Manta Ray · Bee Fashion · Joo Joo Eyeballs · Microblading by Irina Laura · Umbrella · stylised "PAIMA" (same lettering as the Palma storefront) · Sound Mute · Noise Off · El Makhzan · Agora · United · Health Reef · Eroos Pleasure Factory · a Sahara camp logo (partly readable) · Finewood Designer Kitchens · Elite Furniture · GS Toy · Rozyaty Kids Academy · Royal Canadian School (faint) · Tomorrow Land · ABC English Center · Maths House · Egyptian American Center · QSS · Qish · Big Ben · Fun Diggers · Peko · Talk Key · Victor · Khalil Mamoon · AQT · Tales · B LED · Vash · Neura · Vera · Boha · Amany · Tiko · Boura · Elephant · Lilveu · Dr. Zo · Saneva · Alektra · GCH. About 10 more marks unreadable (Arabic or symbol only) | Goldfish; a wall of logos with one empty card | client name | door page: clients; the "+ your logo" card → a call to action | needs client approval (every logo; one is an adult brand by its name: decide whether it fits the site); confirm (PAIMA/Palma, Boura, Royal Canadian School, the Sahara camp name, about 10 unreadable marks) |
 | 19 | What the business gets | "New opportunities without starting from zero." "We don't ask the business to fit the agency. We build the solution for the business." 01 a business approach instead of marketing for marketing's sake · 02 business, technology and creative in one team · 03 strengthening your team or a turnkey direction, with responsibility for the result · 04 international experience plus understanding of the Russian market · 05 flexibility without extra obligations (from one task to brand development, set by goals, deadlines and budget). Speech plaque: "Psst, I'm USHA. I'll show what comes next" | Fish captain against an orange sun; the USHA blob mascot | approach, offer/format, product (USHA) | chapter: what the business gets (five points), leading into the USHA chapter | none |
 | 20 | Own product: USHA by NJO | "The future of marketing won't arrive one day. We are already working on it." "We not only use technology in client projects; we create our own products that change the approach to managing marketing." "USHA by NJO: a digital marketing-management system", "our own technological development joining artificial intelligence, business analytics and marketing expertise". "From data to decisions. From decisions to actions." USHA helps a business: 01 analyse the market, competitors and marketplaces · 02 develop marketing strategies and action plans · 03 create content and manage digital communications · 04 automate work processes · 05 get analytics and recommendations through one interface. Link: usha.one | The "usha" wordmark; a white blob mascot with two eyes | product (USHA) | chapter: USHA (the present-day chapter before "the unknown") | confirm (launch status: live product or in development; what may be claimed; whether USHA has its own brand rules) |
 | 21 | Contacts | "Every business has a next big story. Let's start with yours." "The first step is getting acquainted. Then the most interesting part begins." WhatsApp +7 927 882 83 27 · Telegram @njo_manager · e-mail darina@njobusinesssolutions.com · site njobusinesssolutions.com. Note: "The carrier pigeon is at its post. But Telegram is faster." | Egyptian dovecote tower, pigeon, orange sun | contact | footer or contact | confirm (which contact details go on the site; these are the Russia contacts only) |
@@ -122,3 +122,219 @@ The same story as the company deck, retold through 20 Greek myths. Each slide ha
 | 19 | Myth 19: the Delphic Oracle (USHA by NJO) | Same text as company page 20; the five functions are labelled α–ε as "five prophecies"; button "Ask the oracle · more: www.usha.one"; stamp "prophecies with figures". Jokes: "the Pythia answered in riddles. USHA answers with figures and the next step"; dialog: "Pythia: 2500 years of experience. USHA: 24/7." One handwritten line is partly covered ("…demand will shift north…") | The Pythia on a tripod; the USHA blob in smoke; Diogenes in a barrel | myth, product (USHA) | chapter: USHA + odd insert: myth | confirm (covered line; product status) |
 | 20 | Myth 20: the Lighthouse of Pharos (contacts) | "Every business has a next big story. Let's start with yours." "Perhaps a product not yet on the market. A new image of a familiar brand. An advertising idea that changes the audience's perception. Or a direction nobody had time for." "We don't know what your next step will be. But we know how to help find it." "Tell us about your task. We will get to know your business and discuss preparing a free strategy draft and a demonstration creative concept, so you can judge NJO's approach before a contract." Site · Telegram @njo_manager · e-mail darina@njobusinesssolutions.com · WhatsApp +7 927 882 83 27. Sign-off: "Business is an adventure. Let's continue it together. NJO Business Solutions, Russia". Jokes: "the lighthouse of Alexandria shone for 1500 years. We since 2016, but brighter"; "Ariadne's thread has ended. Next: you" | A lighthouse with a pink beam | myth, contact, offer/format | footer or contact (the fullest closing text of the three decks); "the unknown" final chapter | confirm (which contact details go on the site) |
 
+---
+
+## 5. Brand book: `brand-book-v1.pdf` (22 pages, English)
+
+| Page | Title | What it defines | Affects site content or only the look | Suggested place on the site | Flags |
+|---|---|---|---|---|---|
+| 1 | Cover: "Brand Kit · Version 1.0 · November 2026" | Lists what the kit holds: logo, colours, typography, illustrations, vectors, layouts, social formats, production techniques, step-by-step instructions | Look only | not for the site | none |
+| 2 | The package, folder by folder | 00 start here · 01 logo · 02 fonts (Oswald, Manrope, Denistina) · 03 colours · 04 illustrations (41 cut-outs in 4 families + 15 die-cut stickers) · 05 graphic elements · 06 vectors · 07 client logos ("19 client logos used in cases") · 08 templates (cases deck, B2B deck, social sizes) · 09 techniques | Look; it also points to asset folders the site needs | not for the site (it is the list of assets to collect) | confirm (which of these folders are already in `brand/kit/`; the B2B deck template is not in `sources/`) |
+| 3 | Brand essence and tone of voice | Positioning: "Not an ad agency. An agency of business solutions." An international team of strategists, analysts, designers, producers and marketers, founded in 2016; answers for sales, market share and growth, not likes and reach. Promise: one number in the report, revenue. Proof: 700+ projects · 30+ industries · 20+ countries · 7 offices · ×15–200 sales per $1 of marketing. Metaphor: business is an adventure; the fish captain is the hero. Markets: MENA and the Gulf, Africa, Georgia, Russia (since 2025). Tone: numbers first; bold and a little cheeky; plain business talk; honest (every figure has a footnote; plans are separated from results); a strict mode for B2B | **Content** (the core statements of the whole site) | chapter: opening and who we are; the tone rules govern all copy | needs source (the proof figures) |
+| 4 | Logo: one sign, two versions | Full logo (ink on paper by default; white on ink; white on pink) · mark only · pink on ink · avatar tile 1024 px | Look only | not for the site as content (header, footer, favicon) | none |
+| 5 | Logo rules | Clear space: a quarter of the mark's height. Minimum size: 120 px or 30 mm for the full logo; 32 px or 10 mm for the mark. On photos always on a solid plate. Never stretch, rotate, recolour, add effects or retype | Look only | not for the site as content | none |
+| 6 | Colour | Ink #1C1719 · NJO Pink #EF3067 · Paper #F2EEEC · Cream #F4EFEC · Card White #FAF7F5 · Blush #F7C9D4 · Deep Wine #7A1032. Proportions: Ink 50–60%, Paper/Cream 25–35%, Pink 8–12%, Blush/Card up to 5%. Text greys #CFC4C8, #B8ACB1, #8C7F85, #5A4F54 | Look only | not for the site as content | confirm (the print values for Ink differ between the brand book and the knowledge base) |
+| 7 | Typography | Oswald 500–700 in capitals for display · Manrope 400/600/800 for text · Denistina as a handwritten accent (one short note per slide; never in strict mode; never for numbers) · a type scale · minimum 24 px on slides | Look; one content rule (handwritten notes are short and never carry numbers) | not for the site as content | confirm (Denistina's licence, see page 22) |
+| 8 | Graphic language: "collage on a strict grid" | Diagonal split · eyebrow pill · status chip · pink plaque · logo card with tape · big number with an outline · link chip. The example shows "Case 01 / 10" | Look only | not for the site as content | confirm (the example says 10 cases; the cases deck has 15) |
+| 9 | Graphic elements | Stamps: "approved: route advertising → sales"; "cancelled: route 'reach for reach's sake'"; a round stamp "port of registry · Moscow · Cairo · Dubai · Doha, ×100, WD-40 · 4 years"; a round stamp "visa · into growth · 2026"; one faint white stamp unreadable. Bursts "БАЦ! ОГО! ВАУ!". Ring badges ("money · sales · market share · chain growth"). Brushes. Backgrounds: world map, route lines, water, nebula. Rules for use | Look; the stamp wordings are reusable short copy | odd insert material (stamps as small accents) | confirm (the four cities on the stamp are not the list of seven offices; one stamp unreadable); needs client approval (WD-40 on a stamp) |
+| 10 | Illustration system: "Classic meets absurd" | The meaning of each family: the fish captain = the brand hero, NJO steers · classical statues in modern clothes = timeless strategy meets today's tools · chess pieces = strategy · pigeon and tower = delivery, contacts · flamingo, goldfish, bubbles = lightness, wishes · fish on hooks = clients who stay (on average 5 years) · balloon, paper boat, map = journey, export, geography · octopus = many hands, one full-cycle team | Look, **and** it decides which object carries which content on the site | guides every chapter and door: which object opens what | needs source (average 5 years) |
+| 11 | Library A and B | A: 8 classical statues. B: 7 sepia engravings | Look only | not for the site as content (objects for scenes and doors) | none |
+| 12 | Library C and D | C: 9 pink engravings. D: 17 3D objects and props | Look only | not for the site as content (objects for scenes and doors) | none |
+| 13 | Die-cut stickers | White border, soft shadow; the recipe for making one | Look only | not for the site | none |
+| 14 | Layout: anatomy of a case slide | Canvas 1920×1080; margins; order: eyebrow and category → status chip → headline and plaque → 2–3 lines → stats → link chip; footnotes: "every figure explained"; one idea per slide | Look; two content rules (every figure explained; one idea per unit) | guides the layout of each case door page | none |
+| 15 | Two modes | Creative (the default: consumer goods, retail, consumer brands, social media, events) and Strict B2B (industry, science, biotech, government, investors: no characters, no jokes, facts separated from plans) | **Content tone** | to decide: does the site need a strict variant for B2B and public-sector visitors | confirm |
+| 16 | Formats and safe zones | Sizes for VK, Telegram, presentations, Instagram | Look only | not for the site | none |
+| 17 | In use: presentation | Thumbnails of 16 company-deck slides, apparently an earlier version (the map slide carries the headline "We like stories where nobody chooses the easiest path"; the formats slide shows paper boats S / M / L). Small text: unreadable | Visual only | not for the site | confirm (earlier version of the company deck; small text unreadable) |
+| 18 | In use: social media | A VK carousel "Who are we?" [Кто мы такие?] of 10 cards: +70% market share · ×5 · $1 → $100 · 6% in 3 years · +25% a year for 10 years · a local clothing label in 15 countries · "7 years leading the marketing of a business with $400M sales" · 1M+ tourists to Georgia · closing card "We are not about likes. We are about money." [Мы не про лайки. Мы про деньги.] with "your business is next" and @njo_manager. VK service cards with **case compilations in five groups: consumer goods and food · manufacturing and B2B · world brands in MENA · retail and fashion · public sector and tourism**. Small text: unreadable | **Content** (a ready grouping of cases by kind of business; a slogan; the eight strongest numbers) | door page: clients and case library (the five groups answer the owner's wish to group logos by kind of business); the slogan → chapter: opening or contact | needs source; needs client approval; confirm (small text unreadable) |
+| 19 | Techniques | How the illustrations, cut-outs, stickers, recolouring, the logo vector, the slides and the file compression were made; several illustration layers are machine-generated and then retouched | Look and production only | not for the site | confirm (machine-generated pictures are not exclusive property: matters for reuse on the site) |
+| 20 | Instructions | How to make a new case slide, a new social carousel, a new illustration. Copy rules inside: "headline = the result in figures"; "2–3 stats, each with a footnote" | Production; two rules guide site copy | not for the site | none |
+| 21 | Do and don't | Do: the headline is a result in numbers; footnote every figure; one accent colour. Don't: "our services" headlines; invented numbers or client quotes | **Content rules** | governs all copy | none |
+| 22 | Rights and contacts | Oswald and Manrope: open licence. Denistina: check the licence. Client logos: trademarks, only with the client's approval. Illustrations: internal assets; machine-made pieces may not be protectable by copyright. Icons: CC0. Contact: @njo_manager, njobusinesssolutions.com | **Content and legal** (approvals, licences) | footer or contact; a rights check before launch | confirm (Denistina licence; approval for each client logo) |
+
+---
+
+## 6. Knowledge base: `brand-knowledge-base.md` (21 sections)
+
+| Section | What it contains | Content for the site? |
+|---|---|---|
+| 1. Package structure | The kit's folders; "Brand book (22 pages)"; 19 client logo files | No (asset list) |
+| 2. Brand essence and tone | Positioning; the team ("30+ people"); Founder & CEO Jalal Tarek; the promise; proof, including "50+ companies longer than 7 years" and "average client relationship 5 years"; the metaphor; "Services (7 tools)… plus USHA by NJO (business-intelligence product, separate brand)"; a tone table; words to use and words to avoid | **Yes**: the core statements, the service list, the words-to-avoid list |
+| 3. Logo | Versions and rules | No (look) |
+| 4. Colour | The palette plus extra tokens (Mist, Smoke, Ash, Hairline, Graphite) and contrast rules | No (look; the contrast rules matter for accessibility) |
+| 5. Typography | The scale; Russian number formatting; quotation marks; non-breaking spaces | Partly: the number and punctuation rules apply to Russian copy |
+| 6. Graphic language | 12 components | No (look) |
+| 7. Graphic elements library | Stamps, bursts, badges, brushes, backgrounds | No (look) |
+| 8. Illustration system | Five families A–E; placement rules; strict mode: no illustrations | Partly: the meanings decide which object carries which content |
+| 9. Illustration library, full index | 41 files and 15 stickers, each with its meaning and best use | Partly: the lookup table for choosing door objects |
+| 10. Vectors | Vector assets including 20 social icons | No (assets) |
+| 11. Layout system | Grid, margins, slide anatomy | No (look) |
+| 12. Two modes | Creative and strict; extra slides of the strict deck: "Three brands: one strategy", "Complex product: plain language", "Four steps: diagnostics → positioning → launch → measurement"; names two live decks: "cases", creative, 31 slides, and "cases B2B", strict, 21 slides | **Yes**: tone by audience; the four-step wording; it also points to a strict B2B cases deck that is not in `sources/` |
+| 13. Formats and safe zones | Social sizes; the Telegram description formula (name · promise · services · stats · contact) | Partly: the formula is a model for the site's short description and search snippet |
+| 14. Templates | Deck and social templates | No |
+| 15. Production techniques | How the art was made | No |
+| 16. Step-by-step instructions | New slide, carousel, illustration, avatars, VK community | No |
+| 17. Copywriting rules | Headline formula; explain hard metrics (example: "6% of a category with dozens of brands = a top-3 position"); money in dollars with the local currency in footnotes; always add geography; handwritten notes of 8 words at most; in B2B write "plan / goal / confirmed"; never invent figures, quotes or testimonials; offer real client contacts instead of reviews | **Yes**: the rules for every line of site copy |
+| 18. Quality checklist | Checks before a slide is released | Partly: reusable as a copy checklist |
+| 19. Do and don't | As brand book page 21 | **Yes** (rules) |
+| 20. Rights and licences | As brand book page 22 | **Yes** (approvals, licences) |
+| 21. Full file index | Every file in the kit; client logo files: abuauf, abuauf_ink, avanti, bausch, bison, bubblzz, caterpillar, crystal, fogg, givrex, imotion, juhayna, kandeel, oniro, palma, servex, sien, sting, wd40 (19 files for 18 brands) | No (asset list; confirms that vector logos exist only for the 18 case brands) |
+
+---
+
+## 7. Totals
+
+**Pages read against page counts**
+
+| Document | Pages in file | Pages read |
+|---|---|---|
+| Cases deck (`deck-1-31p.pdf`) | 31 | 31 |
+| Company deck (`deck-2-21p.pdf`) | 21 | 21 |
+| Myths deck (`deck-3-20p-ru-v2.pdf`) | 20 | 20 |
+| Brand book (`brand-book-v1.pdf`) | 22 | 22 |
+| Knowledge base | 21 sections, 793 lines | all |
+| Three notes files; `brand/identity.md` | n/a | all |
+
+**What was found**
+
+| Item | Count | Detail |
+|---|---|---|
+| Service lists | 3 different lists | 5 competencies (company and myths decks) · 7 tools (cases deck) · 8 lines of work for Russia (cases deck). Together about 12 distinct service areas once overlaps are merged: strategy and analytics; product and innovation; branding, design and packaging; creative and media production; digital, traffic and performance; exhibitions and materials; events and activations; collaborations; marketplaces and e-commerce; chains, wholesale and distribution; PR; export and new markets |
+| Kinds of research | 6 | market and category · competitors · consumer behaviour · prices · channels and shelf · marketing economics |
+| Other structured lists | 9 | 4 "journey" tasks · 6 business tasks · 5 process steps · 3 formats (S / M / XXL) · 2 parts of the free demonstration (+ 3 steps to it) · 5 "what the business gets" points · 11 symptoms with diagnosis and prescription · 5 USHA functions · 12 industries |
+| Cases and project stories | 26 | 15 numbered cases (cases deck) + Mansour Group retail, Q-Shirt, Visit Georgia, Qatar Charity, UN, Qatar Ministry of Interior and Customs (one project line), VanSlad, Rodanika, Aironic, Axefeel (company and myths decks) + National Bank of Egypt (a film only). Abu Auf appears in all three decks. Sting, Juhayna and FOGG are among the "18 brands" but have no case slide |
+| Activations | 4 | food truck on the beach · Scan & Win · the billboard you want to bite · Black Friday 2 + 1 |
+| Films | 6 linked | 5 on the media-production page + 1 on the collaborations page (possibly the same Oniro × Zamalek film: confirm); plus two cloud folders ("all our films", "all cases") |
+| Client names | about 180 readable | 18 case brands + 8 further case or project names + about 60 more on company wall 1 + about 64 more on company wall 2 + about 29 more only on the myths deck's wall. A further 20 or so marks are unreadable. The myths deck numbers its exhibits 001–151 |
+| Numbers | about 125 | about 20 company-level figures · 10 biography figures · about 90 per-client figures · 4 football facts. Only the cases deck prints footnotes, and five of its case slides have none |
+| Myths | 20 | Gordian Knot · Rubicon · Chimera · Atlas · Ariadne's Thread · Pandora's Box · Sisyphus · Colossus of Rhodes · Trojan Horse · Odyssey · Sphinx · Apple of Discord · Constellations · Golden Fleece · Janus · Pantheon · Olympus · Procrustean Bed · Delphic Oracle · Lighthouse of Pharos |
+| Offices | 7 | Egypt · UAE · Qatar · Saudi Arabia · Togo · Georgia · Russia (since 2025) |
+| Other countries named | 14 | Kuwait, Bahrain, Turkey, China, Libya, Syria, France, Portugal, Belgium, Germany, Spain, Argentina, Mauritius (on a logo), Rwanda (a match in Kigali). Cities: Cairo, Giza, Alexandria, Doha, Tbilisi, Penza, Kigali; on a brand-book stamp: Moscow, Cairo, Dubai, Doha |
+| People named | 2 | Jalal Tarek (Founder & CEO) · Darina Marchenko (Regional manager, NJO Russia). The team is given as "30+ specialists" |
+| Own product | 1 | USHA by NJO, 5 functions, usha.one |
+
+---
+
+## 8. Gaps
+
+### (a) In the sources, but not carried by `brand/identity.md`
+
+Some of these are left out of the truth file on purpose (client names, contact details). They are listed so that the choice stays visible.
+
+1. **Every client name, case and per-client figure**: 26 case and project stories and about 180 names. `identity.md` carries counts only.
+2. **The five groups of cases by kind of business** (brand book page 18): consumer goods and food · manufacturing and B2B · world brands in MENA · retail and fashion · public sector and tourism. This is the ready answer to the owner's "logos grouped by kind of business".
+3. **The 11 symptoms** with their diagnoses and prescriptions (cases deck pages 26–27): only their existence is noted, not the content.
+4. **The four "journey" tasks** (company page 2) and **the five "what the business gets" points** (company page 19, myths page 18).
+5. **The 20 myth framings** and their jokes; the hidden-picture game; the one-line jokes that caption each number (myths page 4).
+6. **The four activations** (cases page 22) and the line about the most viral work being under NDA.
+7. **The films**: five titles, the "shot for" list, who shot what ("idea ours, shooting by partners"), and the six video links embedded in the PDF.
+8. **Channel and platform lists** (cases page 21), including the Russian platforms; the chart of seven clients.
+9. **The sub-detail of the six studies** (cases page 24) and of the five competencies (myths page 6).
+10. **Exhibitions detail**: the four chips, "10+ brands in one stand", the negotiation zone.
+11. **The football facts** about the sponsored club and the match note (cases page 20).
+12. **Step sizes S / M / XXL** and "every liner once began as a boat".
+13. **The name USHA**, its five functions, its two-line slogan and its address. `identity.md` says only "NJO's own product".
+14. **The full name "New Journey Onward"** and its meaning line: "movement towards new opportunities" (myths pages 1–2).
+15. **"Markets: MENA and the Gulf, Africa, Georgia, Russia"** (brand book page 3); the project route cities (myths page 10); the cities of the Fresh Food Market stores.
+16. **The slogan** "We are not about likes. We are about money." (brand book page 18) and the stamp wordings (brand book page 9; cases page 27).
+17. **The strict B2B mode's extra slides** and the four-step wording "diagnostics → positioning → launch → measurement" (knowledge base section 12).
+18. **The "client phone numbers instead of testimonials" offer** in full (cases page 31).
+19. **WhatsApp number and e-mail** (left out on purpose); the note that all listed contacts are the Russia contacts.
+20. **Third-party facts about clients** (176 countries, 85+ years, $5.1bn, $67.6bn, 190 countries, parent groups, $7.5bn): each needs the client's public source.
+21. **The 12 industries by name** (cases page 30).
+
+### (b) The owner clearly has it, but the documents only point to it
+
+1. **The video library**: five named films, the campaign film on the collaborations page, and a cloud folder "all our films". Links are embedded in the cases deck; no video file is in the repo.
+2. **The design portfolio** behind "See all cases" (cases page 23): a second cloud folder; contents unknown. The 45 or so packs on that page exist only as a flattened picture.
+3. **A strict "cases B2B" deck of 21 slides**, named in the knowledge base. The 21-page file in `sources/` is the company deck, so this looks like a different document that was never sent: confirm.
+4. **Figures for the company-deck cases.** The company deck says twice that "all figures are in the Cases presentation", but the cases deck has nothing on Mansour Group, Q-Shirt, Visit Georgia, the Qatar projects, the UN, or the four Russian clients.
+5. **Case material for Sting, Juhayna and FOGG**: three of the "18 brands" have a logo and films but no case slide.
+6. **The old website and the current live site** (per `sources/README.md`).
+7. **Team**: only two portraits; nothing on the other 28+ people, their roles by name, or team photos.
+8. **Offices**: no addresses, no legal entities, no photos, no contact per country. All contacts in the decks are for Russia.
+9. **Proof documents**: the Meta partner certificate ("one of 62"), the "official marketing partner" status with i-motion, the FIFA "official fan product" status, the founder's degree and certificates, the $71.5M deal.
+10. **Client contacts** that NJO offers to hand over instead of testimonials.
+11. **Brand-kit folders** not checked here: templates, the 19 client logo files, social materials.
+12. **USHA**: the product site and its own brand rules.
+13. **Source data behind every number**: the method for $5.25bn (the deck itself calls it NJO's estimate), the period for $7M, the list behind "700+ projects" and "50+ companies longer than 7 years".
+
+### (c) Contradictions between the documents
+
+| # | What differs | Where |
+|---|---|---|
+| 1 | "10+ years" against "10 years" | cases page 1 against cases page 30 and company page 4 |
+| 2 | Abu Auf market share: "+70%", "70%+", "more than 70%" | cases page 10; company page 11; myths page 11 |
+| 3 | Three different service lists: 5, 7 and 8 items | company page 6; cases pages 18–25; cases page 28 |
+| 4 | Four different one-line descriptions of the company: "solutions for business / not an advertising agency"; "international agency"; "international agency of strategic marketing, business solutions and creative"; "an agency of business solutions" | cases page 1; company page 1; myths page 1; brand book page 3 |
+| 5 | Order of the three worlds: business, technology, creative against creative, technology, business | company page 3; myths page 3 |
+| 6 | The team is described with three different role lists | company page 3; myths page 3; cases page 29; brand book page 3 |
+| 7 | The free first step: "strategy draft + media-production demo"; "a free review of your current tasks with a strategy draft"; "strategy draft and a demonstration creative concept" | company page 9 and myths page 9; cases page 31; myths page 20 |
+| 8 | $5.25bn carries the footnote "NJO's estimate" only in the company deck | company page 4; myths page 4 |
+| 9 | "18 brands", "15 cases", "19 client logos" (19 files for 18 brands), and the example "Case 01 / 10" | cases pages 1–17; brand book pages 2 and 8 |
+| 10 | "17 of 18 work with us now", yet Caterpillar is a finished localisation project and Sting, Juhayna, FOGG have no case | cases pages 2, 8, 28 |
+| 11 | The two client walls are not the same set: Netflix, Egypt Post, WE and the Qatar bodies only in the company deck; UNICEF, TEDx, Institut Français, Yellow Pages, the tournament emblem, CAT and others only in the myths deck | company pages 17–18; myths pages 16–17 |
+| 12 | Size of the logo walls: the notes and `identity.md` say about 100 logos per wall; the pages show about 68–76 per wall (151 by the myths deck's own numbering) | company pages 17–18; myths pages 16–17 |
+| 13 | USHA: "business-intelligence product, separate brand" against "digital marketing-management system" | knowledge base section 2; company page 20 |
+| 14 | "Average 5 years" is said of the clients in the cases deck, but stated as a general fact in the kit | cases page 2; brand book page 10; knowledge base section 2 |
+| 15 | The UN appears as a campaign partner inside the Givrex case and as a direct client | cases page 14; company page 15 |
+| 16 | Cities on the brand-book stamp (Moscow, Cairo, Dubai, Doha) do not match the seven offices | brand book page 9; cases page 30 |
+| 17 | The myths deck uses background colours and lettering outside the brand kit's palette | myths deck throughout; brand book page 6 |
+| 18 | Print values for the Ink colour differ | brand book page 6; knowledge base section 4 |
+| 19 | The Q-Shirt slide says 8 stadiums; only seven stadium labels could be read on the myths slide | company page 13; myths page 13 |
+| 20 | Header misprint "Case No. 17" on slide 18 | myths page 18 |
+| 21 | Jokes about other agencies and "competitors" in the myths deck, against the project rule of never implying competitors in visible copy | myths pages 3, 5, 10, 18 |
+
+**Corrections to the notes files (the PDF wins)**
+
+| Where | Notes say | The PDF says |
+|---|---|---|
+| Cases page 8, handwriting | "Literally." [Буквально.] | "In tonnes." [В тоннах.] |
+| Cases page 20, handwriting | "AAR in Kigami … at the last minute" | "APR in Kigali … in the last minutes" |
+| Cases page 28, handwriting | "a pink cheque" [розового чека] | "a one-off cheque" [разового чека] |
+| Company page 7, handwriting | "product manager" [продакт-менеджер] | "project manager" [проджект-менеджер] |
+| Company page 9, menu | possibly incomplete list | exactly two items, both "0 ₽" |
+| Company pages 17–18 | about 100 logos per wall | about 68–76 per wall |
+
+### Could not be read
+
+- Many small, Arabic or symbol-only logos on the client walls (about 20 marks), and the football-club crests on myths page 16.
+- Most brand names on the packaging wall (cases page 23).
+- The two QR codes (cases pages 23 and 25) were not decoded; the links embedded beside them were found.
+- Myths deck: a stamp on page 9, a handwritten line on page 17, a covered line on page 19, the eighth stadium label on page 13.
+- Brand book: a faint stamp on page 9; the small text in the thumbnails on pages 17–18.
+- To confirm by eye with the owner: "PAIMA" = Palma; "Boura"; "Royal Canadian School"; "Suez Canal"; the subtitle under "Louvre"; the name of the Sahara camp.
+
+---
+
+## 9. Cross-index: where every source page lands
+
+A check that no page is left without a place. C = cases deck, K = company deck, M = myths deck, B = brand book.
+
+| Place on the site | Fed by |
+|---|---|
+| Chapter: opening | C1 · K1 · M1 · B3 |
+| Chapter: who we are (the journey, the name) | K2 · M2 · B3 |
+| Chapter: approach (three worlds) | K3 · M3 |
+| Checkpoint: numbers | C1 · C2 · C21 (chart) · C30 · K4 · M4 |
+| Chapter: the tasks we take | K5 · M5 |
+| Chapter: what we do (competencies and tools) | K6 · M6 · C18 |
+| Door pages: the seven tools | C19 exhibitions · C20 collaborations · C21 performance · C22 events and activations · C23 branding and packaging · C24 analytics · C25 media production |
+| Checkpoint: five steps | K7 · M7 |
+| Checkpoint: three formats | K8 · M8 |
+| Chapter: the free demonstration | K9 · M9 · C31 (first step) |
+| Chapter: what the business gets | K19 · M18 |
+| Door pages: case library | C3–C17 · K11–K15 · M10–M14 · B18 (grouping) |
+| Door page: clients (logos by kind of business) | C2 · K17 · K18 · M16 · M17 · B18 |
+| Gallery (films) | C25 · C20 |
+| Chapter: offices (the harbour) | C30 · K10 · K4 · M4 · M10 |
+| Chapter or door page: NJO in Russia | C28 · K16 · M15 |
+| Chapter: team | C29 |
+| Chapter: USHA | K19 (hand-over) · K20 · M19 |
+| Odd inserts: symptoms | C26 · C27 |
+| Odd inserts: myths | M1–M20 (the framing and the jokes) |
+| Odd inserts: small accents (stamp wordings) | B9 · C27 (stamp) |
+| Footer or contact | C31 · K21 · M20 · B22 |
+| Governs all copy (not a place) | B3 · B10 · B14 · B15 · B21 · B22; knowledge base sections 2, 12, 17, 19, 20 |
+| Not for the site (look or production only) | B1 · B2 · B4–B8 · B11–B13 · B16 · B17 · B19 · B20; knowledge base sections 1, 3, 4, 6, 7, 10, 11, 14–16, 21 |
+
+Every page of the three decks and of the brand book appears in this index at least once.
