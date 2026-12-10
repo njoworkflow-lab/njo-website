@@ -149,7 +149,9 @@ uniform float uOpacity;
 uniform float uShade;
 uniform float uTime;
 uniform vec4 uWave;   // sideways amount, up-down amount, how many ripples, speed
-uniform float uPremul; // 1 = the picture multiplies what is behind it (lettering printed into the sky)
+uniform float uPremul; // 1 = the picture multiplies what is behind it
+uniform float uCut;    // below this height of the picture nothing is drawn: there the floor takes over
+uniform float uFade;   // a reflection: fades out away from the feet
 void main() {
   vec2 uv = vUv;
   if (uWave.x + uWave.y > 0.0) {
@@ -158,8 +160,44 @@ void main() {
     uv.y += sin(uv.x * uWave.z * 0.8 + uTime * uWave.w * 0.8) * uWave.y * k;
   }
   vec4 c = texture2D(map, uv);
-  float a = c.a * uOpacity;
+  float a = c.a * uOpacity * smoothstep(uCut - 0.0015, uCut + 0.0015, vUv.y);
+  if (uFade > 0.0) a *= 1.0 - smoothstep(0.0, uFade, vUv.y);
   gl_FragColor = uPremul > 0.5 ? vec4(c.rgb * uShade * a, a) : vec4(c.rgb * uShade, a);
+}`;
+
+// a floor: the lower part of a painting laid flat, so that what stands on it stays on it when the camera moves.
+// Each point of the floor takes the colour it had in the painting as seen from the camera's resting place.
+const F_VERT = /* glsl */ `
+varying vec3 vW;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const F_FRAG = /* glsl */ `
+precision highp float;
+varying vec3 vW;
+uniform sampler2D map;
+uniform float uShade;
+uniform float uOpacity;
+uniform vec4 uProj;   // design aspect * tan, tan, half width of the picture, half height of the picture (design units)
+void main() {
+  float z = -vW.z;
+  vec2 d = vec2(vW.x / (uProj.x * z), vW.y / (uProj.y * z));
+  vec2 uv = vec2(d.x / (2.0 * uProj.z) + 0.5, d.y / (2.0 * uProj.w) + 0.5);
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;
+  vec4 c = texture2D(map, uv);
+  gl_FragColor = vec4(c.rgb * uShade, c.a * uOpacity);
+}`;
+
+// the shadow a standing figure throws on the floor: its own outline, laid down and softened
+const S_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D map;
+uniform float uOpacity;
+uniform float uSoft;
+uniform vec3 uColor;
+void main() {
+  float a = texture2D(map, vUv, 1.0 + uSoft * (0.6 + vUv.y) * 3.0).a;
+  a *= uOpacity * (1.0 - smoothstep(0.25, 1.0, vUv.y) * 0.8);
+  gl_FragColor = vec4(uColor, a);
 }`;
 
 // rays of a low sun: soft beams turning slowly around a point
@@ -241,7 +279,53 @@ void main() {
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
-/** Lettering drawn into a picture, so it can sit inside the scene, behind a figure. */
+const T0 = Math.tan((20 * Math.PI) / 180); // half the height of the view at distance 1, with the camera's resting lens (40°)
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, n) => a + (b - a) * n;
+
+// ---- pictures: decoded away from the main thread where the browser can, and shared between layers ----
+let flipTest = null;
+/** Can this browser hand over a picture already turned the right way up for the graphics card? */
+function canFlip() {
+  if (flipTest) return flipTest;
+  flipTest = (async () => {
+    try {
+      const c = document.createElement('canvas'); c.width = 1; c.height = 2;
+      const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 1, 1); g.fillStyle = '#00f'; g.fillRect(0, 1, 1, 1);
+      const bm = await createImageBitmap(c, { imageOrientation: 'flipY' });
+      g.clearRect(0, 0, 1, 2); g.drawImage(bm, 0, 0);
+      return g.getImageData(0, 0, 1, 1).data[2] > 200;
+    } catch (e) { return false; }
+  })();
+  return flipTest;
+}
+const texCache = new Map();
+function loadTexture(src, max) {
+  if (texCache.has(src)) return texCache.get(src);
+  const finish = (t) => { t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
+  const viaImage = () => new Promise((res, rej) => new THREE.TextureLoader().load(src, (t) => res(finish(t)), undefined, rej));
+  const p = (async () => {
+    if (typeof createImageBitmap !== 'function' || !(await canFlip())) return viaImage();
+    try {
+      const r = await fetch(src); if (!r.ok) throw new Error(src);
+      const blob = await r.blob();
+      const opts = { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+      let bm = await createImageBitmap(blob, opts);
+      const big = Math.max(bm.width, bm.height);
+      if (max && big > max) {
+        const k = max / big;
+        const small = await createImageBitmap(blob, { ...opts, resizeWidth: Math.round(bm.width * k), resizeHeight: Math.round(bm.height * k), resizeQuality: 'high' });
+        bm.close(); bm = small;
+      }
+      const t = new THREE.Texture(bm); t.flipY = false;
+      return finish(t);
+    } catch (e) { return viaImage(); }
+  })();
+  texCache.set(src, p);
+  return p;
+}
+
+/** One word of the page drawn into a picture, so it can stand inside the scene, behind a figure. */
 function letteringCanvas(el, px, l = {}) {
   const cs = getComputedStyle(el);
   let text = el.textContent.trim();
@@ -258,27 +342,95 @@ function letteringCanvas(el, px, l = {}) {
   g.setTransform(k, 0, 0, 1, 0, 0);
   g.font = font;
   if ('letterSpacing' in g) g.letterSpacing = `${ls * px}px`;
-  if (l.plaque) { g.fillStyle = l.plaque; g.fillRect(0, px * 0.07, w, px * 1.12); }
-  g.fillStyle = l.color || cs.getPropertyValue('--word-ink').trim() || '#F7F7EE';
+  g.fillStyle = l.color || cs.getPropertyValue('--c').trim() || '#F7F7EE';
   g.textBaseline = 'alphabetic';
   g.fillText(text, px * 0.08, px * 1.0);
   return c;
 }
 
+/** A whole text block of the page drawn into a picture, word by word, exactly where the page has laid each word out. */
+function blockCanvas(say, dpr) {
+  const own = say.getBoundingClientRect();
+  // a line may be placed away from its block (a caption at the foot of the screen): the picture covers all of it
+  let L = own.left, T = own.top, R = own.right, B = own.bottom;
+  for (const e of say.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; L = Math.min(L, r.left); T = Math.min(T, r.top); R = Math.max(R, r.right); B = Math.max(B, r.bottom); }
+  const sr = { left: L, top: T, width: R - L, height: B - T, rise: T - own.top };
+  const pad = 30;
+  const c = document.createElement('canvas');
+  c.width = Math.max(2, Math.ceil((sr.width + pad * 2) * dpr)); c.height = Math.max(2, Math.ceil((sr.height + pad * 2) * dpr));
+  const g = c.getContext('2d');
+  g.scale(dpr, dpr); g.translate(pad - sr.left, pad - sr.top);
+  g.textBaseline = 'alphabetic';
+  const range = document.createRange();
+  const walker = document.createTreeWalker(say, NodeFilter.SHOW_TEXT);
+  let any = false;
+  for (let node; (node = walker.nextNode());) {
+    const el = node.parentElement;
+    if (!el || el.closest('[data-world], [data-dom]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0;
+    const upper = cs.textTransform === 'uppercase';
+    g.font = `${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    g.fillStyle = cs.getPropertyValue('--c').trim() || '#F7F7EE';
+    const spaced = 'letterSpacing' in g;
+    if (spaced) g.letterSpacing = `${ls}px`;
+    const m0 = g.measureText('Hg');
+    const asc = m0.fontBoundingBoxAscent ?? fs * 0.92;
+    const tilt = el.closest('.aside');
+    if (tilt) {
+      // the handwritten asides sit a little askew
+      const ar = tilt.getBoundingClientRect(), ox = ar.left, oy = ar.top + ar.height / 2;
+      g.save(); g.translate(ox, oy); g.rotate((-3 * Math.PI) / 180); g.translate(-ox, -oy);
+    }
+    const re = spaced || !ls ? /\S+/g : /\S/g;
+    for (let m; (m = re.exec(node.data));) {
+      range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+      const r = range.getClientRects()[0];
+      if (!r || !r.width) continue;
+      g.fillText(upper ? m[0].toUpperCase() : m[0], r.left, r.top + asc);
+      any = true;
+    }
+    if (tilt) g.restore();
+  }
+  // the small square that opens an eyebrow line
+  for (const e of say.querySelectorAll('.eyebrow')) {
+    if (e.closest('[data-world], [data-dom]')) continue;
+    const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), er = e.getBoundingClientRect();
+    if (!er.width) continue;
+    g.fillStyle = cs.getPropertyValue('--mark').trim() || '#EF3067';
+    g.fillRect(er.left, er.top + (er.height - fs * 0.8) / 2, fs * 0.8, fs * 0.8);
+    any = true;
+  }
+  return { canvas: c, pad, rect: sr, any };
+}
+
+const layerMat = (extra = {}) => ({ depthTest: false, depthWrite: false, transparent: true, vertexShader: L_VERT, ...extra });
+
 class PaintedScene {
-  constructor(def, loader, onReady) {
+  constructor(def, env, onReady) {
     this.def = def;
+    this.env = env;
+    this.DA = def.design ?? 16 / 9;
+    this.design = def.frame === 'design';
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+    this.camera.rotation.order = 'YXZ';
+    this.hud = new THREE.Scene();
+    this.hudCam = new THREE.OrthographicCamera(0, 1, 0, -1, -1, 1);
+    this.texts = [];
     this.layers = [];
+    this.byId = {};
+    this.textures = [];
+    this.solved = {};
     this.ready = false;
     this.last = 0;
+    this._probe = new THREE.Object3D(); this._probe.rotation.order = 'YXZ';
     let pending = 1;
     const done = () => { if (--pending === 0) { this.ready = true; onReady && onReady(this); } };
     for (const l of def.layers) {
       const kind = l.kind || 'image';
       let mesh;
-      const base = { depthTest: false, depthWrite: false, transparent: true, vertexShader: L_VERT };
       if (kind === 'motes') {
         const n = l.count ?? 90;
         const pos = new Float32Array(n * 3), seed = new Float32Array(n * 4);
@@ -294,115 +446,320 @@ class PaintedScene {
           vertexShader: MOTE_VERT, fragmentShader: MOTE_FRAG,
           uniforms: { uTime: { value: 0 }, uBox: { value: new THREE.Vector3(1, 1, 1) }, uSize: { value: 60 }, uOpacity: { value: 1 }, uColor: { value: new THREE.Color(l.color ?? 0xffe2b0) } },
         }));
-        mesh.frustumCulled = false;
       } else if (kind === 'glow') {
-        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-          ...base, fragmentShader: GLOW_FRAG, blending: THREE.AdditiveBlending,
+        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial(layerMat({
+          fragmentShader: GLOW_FRAG, blending: THREE.AdditiveBlending,
           uniforms: { uOpacity: { value: 1 }, uTime: { value: 0 }, uFlicker: { value: l.flicker ?? 0.25 }, uColor: { value: new THREE.Color(l.color ?? 0xffc477) } },
-        }));
+        })));
       } else if (kind === 'rays') {
-        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-          ...base, fragmentShader: RAYS_FRAG, blending: THREE.AdditiveBlending,
+        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial(layerMat({
+          fragmentShader: RAYS_FRAG, blending: THREE.AdditiveBlending,
           uniforms: { uOpacity: { value: 1 }, uTime: { value: 0 }, uColor: { value: new THREE.Color(l.color ?? 0xffc98a) } },
-        }));
+        })));
       } else if (kind === 'lid') {
-        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-          ...base, fragmentShader: LID_FRAG,
+        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial(layerMat({
+          fragmentShader: LID_FRAG,
           uniforms: { uClose: { value: 0 }, uColor: { value: new THREE.Color(l.color ?? 0xb59a62) } },
+        })));
+      } else if (kind === 'floor') {
+        mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
+          depthTest: false, depthWrite: false, transparent: true, vertexShader: F_VERT, fragmentShader: F_FRAG, side: THREE.DoubleSide,
+          uniforms: { map: { value: null }, uShade: { value: 1 }, uOpacity: { value: 1 }, uProj: { value: new THREE.Vector4(1, 1, 1, 1) } },
         }));
+        mesh.visible = false;
       } else {
-        const mat = new THREE.ShaderMaterial({
-          ...base, transparent: kind === 'type' || !!l.alpha || !!l.add, fragmentShader: L_FRAG,
-          // add: a picture of light, laid over what is behind it; multiply: ink that lets the paint show through
+        const mat = new THREE.ShaderMaterial(layerMat({
+          transparent: kind === 'type' || !!l.alpha || !!l.add || l.cut != null, fragmentShader: L_FRAG,
+          // add: a picture of light, laid over what is behind it
           blending: l.add ? THREE.AdditiveBlending : l.blend === 'multiply' ? THREE.MultiplyBlending : THREE.NormalBlending,
           premultipliedAlpha: l.blend === 'multiply',
-          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
-        });
+          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
+        }));
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
-        if (kind === 'image') {
-          pending++;
-          mat.uniforms.map.value = loader.load(l.src, (t) => {
-            t.colorSpace = THREE.NoColorSpace;
-            t.minFilter = THREE.LinearMipmapLinearFilter;
-            t.generateMipmaps = true;
-            t.anisotropy = 4;
-            mesh.userData.imgAspect = t.image.width / t.image.height;
-            done();
-          });
-        }
       }
+      mesh.frustumCulled = false;
       mesh.renderOrder = this.layers.length;
-      mesh.userData = { kind, def: l, defP: l.portrait ? { ...l, ...l.portrait } : l, imgAspect: l.aspect ?? 1.6, poke: 0, pokeT: 0, w: 1, h: 1 };
+      mesh.userData = { kind, def: l, over: l.portrait || null, imgAspect: l.aspect ?? 1.6, poke: 0, pokeT: 0, w: 1, h: 1 };
+      if (kind === 'image' && l.shadow) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+        geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
+        geo.setIndex([0, 1, 2, 0, 2, 3]);
+        const sh = new THREE.Mesh(geo, new THREE.ShaderMaterial(layerMat({
+          fragmentShader: S_FRAG, side: THREE.DoubleSide,
+          uniforms: { map: { value: null }, uOpacity: { value: 0 }, uSoft: { value: l.shadow.soft ?? 0.5 }, uColor: { value: new THREE.Color(l.shadow.color ?? 0x120a08) } },
+        })));
+        sh.frustumCulled = false; sh.renderOrder = this.layers.length - 0.6;
+        this.scene.add(sh); mesh.userData.shadow = sh;
+      }
+      if (kind === 'image' && l.mirror) {
+        const mr = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial(layerMat({
+          fragmentShader: L_FRAG, side: THREE.DoubleSide,
+          uniforms: { map: { value: null }, uOpacity: { value: 0 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: l.mirror.fade ?? 0.6 }, uPremul: { value: 0 }, uWave: { value: new THREE.Vector4(0.0012, 0, 60, 0.7) } },
+        })));
+        mr.frustumCulled = false; mr.renderOrder = this.layers.length - 0.4;
+        this.scene.add(mr); mesh.userData.mirror = mr;
+      }
+      if (kind === 'image' || kind === 'floor') {
+        pending++;
+        loadTexture(l.src, env.maxTex).then((t) => {
+          if (kind === 'floor') t.anisotropy = 8;
+          mesh.material.uniforms.map.value = t;
+          if (mesh.userData.shadow) mesh.userData.shadow.material.uniforms.map.value = t;
+          if (mesh.userData.mirror) mesh.userData.mirror.material.uniforms.map.value = t;
+          mesh.userData.imgAspect = t.image.width / t.image.height;
+          if (!this.textures.includes(t)) this.textures.push(t);
+          if (kind === 'floor') this.buildFloor(mesh);
+          done();
+        }, done);
+      }
+      if (l.id) this.byId[l.id] = mesh;
       this.scene.add(mesh);
       this.layers.push(mesh);
     }
+    this.layout(env.aspect, env.mode);
     this.letter();
     done();
+  }
+
+  find(ref) { return typeof ref === 'number' ? this.layers[ref] : this.byId[ref]; }
+
+  /** How far away a point of the floor is, from where it shows in the painting (its height in the picture). */
+  floorDepth(y) { const r = this.def.room; return ((r.horizon - r.base) * r.depth) / (r.horizon - y); }
+
+  /** The height of the floor at a given distance. */
+  floorY(z) { const r = this.def.room; return T0 * (r.horizon * z - (r.horizon - r.base) * r.depth); }
+
+  buildFloor(mesh) {
+    const r = this.def.room, DA = this.DA, ov = mesh.userData.def.over ?? 1;
+    const hh = (ov * DA) / mesh.userData.imgAspect;      // half the height of the picture, in design units
+    const zn = this.floorDepth(-hh), zf = r.depth;
+    const Y = (z) => T0 * (r.horizon * z - (r.horizon - r.base) * r.depth);
+    const X = (z) => ov * DA * T0 * z;
+    const p = new Float32Array([-X(zn), Y(zn), -zn, X(zn), Y(zn), -zn, X(zf), Y(zf), -zf, -X(zf), Y(zf), -zf]);
+    const geo = mesh.geometry;
+    geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    geo.setIndex([0, 1, 2, 0, 2, 3]);
+    mesh.material.uniforms.uProj.value.set(DA * T0, T0, ov, hh);
+    mesh.visible = true;
+  }
+
+  /** Where the camera stands for one named stop: the subject is fitted into its part of the screen, whatever the shape of the window. */
+  solveStop(def, aspect, mode) {
+    const s = mode === 'narrow' && def.narrow ? { ...def, ...def.narrow } : def;
+    const d = this.def, DA = this.DA, ext = d.ext ?? { side: 1, top: 1, bottom: 1 };
+    const z = s.depth ?? this.floorDepth(s.foot);
+    const S = [s.at[0] * DA * T0 * z, s.at[1] * T0 * z, -z];
+    const k = s.dolly ?? 0;
+    const P = [S[0] * (s.slide ?? k * 0.55), S[1] * (s.rise ?? k * 0.35), -z * k];
+    const dx = S[0] - P[0], dy = S[1] - P[1], dz = P[2] - S[2];
+    const dist = Math.hypot(dx, dy, dz);
+    const [l, t, r, b] = s.rect ?? [0, 0, 1, 1];
+    const shw = r - l, shh = b - t, sx = l + r - 1, sy = 1 - (t + b);
+    const bw = s.box[0] * T0 * z, bh = s.box[1] * T0 * z;
+    const fitH = bh / (dist * shh), fitW = bw / (dist * shw * aspect);
+    let tan = s.cover ? Math.min(fitH, fitW) : Math.max(fitH, fitW);
+    // never look past the edges of the painting, from wherever the camera now stands. Looking up or down, the
+    // corners of the screen reach further sideways; looking sideways, the top and bottom edges of the painting sink.
+    const m = 0.035, D = d.room?.depth ?? 10, zc = D + P[2];
+    const E = ext.side * DA * T0 * D, yL = Math.atan2(-E - P[0], zc) + m, yR = Math.atan2(E - P[0], zc) - m;
+    const wantYaw = Math.atan2(dx, dz), wantPitch = Math.atan2(dy, Math.hypot(dx, dz));
+    let yaw = 0, pitch = 0;
+    for (let i = 0; i < 5; i++) {
+      const bt = Math.atan(tan), th = Math.abs(pitch);
+      const a = Math.atan((tan * aspect) / Math.max(0.2, Math.cos(th) - tan * Math.sin(th)));
+      if (yR - yL < 2 * a) { tan *= (Math.tan((yR - yL) / 2) / Math.tan(a)) * 0.995; continue; }
+      yaw = clamp(wantYaw - Math.atan(sx * tan * aspect), yL + a, yR - a);
+      const far = Math.cos(Math.max(Math.abs(yaw - a), Math.abs(yaw + a)));
+      const pT = Math.atan2((ext.top * T0 * D - P[1]) * far, zc) - m, pB = Math.atan2((-ext.bottom * T0 * D - P[1]) * far, zc) + m;
+      if (pT - pB < 2 * bt) { tan = Math.tan((pT - pB) / 2) * 0.995; continue; }
+      pitch = clamp(wantPitch - Math.atan(sy * tan), pB + bt, pT - bt);
+    }
+    return { p: P, yaw, pitch, tan };
+  }
+
+  /** Work out every stop for this window. */
+  layout(aspect, mode) {
+    this.aspect = aspect; this.mode = mode;
+    if (!this.design || !this.def.stops) return;
+    for (const [name, def] of Object.entries(this.def.stops)) this.solved[name] = this.solveStop(def, aspect, mode);
+    this.placeType();
+  }
+
+  /** The camera at progress p along the route: from stop to stop. */
+  routeAt(p) {
+    const route = this.def.route, S = this.solved;
+    const pose = (key) => {
+      const s = S[key[1]], x = key[3];
+      if (!x) return s;
+      const f = [Math.sin(s.yaw) * Math.cos(s.pitch), Math.sin(s.pitch), -Math.cos(s.yaw) * Math.cos(s.pitch)], g = x.push ?? 0;
+      return { p: [s.p[0] + f[0] * g, s.p[1] + f[1] * g, s.p[2] + f[2] * g], yaw: s.yaw + (x.yaw ?? 0), pitch: s.pitch + (x.pitch ?? 0), tan: s.tan * (x.zoom ?? 1) };
+    };
+    if (p <= route[0][0]) return pose(route[0]);
+    for (let i = 1; i < route.length; i++) {
+      if (p <= route[i][0]) {
+        const a = pose(route[i - 1]), b = pose(route[i]);
+        const u = (EASE[route[i][2]] || EASE.inOut)((p - route[i - 1][0]) / (route[i][0] - route[i - 1][0]));
+        return { p: [mix(a.p[0], b.p[0], u), mix(a.p[1], b.p[1], u), mix(a.p[2], b.p[2], u)], yaw: mix(a.yaw, b.yaw, u), pitch: mix(a.pitch, b.pitch, u), tan: mix(a.tan, b.tan, u) };
+      }
+    }
+    return pose(route[route.length - 1]);
   }
 
   /** (Re)draw the lettering layers from the words in the page: after fonts load, a language switch, a resize. */
   letter() {
     for (const mesh of this.layers) {
-      if (mesh.userData.kind !== 'type') continue;
-      const el = document.querySelector(mesh.userData.def.el);
+      const ud = mesh.userData, l = ud.def;
+      if (ud.kind !== 'type') continue;
+      const el = document.querySelector(l.el);
       if (!el) continue;
-      const c = letteringCanvas(el, window.innerWidth < 760 ? 220 : 360, mesh.userData.def);
+      // some words are painted into the room only on wide screens; on narrow ones they stay with the other texts
+      const on = !l.only || l.only === this.mode;
+      mesh.visible = on;
+      delete el.dataset.world;
+      if (!on) continue;
+      // block: a whole group of lines, laid out as the page lays it out; otherwise one word
+      const c = l.block ? blockCanvas(el, 3).canvas : letteringCanvas(el, window.innerWidth < 760 ? 220 : 360, l);
+      el.dataset.world = '';
       const u = mesh.material.uniforms.map;
       if (u.value) u.value.dispose();
       const t = new THREE.CanvasTexture(c);
       t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4;
       u.value = t;
-      mesh.userData.imgAspect = c.width / c.height;
+      ud.imgAspect = c.width / c.height;
+      if (l.at) continue;
       // as tall on the stage as the same word set in the page
       const fs = parseFloat(getComputedStyle(el).fontSize);
-      mesh.userData.typeSize = (1.3 * fs) / window.innerHeight;
-      // where the same word sits in the page when its block has come to rest: the painted word takes that place
-      const say = el.closest('.say');
-      if (say) {
-        const top = parseFloat(getComputedStyle(say).top) || 0;
-        const sr = say.getBoundingClientRect(), er = el.getBoundingClientRect();
-        const cx = er.left + er.width / 2, cy = top + (er.top - sr.top) + er.height / 2 + fs * 0.1;
-        mesh.userData.dom = { x: (cx / window.innerWidth) * 2 - 1, y: 1 - (cy / window.innerHeight) * 2 };
+      const vh = this.env.viewH();
+      ud.typeSize = (1.3 * fs) / vh;
+      // where the same word sits in the page: the painted word takes that place
+      const er = el.getBoundingClientRect(), say = el.closest('.say'), sr = say ? say.getBoundingClientRect() : er;
+      const top = say ? (parseFloat(getComputedStyle(say).top) || 0) + (er.top - sr.top) : er.top;
+      const cx = er.left + er.width / 2, cy = top + er.height / 2 + fs * 0.1;
+      ud.dom = { x: (cx / window.innerWidth) * 2 - 1, y: 1 - (cy / vh) * 2 };
+    }
+    this.placeType();
+    this.drawTexts();
+  }
+
+  /** In a room, painted words hang at a place of the room itself ("at", "wide"), or match the page from one named stop ("ref"). */
+  placeType() {
+    if (!this.design) return;
+    for (const mesh of this.layers) {
+      const ud = mesh.userData, l = ud.def;
+      if (ud.kind !== 'type') continue;
+      const d = l.depth;
+      if (l.at) {
+        const w = l.wide * 2 * this.DA * T0 * d;
+        // face: the stop from which the words are seen square on
+        const q = new THREE.Quaternion(), f = l.face && this.solved[l.face];
+        if (f) { const o = this._probe; o.rotation.set(f.pitch, -f.yaw, 0); q.copy(o.quaternion); }
+        ud.hung = { pos: new THREE.Vector3(l.at[0] * this.DA * T0 * d, l.at[1] * T0 * d, -d), quat: q, h: w / ud.imgAspect };
+        continue;
       }
+      if (!ud.dom || !ud.typeSize) continue;
+      const s = this.solved[l.ref];
+      if (!s) continue;
+      const o = this._probe;
+      o.position.set(s.p[0], s.p[1], s.p[2]); o.rotation.set(s.pitch, -s.yaw, 0); o.updateMatrixWorld(true);
+      const v = new THREE.Vector3(ud.dom.x * s.tan * this.aspect * d, ud.dom.y * s.tan * d, -d).applyMatrix4(o.matrixWorld);
+      ud.hung = { pos: v, quat: o.quaternion.clone(), h: ud.typeSize * 2 * s.tan * d };
     }
   }
 
+  /** The text blocks of the page that belong to this scene: painted on top of it, so they take its grain and melt with it. */
+  setTexts(els) {
+    for (const t of this.texts) { this.hud.remove(t.mesh); t.mesh.material.uniforms.map.value?.dispose(); t.mesh.material.dispose(); }
+    this.texts = els.map((el) => {
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial(layerMat({
+        fragmentShader: L_FRAG,
+        uniforms: { map: { value: null }, uOpacity: { value: 0 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uPremul: { value: 0 }, uWave: { value: new THREE.Vector4(0, 0, 0, 0) } },
+      })));
+      mesh.frustumCulled = false; mesh.visible = false;
+      this.hud.add(mesh);
+      return { el, mesh, o: 0, dy: 0, x: 0, y: 0, w: 1, h: 1 };
+    });
+    this.drawTexts();
+  }
+
+  drawTexts() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (const t of this.texts) {
+      const b = blockCanvas(t.el, dpr);
+      const u = t.mesh.material.uniforms.map;
+      if (u.value) u.value.dispose();
+      const tex = new THREE.CanvasTexture(b.canvas);
+      tex.colorSpace = THREE.NoColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+      u.value = tex;
+      t.any = b.any;
+      t.w = b.canvas.width / dpr; t.h = b.canvas.height / dpr;
+      // the block's own place on the screen, without the little rise it makes as it appears
+      const top = parseFloat(getComputedStyle(t.el).top);
+      t.x = b.rect.left - b.pad; t.y = (Number.isFinite(top) ? top + b.rect.rise : b.rect.top) - b.pad;
+    }
+  }
+
+  /** How visible block i is (0-1), and how far below its place it still is, in pixels. */
+  textState(i, o, dy) { const t = this.texts[i]; if (t) { t.o = o; t.dy = dy; } }
+
   /** p: progress of the scene's own scroll (may run a little below 0 and above 1). */
   update(p, aspect, pointer, time) {
-    const d = this.def;
+    const d = this.def, DA = this.DA, design = this.design;
     const dt = Math.min(0.1, Math.max(0, time - this.last)); this.last = time;
-    const portrait = aspect < 0.85;
-    const c = (portrait && d.cameraPortrait) || d.camera || {};
-    const pc = Math.min(1, Math.max(0, p));
+    // upright windows get their own placing; between the two shapes the placing changes gradually, never in a jump
+    const n = design ? 0 : clamp((1.3 - aspect) / 0.7, 0, 1);
+    const pc = clamp(p, 0, 1);
     const cam = this.camera;
     cam.aspect = aspect;
-    cam.fov = track(c.fov ?? 40, pc);
-    cam.position.set(
-      track(c.x ?? 0, pc) + pointer.x * 0.05 + Math.sin(time * 0.21) * 0.012,
-      track(c.y ?? 0, pc) + pointer.y * 0.03 + Math.cos(time * 0.17) * 0.010,
-      track(c.z ?? 0, pc)
-    );
-    cam.rotation.set(-pointer.y * 0.012, pointer.x * 0.018, track(c.roll ?? 0, pc));
+    let fovRest = (40 * Math.PI) / 180;
+    if (design && d.route) {
+      const c = this.routeAt(pc);
+      cam.fov = (2 * Math.atan(c.tan) * 180) / Math.PI;
+      const sway = c.tan / T0;   // the closer the lens, the smaller the breathing
+      cam.position.set(c.p[0] + (pointer.x * 0.05 + Math.sin(time * 0.21) * 0.012) * sway, c.p[1] + (pointer.y * 0.03 + Math.cos(time * 0.17) * 0.01) * sway, c.p[2]);
+      cam.rotation.set(c.pitch - pointer.y * 0.008 * sway, -c.yaw + pointer.x * 0.012 * sway, 0);
+    } else {
+      const c = d.camera || {}, cp = d.cameraPortrait || c;
+      const cv = (k) => mix(track(c[k] ?? 0, pc), track(cp[k] ?? c[k] ?? 0, pc), n);
+      cam.fov = track(c.fov ?? 40, pc);
+      fovRest = (track(c.fov ?? 40, 0) * Math.PI) / 180;
+      cam.position.set(cv('x') + pointer.x * 0.05 + Math.sin(time * 0.21) * 0.012, cv('y') + pointer.y * 0.03 + Math.cos(time * 0.17) * 0.010, cv('z'));
+      cam.rotation.set(-pointer.y * 0.012, pointer.x * 0.018, 0);
+    }
     cam.updateProjectionMatrix();
+    const th = Math.tan(fovRest / 2);
 
-    const fovRest = (track(c.fov ?? 40, 0) * Math.PI) / 180;
     for (const mesh of this.layers) {
-      const ud = mesh.userData;
-      const l = portrait ? ud.defP : ud.def; // phones held upright get their own placing
-      const parent = l.attach ? this.layers[l.attach.to] : null;
-      const depth = parent ? (portrait ? parent.userData.defP : parent.userData.def).depth : l.depth;
-      const viewH = 2 * depth * Math.tan(fovRest / 2);   // view size at this depth with the camera at rest
-      const viewW = viewH * aspect;
-      const ia = ud.imgAspect;
+      const ud = mesh.userData, l = ud.def, lp = ud.over;
+      // a value of the layer at this moment; in an upright window it moves towards the layer's upright value
+      const tv = (key, dflt) => {
+        const v = track(l[key] ?? dflt, pc);
+        return n > 0 && lp && lp[key] != null ? mix(v, track(lp[key], pc), n) : v;
+      };
+      const parent = l.attach ? this.find(l.attach.to) : null;
       const u = mesh.material.uniforms;
-      let w, h, x, y, rot = track(l.rot ?? 0, pc);
+      if (ud.kind === 'floor') { u.uShade.value = track(l.shade ?? 1, pc); u.uOpacity.value = track(l.opacity ?? 1, pc); continue; }
+      const depth = parent ? parent.userData.depth : (l.foot != null && d.room ? this.floorDepth(l.foot) : l.depth);
+      ud.depth = depth;
+      const viewH = 2 * depth * th;                 // the size of the view at this depth, with the camera at rest
+      const viewW = viewH * (design ? DA : aspect); // a scene with stops is laid out once, for the shape it was painted in
+      const ia = ud.imgAspect;
+      let w, h, x, y, rot = tv('rot', 0);
 
       if (ud.kind === 'motes') {
-        u.uBox.value.set(viewW * 1.2, viewH * 1.2, 3);
-        mesh.scale.set(viewW * 1.2, viewH * 1.2, 3);
+        const bw = viewW * (design ? 1.6 : 1.2), bh = viewH * (design ? 1.6 : 1.2);
+        u.uBox.value.set(bw, bh, 3);
+        mesh.scale.set(bw, bh, 3);
         mesh.position.set(0, 0, -depth);
-        u.uTime.value = time; u.uSize.value = (l.dot ?? 1) * 0.05 * window.innerHeight;
-        u.uOpacity.value = track(l.opacity ?? 1, pc);
+        u.uTime.value = time; u.uSize.value = (l.dot ?? 1) * 0.05 * this.env.viewH() * (T0 / Math.tan((cam.fov * Math.PI) / 360));
+        u.uOpacity.value = tv('opacity', 1);
+        continue;
+      }
+      if (ud.kind === 'type' && ud.hung) {
+        mesh.position.copy(ud.hung.pos); mesh.quaternion.copy(ud.hung.quat);
+        mesh.scale.set(ud.hung.h * ia, ud.hung.h, 1);
+        ud.w = ud.hung.h * ia; ud.h = ud.hung.h;
+        u.uTime.value = time; u.uOpacity.value = tv('opacity', 1); u.uShade.value = tv('shade', 1);
         continue;
       }
       if (parent) {
@@ -411,26 +768,26 @@ class PaintedScene {
         const ox = (l.attach.u - 0.5) * pw, oy = (0.5 - l.attach.v) * ph;
         x = parent.position.x + ox * Math.cos(pr) - oy * Math.sin(pr);
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
-        h = ph * (l.size ?? 0.1) * track(l.scale ?? 1, pc); w = h * (l.aspect ?? 1);
+        h = ph * (l.size ?? 0.1) * tv('scale', 1); w = h * (l.aspect ?? 1);
         rot += pr;
       } else {
         if (l.fit === 'sprite' || ud.kind === 'type' || ud.kind === 'glow' || ud.kind === 'rays') {
-          // sized as a share of the view height, so it holds on phones too
-          h = viewH * ((ud.kind === 'type' && ud.typeSize) || l.size || 0.5) * track(l.scale ?? 1, pc);
+          // sized as a share of the view height
+          h = viewH * ((ud.kind === 'type' && ud.typeSize) || tv('size', 0.5)) * tv('scale', 1);
           w = h * (ud.kind === 'glow' || ud.kind === 'rays' ? (l.aspect ?? 1) : ia);
         } else {
           const over = l.over ?? 1.16; // room for the camera to move without showing an edge
-          if (viewW / viewH > ia) { w = viewW * over; h = w / ia; } else { h = viewH * over; w = h * ia; }
+          if (design || viewW / viewH > ia) { w = viewW * over; h = w / ia; } else { h = viewH * over; w = h * ia; }
+          if (l.cut != null) u.uCut.value = (l.cut * viewH * 0.5) / h + 0.5;
         }
-        const unit = (l.unit ?? 1) * viewH;   // pieces of one figure are placed in shares of that figure's height
         const bob = l.bob ? Math.sin(time * (l.bobSpeed ?? 0.6) + (l.bobPhase ?? 0)) * l.bob * viewH : 0;
-        x = track(l.x ?? 0, pc) * viewW * 0.5 + ((l.ox ?? 0) + track(l.dx ?? 0, pc)) * unit;
-        y = track(l.y ?? 0, pc) * viewH * 0.5 + ((l.oy ?? 0) + track(l.dy ?? 0, pc)) * unit + bob;
-        if (l.anchor === 'left') x += w * 0.5;
+        x = tv('x', 0) * viewW * 0.5;
+        y = tv('y', 0) * viewH * 0.5 + bob;
         if (ud.kind === 'type' && ud.dom) {
           // ref: the camera position at which the painted word matches the word in the page
-          const ref = l.ref ?? [0, 0, 0], dist = depth + ref[2], th = Math.tan(fovRest / 2);
-          const k = dist / depth; w *= k; h *= k;
+          const r0 = l.ref ?? [0, 0, 0], r1 = (lp && lp.ref) || r0;
+          const ref = [mix(r0[0], r1[0], n), mix(r0[1], r1[1], n), mix(r0[2], r1[2], n)];
+          const dist = depth + ref[2], k = dist / depth; w *= k; h *= k;
           x += ref[0] + ud.dom.x * dist * th * aspect; y += ref[1] + ud.dom.y * dist * th;
         }
         if (l.float) {
@@ -459,14 +816,35 @@ class PaintedScene {
           ud.poke *= Math.exp(-dt * 1.9); ud.pokeT += dt;
           const sw = Math.sin(ud.pokeT * 7.5) * ud.poke;
           rot += sw * (l.poke.rot ?? 0.05); y += Math.abs(sw) * (l.poke.y ?? 0) * viewH;
+          if (l.poke.squash) { h *= 1 - Math.abs(sw) * l.poke.squash; }
         }
+        if (l.breath) h *= 1 + Math.sin(time * (l.breath.speed ?? 1.2)) * l.breath.y;
       }
       ud.w = w; ud.h = h;
       mesh.scale.set(w, h, 1);
-      mesh.position.set(x, y, -depth);
+      // a thing that stands on the floor keeps its feet where they are when it rocks or breathes
+      const lift = l.foot != null ? (h - (viewH * tv('size', 0.5))) * 0.5 : 0;
+      mesh.position.set(x, y + lift, -depth);
       mesh.rotation.z = rot;
 
-      const op = track(l.opacity ?? 1, pc) * (ud.timeOp ?? 1);
+      const op = tv('opacity', 1) * (ud.timeOp ?? 1);
+      if (ud.shadow) {
+        // the outline of the figure laid on the floor, away from the light
+        const s = l.shadow, len = h * (s.len ?? 1.2), hw = w * 0.5 * (s.width ?? 1), z1 = Math.max(0.4, depth - s.dir[1] * len);
+        const y0 = this.floorY(depth) + 0.002, y1 = this.floorY(z1) + 0.002, sx = s.dir[0] * len, bx = x + (s.dx ?? 0) * w;
+        const pa = ud.shadow.geometry.attributes.position;
+        pa.setXYZ(0, bx - hw, y0, -depth); pa.setXYZ(1, bx + hw, y0, -depth); pa.setXYZ(2, bx + hw + sx, y1, -z1); pa.setXYZ(3, bx - hw + sx, y1, -z1);
+        pa.needsUpdate = true;
+        ud.shadow.material.uniforms.uOpacity.value = op * (s.strength ?? 0.5) * track(s.fade ?? 1, pc);
+      }
+      if (ud.mirror) {
+        // the polished floor gives the figure back, upside down and faint
+        const m = l.mirror, foot = this.floorY(depth) - (m.sink ?? 0) * h;
+        ud.mirror.scale.set(w, -h, 1);
+        ud.mirror.position.set(x, foot - ((y + lift) - foot) , -depth);
+        const mu = ud.mirror.material.uniforms;
+        mu.uOpacity.value = op * (m.opacity ?? 0.16); mu.uShade.value = tv('shade', 1) * 0.9; mu.uTime.value = time;
+      }
       if (ud.kind === 'lid') {
         // blinks now and then, and when its owner is touched
         const b = l.blink ?? { every: 4.6, dur: 0.16 };
@@ -475,12 +853,27 @@ class PaintedScene {
         const second = tt - b.dur * 1.6;
         if (l.double && second > 0 && second < b.dur) close = Math.sin((second / b.dur) * Math.PI);
         if (parent && parent.userData.poke > 0.25) close = Math.max(close, Math.abs(Math.sin(parent.userData.pokeT * 9)));
+        if (l.shut) close = Math.max(close, track(l.shut, pc));
         u.uClose.value = close;
       } else if (ud.kind === 'glow' || ud.kind === 'rays') {
         u.uTime.value = time + (l.phase ?? 0); u.uOpacity.value = op;
       } else {
-        u.uTime.value = time; u.uOpacity.value = op; u.uShade.value = track(l.shade ?? 1, pc);
+        u.uTime.value = time; u.uOpacity.value = op; u.uShade.value = tv('shade', 1);
       }
+    }
+
+    // the text blocks, in screen pixels
+    const W = window.innerWidth, H = this.env.viewH(), dpr = this.env.dpr();
+    const hc = this.hudCam;
+    if (hc.right !== W || hc.bottom !== -H) { hc.left = 0; hc.right = W; hc.top = 0; hc.bottom = -H; hc.updateProjectionMatrix(); }
+    const snap = (v) => Math.round(v * dpr) / dpr;
+    for (const t of this.texts) {
+      const on = t.o > 0.003 && t.any;
+      t.mesh.visible = on;
+      if (!on) continue;
+      t.mesh.scale.set(t.w, t.h, 1);
+      t.mesh.position.set(snap(t.x) + t.w / 2, -(snap(t.y + t.dy) + t.h / 2), 0);
+      t.mesh.material.uniforms.uOpacity.value = t.o * (d.textAlpha ?? 0.9);
     }
   }
 
@@ -495,16 +888,17 @@ class PaintedScene {
       const cx = c.x, cy = c.y;
       const e = v.set(0.5, 0.5, 0).applyMatrix4(m.matrixWorld).project(this.camera);
       const hw = Math.abs(e.x - cx) * (l.poke.reach ?? 0.8), hh = Math.abs(e.y - cy) * (l.poke.reach ?? 0.8);
-      if (Math.abs(nx - cx) < hw && Math.abs(ny - cy) < hh) { m.userData.poke = 1; m.userData.pokeT = 0; return l.poke.name || true; }
+      if (Math.abs(nx - cx) < hw && Math.abs(ny - cy) < hh) { m.userData.poke = 1; m.userData.pokeT = 0; return l.id || true; }
     }
     return false;
   }
 
   dispose() {
     for (const m of this.layers) {
-      const map = m.material.uniforms && m.material.uniforms.map; map && map.value && map.value.dispose();
+      if (m.userData.kind === 'type') { const map = m.material.uniforms.map; map && map.value && map.value.dispose(); }
       m.material.dispose(); m.geometry.dispose();
     }
+    for (const t of this.texts) { t.mesh.material.uniforms.map.value?.dispose(); t.mesh.material.dispose(); }
   }
 }
 
@@ -515,8 +909,9 @@ export class Stage {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.setClearColor(0x1c1719, 1);
-    this.maxDpr = opts.maxDpr ?? 1.75;
-    this.loader = new THREE.TextureLoader();
+    this.maxDpr = opts.maxDpr ?? 1.5;
+    this.maxTex = opts.maxTex ?? 0;
+    this.mode = opts.mode ?? 'wide';
     this.scenes = new Map();
     this.pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     this.rtA = new THREE.WebGLRenderTarget(2, 2, { depthBuffer: false });
@@ -539,40 +934,67 @@ export class Stage {
     this.resize();
   }
 
-  /** Load a scene (and keep it); returns a promise that resolves when its layers are decoded. */
+  viewH() { return this.canvas.clientHeight || window.innerHeight; }
+
+  /** Load a scene (and keep it); returns a promise that resolves when its pictures are decoded and handed to the graphics card. */
   load(id) {
     if (this.scenes.has(id)) return this.scenes.get(id).promise;
     const def = this.defs.find((d) => d.id === id);
     let resolve; const promise = new Promise((r) => (resolve = r));
-    const s = new PaintedScene(def, this.loader, () => resolve(s));
+    const env = { maxTex: this.maxTex, aspect: this.aspect, mode: this.mode, viewH: () => this.viewH(), dpr: () => this.dpr };
+    const s = new PaintedScene(def, env, async () => { await this.warm(s); resolve(s); });
     s.promise = promise;
     this.scenes.set(id, s);
     return promise;
   }
 
-  resize() {
+  /** Hand a scene's pictures to the graphics card one at a time, between frames, so nothing stalls when the scene first shows. */
+  async warm(s) {
+    const rest = () => new Promise((r) => setTimeout(r, 30));
+    for (const t of s.textures) { try { this.renderer.initTexture(t); } catch (e) { /* drawn on first use instead */ } await rest(); }
+    try { this.renderer.compile(s.scene, s.camera); } catch (e) { /* compiled on first use instead */ }
+  }
+
+  resize(dpr) {
     const w = this.canvas.clientWidth || window.innerWidth;
-    const h = this.canvas.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
-    this.renderer.setPixelRatio(dpr);
+    const h = this.viewH();
+    this.dpr = dpr ?? Math.min(window.devicePixelRatio || 1, this.maxDpr, this.dprCap ?? 9);
+    this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
-    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    const pw = Math.round(w * this.dpr), ph = Math.round(h * this.dpr);
     this.rtA.setSize(pw, ph); this.rtB.setSize(pw, ph);
     this.post.uniforms.uAspect.value = w / h;
     this.post.uniforms.uTexel.value.set(1 / pw, 1 / ph);
     this.aspect = w / h;
+    for (const s of this.scenes.values()) s.layout(this.aspect, this.mode);
   }
 
+  /** Draw fewer pixels when the device cannot keep up: a softer picture that moves well beats a sharp one that stutters. */
+  ease() {
+    if (this.dpr <= 1) return false;
+    this.dprCap = Math.max(1, this.dpr - 0.25);
+    this.resize();
+    return true;
+  }
+
+  setMode(mode) { this.mode = mode; }
   setPointer(nx, ny) { this.pointer.tx = nx; this.pointer.ty = ny; }
 
   /** Redraw the lettering that lives inside the scenes. */
-  letter() { for (const s of this.scenes.values()) s.letter(); }
+  letter() { for (const s of this.scenes.values()) { s.layout(this.aspect, this.mode); s.letter(); } }
 
   /** A touch or click: the scene on screen answers. */
   poke(nx, ny) { const A = this.state.a && this.scenes.get(this.state.a); return A && A.ready ? A.pokeAt(nx, ny) : false; }
 
   /** state: { a, pa, b, pb, melt, center } where a/b are scene ids. */
   set(state) { Object.assign(this.state, state); }
+
+  draw(S, target) {
+    const r = this.renderer;
+    r.setRenderTarget(target);
+    r.render(S.scene, S.camera);
+    if (S.texts.length) { r.autoClear = false; r.render(S.hud, S.hudCam); r.autoClear = true; }
+  }
 
   render(time) {
     const st = this.state;
@@ -583,22 +1005,20 @@ export class Stage {
     ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
 
     A.update(st.pa, this.aspect, ptr, time);
-    this.renderer.setRenderTarget(this.rtA);
-    this.renderer.render(A.scene, A.camera);
+    this.draw(A, this.rtA);
     let melt = 0;
     if (B && B.ready) {
       B.update(st.pb, this.aspect, ptr, time);
-      this.renderer.setRenderTarget(this.rtB);
-      this.renderer.render(B.scene, B.camera);
+      this.draw(B, this.rtB);
       melt = st.melt;
     }
     if (st.anchor) {
       // the melt starts from a point on a painted layer (the lantern, say), wherever that layer is on screen
-      const m = A.layers[st.anchor.layer];
+      const m = A.find(st.anchor.layer);
       if (m) {
         m.updateMatrixWorld(); A.camera.updateMatrixWorld();
         const v = this._v.set(st.anchor.u - 0.5, 0.5 - st.anchor.v, 0).applyMatrix4(m.matrixWorld).project(A.camera);
-        st.center = [v.x * 0.5 + 0.5, v.y * 0.5 + 0.5];
+        st.center = [clamp(v.x * 0.5 + 0.5, 0.05, 0.95), clamp(v.y * 0.5 + 0.5, 0.05, 0.95)];
       }
     }
     const u = this.post.uniforms;

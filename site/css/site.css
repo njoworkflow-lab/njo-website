@@ -1,4 +1,6 @@
-/* NJO proof scene, third round: the brand's own lettering (brand/visual-world.md, section 2) set inside the paintings. */
+/* NJO proof scene: the brand's own lettering (brand/visual-world.md, section 2) painted inside the scenes.
+   The page in screen heights: opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2210
+   (the same numbers as in js/scenes.js). */
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -12,18 +14,19 @@
 @font-face { font-family: "Marck Script"; src: url("../fonts/marck-script-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE;
+  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --blush: #FFE4E8;
   --display: "Oswald", "Arial Narrow", Arial, sans-serif;
   --text: "Manrope", Arial, sans-serif;
   --hand: "Marck Script", "Segoe Script", cursive;
-  --fg: var(--paper);
+  /* the colour of the lettering: a light pink taken from the paintings, never black; --mark is the small square of an eyebrow */
+  --c: var(--blush); --mark: var(--pink);
   /* one grid for every text: the same sizes and edges all the way down */
-  --head: 3.3vw; --lead: 2.05vw; --eyebrow: max(12px, .95vw); --aside: 2.7vw; --gap: 1.1vw;
+  --head: 3.3vw; --lead: 2.05vw; --eyebrow: max(12px, .95vw); --aside: 2.7vw; --gap: 1.1vw; --foot: max(11px, .86vw);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--ink); -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--paper); font-family: var(--text); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--blush); font-family: var(--text); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 p, h1, h2 { margin: 0; }
@@ -46,7 +49,7 @@ p, h1, h2 { margin: 0; }
 @keyframes breathe { 50% { opacity: .35; } }
 
 /* top bar: the mark, where you are, the language. Nothing else. */
-.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 2vw, 30px); font: 500 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--paper); }
+.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 2vw, 30px); font: 500 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blush); }
 .bar .logo img { width: 40px; height: auto; }
 .bar .grow { flex: 1; }
 .lang { display: flex; gap: 16px; }
@@ -58,60 +61,72 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .scene { position: relative; }
 .melt { height: 170vh; }
 
-/* every text holds a designed place in the picture while the scene acts */
+/* every text holds a designed place on the screen while its part of the scene acts */
 .beat { height: 130vh; }
-.say { position: sticky; top: var(--top, 30vh); margin-left: var(--left, 8vw); width: var(--w, 30vw); color: var(--fg); }
+.say { position: sticky; top: var(--top, 30vh); margin-left: var(--left, 8vw); width: var(--w, 30vw); }
+.say * { color: var(--c); }
+/* with the script running, a text stays where it is and only appears and leaves */
+.is-live .say, .is-stills .say { position: fixed; left: var(--left, 8vw); margin-left: 0; opacity: 0; pointer-events: none; }
 .eyebrow { display: flex; align-items: center; gap: .9em; font: 600 var(--eyebrow)/1 var(--display); letter-spacing: .24em; text-transform: uppercase; margin-bottom: var(--gap); }
-.eyebrow::before { content: ""; width: .8em; height: .8em; background: var(--pink); flex: none; }
+.eyebrow::before { content: ""; width: .8em; height: .8em; background: var(--mark); flex: none; }
 .head { font: 700 var(--head)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.004em; text-wrap: balance; }
 .lead { font: 500 var(--lead)/1.14 var(--display); text-transform: uppercase; letter-spacing: .004em; text-wrap: pretty; }
 .hand { font: 400 var(--aside)/1 var(--hand); }
-.aside { display: inline-block; margin-top: calc(var(--gap) * 1.2); transform: rotate(-3deg); transform-origin: 0 50%; }
-.note { font: 500 13px/1.45 var(--text); opacity: .8; max-width: 46ch; }
+.aside { display: inline-block; margin-top: calc(var(--gap) * 1.2); rotate: -3deg; transform-origin: 0 50%; --c: var(--pink); }
+/* the small line that says what a number counts */
+.foot { font: 500 var(--foot)/1.45 var(--text); margin-top: var(--gap); max-width: 34ch; opacity: .9; }
+.note { font: 500 13px/1.45 var(--text); max-width: 46ch; margin-top: calc(var(--gap) * 1.6); }
 /* a line set to an exact width, so two lines make one block with straight edges */
 .fit + .fit { margin-top: .16em; }
 .fit { display: block; width: max-content; white-space: nowrap; font: 700 10vw/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.pk { --c: var(--pink); }
+
+/* in the moving version every word is painted into the scene itself, so it takes the scene's light and grain
+   and melts with it; the page keeps the same words in the same places for readers that do not see pictures */
+.is-live .say, .is-live .say * { color: transparent; }
+.is-live .say [data-dom] { color: var(--c); }
+.is-live .eyebrow::before { background: transparent; }
+.is-live .aside { rotate: none; }
 
 /* opening */
-.opening { --fg: var(--paper); }
 .b-title { height: 220vh; }
 .b-cap { height: 240vh; }
 .s-title { --top: 10vh; --w: 50vw; --left: 25vw; }
-.title .t1 { color: var(--ink); }
-.title .t2, .fin .f2 { color: var(--pink); }
-.hint { position: absolute; left: 50%; top: 76svh; transform: translateX(-50%); color: var(--paper); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hint { position: absolute; left: 50%; top: 76svh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .hint::after { content: ""; width: 1px; height: 30px; background: currentColor; animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 .s-cap { --top: 33vh; --left: 58vw; --w: 33vw; }
 
-/* chapter I */
-.b-word { height: 280vh; }
-.b-end { height: 170vh; }
-.s-word { --top: 13vh; --left: 30vw; --w: 40vw; }
-.s-word .lead { margin-top: 2vw; }
-.s-one { --top: 31vh; --left: 5vw; --w: 27vw; }
-.s-two { --top: 27vh; --left: 6vw; --w: 30vw; }
-.s-three { --top: 27vh; --left: 68vw; --w: 28vw; }
-.s-end { --top: 12vh; --left: 32vw; --w: 36vw; }
-.s-end .note { position: absolute; top: 74vh; left: 0; right: 0; margin: 0 auto; text-align: center; }
-/* in the moving version these words are painted inside the scene, behind the figures */
-.is-live .title, .is-live .word, .is-live .fin { color: transparent; }
-.is-live .title .t1, .is-live .title .t2, .is-live .fin .f2 { color: transparent; }
+/* the chapters */
+.b-word { height: 240vh; }
+.b-last { height: 150vh; }
+/* chapter I: the word stands in the sky under the arch, its line of text lies on the floor in front */
+#approach .s-word { --top: 9vh; --left: 32vw; --w: 36vw; }
+#approach .s-word .lead { position: absolute; top: 76vh; left: -6vw; width: 48vw; text-align: center; }
+#approach .s-one { --top: 30vh; --left: 39vw; --w: 21vw; }
+#approach .s-two { --top: 28vh; --left: 8vw; --w: 28vw; }
+#approach .s-three { --top: 26vh; --left: 35vw; --w: 22vw; }
+/* chapter II: the title is written on the wall; each text stands beside its group, over the ones left in the dark */
+#strategy .s-word { --top: 20vh; --left: 24vw; --w: 60vw; }
+#strategy .s-word .lead { margin-top: 1.6vw; max-width: 46vw; }
+#strategy .s-one { --top: 30vh; --left: 58vw; --w: 28vw; }
+#strategy .s-two { --top: 30vh; --left: 6vw; --w: 26vw; }
+#strategy .s-three { --top: 30vh; --left: 13vw; --w: 28vw; }
+.s-end { --top: 16vh; --left: 8vw; --w: 30vw; }
 
-@media (max-width: 760px) {
-  :root { --head: 7.6vw; --lead: 5vw; --eyebrow: 12px; --aside: 7vw; --gap: 12px; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* sizes follow the width of the screen, but never grow past what its height can hold */
+  :root { --head: min(7.6vw, 4.3vh); --lead: min(5vw, 2.9vh); --eyebrow: 12px; --aside: min(7vw, 4vh); --gap: 12px; --foot: 12px; }
   .bar { gap: 14px; padding: 12px 16px; font-size: 12px; }
   .bar .marker { display: none; }
   .bar .logo img { width: 34px; }
-  .say { --left: 20px; --w: calc(100vw - 40px); }
-  .s-title { --top: 12vh; --left: 7vw; --w: 86vw; }
-  .s-cap { --top: 12vh; }
-  .s-word { --top: 12vh; --left: 9vw; --w: 82vw; }
-  .s-one, .s-two, .s-three { --top: 11vh; }
+  .scene .say, #approach .say, #strategy .say { --top: 11vh; --left: 20px; --w: min(100vw - 40px, 46vh); }
+  .scene .s-title { --top: 12vh; --left: max(7vw, 50vw - 26vh); --w: min(86vw, 52vh); }
+  .scene .s-cap { --top: 12vh; }
+  #approach .s-word .lead { position: static; width: auto; text-align: left; margin-top: 14px; }
+  #strategy .s-word .lead { margin-top: 14px; max-width: none; }
   .b-visit .aside { display: none; }
-  .s-word .lead { margin-top: 14px; }
-  .s-end { --top: 13vh; --left: 14vw; --w: 72vw; }
-  .s-end .note { top: 70vh; }
+  #strategy .s-end { --top: 54vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
