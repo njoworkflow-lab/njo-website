@@ -35,6 +35,8 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 No shade under text; text is part of the composition · no handwritten face and no side comments · no black lettering, light pink below full strength · scenes close, heroic, alive, with small hidden moves · no element without a reason · no subject visited twice · figures stand on the floor with correct shadows · not limited to NJO's statues: people of other times at work with today's tools in NJO Pink · he reviews a moving page on his own phone and laptop · show ONE still of a new chapter before building it.
 
+**Helpers and cost (owner, 11 Dec 2026):** the strongest model is for design work only: scenes, art direction, the stage. Every helper started for reading, inventories, studies, checks or mechanical edits is given a cheaper model **by name** when it is started; a helper started without a named model takes the session's model, which is the mistake made on 11 Dec. Route each task with `njo-route` before delegating.
+
 **To ask him once (open conflict):** earlier he ruled "no buttons at all" and "no reading sheets, one continuous story". The reference has a chapter list at the left, small buttons and light sheets. With "close to the reference like 100%" now first, ask whether those three come back.
 
 ## 5. How the work goes (his workflow)
