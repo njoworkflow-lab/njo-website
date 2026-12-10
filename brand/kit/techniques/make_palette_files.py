@@ -1,6 +1,6 @@
 import json,struct,os
 from PIL import Image,ImageDraw,ImageFont
-K='/home/claude/NJO_Brand_Kit/'
+K='./'  # run from brand/kit
 C=[('INK','Ink','#1c1719','Primary dark: backgrounds, headlines on light'),
    ('PINK','NJO Pink','#ef3067','Accent: plaques, key numbers, eyebrows, CTAs'),
    ('PAPER','Paper','#f2eeec','Primary light background'),
@@ -37,7 +37,7 @@ def ase(cols):
     return b'ASEF'+struct.pack('>HHI',1,0,len(cols))+blocks
 open(D+'NJO_colors_Adobe.ase','wb').write(ase(C))
 # swatch image
-F='/home/claude/NJO_Brand_Kit/02_Fonts/'
+F='./02_Fonts/'  # the fonts are not in the repo: point this at a local font folder
 fo=ImageFont.truetype(F+'Oswald/Oswald-Bold.ttf',40);fm=ImageFont.truetype(F+'Manrope/Manrope-Medium.ttf',24)
 W=2400;im=Image.new('RGB',(W,1300),'#f2eeec');d=ImageDraw.Draw(im)
 for i,(k,n,h,u) in enumerate(C):
