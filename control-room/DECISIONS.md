@@ -25,3 +25,25 @@ One line per decision: `date · decision · why · alternatives rejected`. A rev
 - **Analytics and search tools.**
 - **Proof for the numbers** and the list of clients who approved being shown (see `brand/identity.md`).
 - **The owner's account limits** on each tool (see `njo-route`).
+
+## 10 Dec 2026 · Typefaces: what the check found
+
+Checked on the foundries' pages and Google Fonts on 10 Dec 2026.
+
+| Reference face | Russian letters | Licence | Web price found |
+|---|---|---|---|
+| PP Neue Montreal (bold grotesque) | Yes | Paid, Pangram Pangram | One style: $40 up to 10k page views a month, $90 up to 25k, $130 up to 50k, $220 up to 100k. Company licences last one year |
+| Cigars (display serif) | No (Latin only) | Paid, Heavyweight | One style from about €120, one-time, by company size. Read by an automated session from the buying widget, not confirmed on a page capture |
+| Imperial Script (script) | No (Latin only) | Free (SIL OFL) | Free |
+
+- **Decision pending with the owner:** buy PP Neue Montreal Bold for the big lettering, or keep the free match.
+- **Free matches with Russian letters, used in the proof scene:** Inter Tight (grotesque), Noto Serif Display at a narrow width (serif), Great Vibes (script). All SIL OFL.
+- The serif and the script cannot follow approach A in Russian, because the reference's faces have no Russian letters. For English they could; mixing two serifs across languages is not recommended.
+- Not verified: the web licence texts themselves; whether a single-style purchase includes the variable file.
+
+## 10 Dec 2026 · Proof scene: how it is built
+
+- Plain page plus one fixed three.js stage (`site/`). No build step yet; the stack decision for the full site stays open until the owner has judged the proof scene.
+- Scenes are painted layers at different depths, moved by scroll; the melt is one full-screen pass over two rendered scenes.
+- Phones use the same stage with their own placing and a lower pixel density. Reduced motion and devices without graphics support get still pictures that cross-fade.
+- `site/art/` holds stand-ins until the painted layers are made. Credits are spent only after the owner's yes.

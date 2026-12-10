@@ -42,3 +42,10 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - The owner's old site files and production videos sit in two cloud folders that are too large to pull whole (the videos are over 7 GB). Ask for the few files needed, one step at a time.
 - Screenshots and downloaded code of the reference are study material kept outside this repo. They are never committed.
 - Some account plugins did not connect in the cloud session of 10 Dec (animated-site templates, Figma, Miro). The plan does not depend on them.
+
+## Update, 10 Dec 2026 (later)
+
+- Draft PR 1 "Bootstrap" is open: https://github.com/njoworkflow-lab/njo-website/pull/1
+- Branch `claude/proof-scene` (stacked on the bootstrap branch) holds the proof scene's engine in `site/`, tested with stand-in layers. See `site/README.md`.
+- **Waiting on the owner:** a credits ceiling for the proof scene's paintings (asked: up to 120 of 731); the PP Neue Montreal decision; "merge" for PR 1.
+- **Next:** paint the two scenes (opening: the fish captain at sea; chapter I: three figures meet), judge each with `njo-art-judge`, cut layers, replace the stand-ins, publish the private page for the owner's phone and laptop.
