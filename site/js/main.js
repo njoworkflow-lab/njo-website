@@ -20,11 +20,39 @@ const viewH = () => probe.offsetHeight || window.innerHeight;
 // narrow: a phone, or any window taller than it is wide (the same rule as in css/site.css)
 const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.innerHeight;
 
+// ---------- the sheets of paper ----------
+// A sheet rises over the painting and is read like a page. While it passes, the story under it waits:
+// the scroll that the scenes and their texts follow (the "story scroll") leaves the sheets out, so the
+// numbers of js/scenes.js stay true whatever the length of a sheet.
+let sheets = [];
+const rawTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+// a place on the page -> its place in the story
+const lay = (p) => { let q = p; for (const s of sheets) q -= clamp(p - s.top, 0, s.h); return q; };
+// how far the page is scrolled -> how far the story is; a sheet takes over when its top edge reaches the middle of the screen
+const story = (y) => { let q = y; for (const s of sheets) q -= clamp(y - s.hold, 0, s.h); return q; };
+// the frame turns to ink over a sheet; true when a sheet hides the whole painting
+function chrome(y) {
+  const vh = viewH();
+  let bar = false, name = false, list = false, covered = false;
+  for (const s of sheets) {
+    const a = s.top - y, b = a + s.h;
+    if (a < 34 && b > 34) bar = true;
+    if (a < 90 && b > 90) name = true;
+    if (a < vh * 0.8 && b > vh * 0.8) list = true;
+    if (a <= 0 && b >= vh) covered = true;
+  }
+  root.classList.toggle('bar-on-sheet', bar);
+  root.classList.toggle('name-on-sheet', name);
+  root.classList.toggle('list-on-sheet', list);
+  return covered;
+}
+
 // ---------- the map of the page ----------
 let map = { scenes: [], melts: [], says: [] };
 function measure() {
   const vh = viewH();
-  const top = (el) => el.getBoundingClientRect().top + window.scrollY;
+  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el); return { el, top: t, h: el.offsetHeight, hold: t - vh * 0.5 }; });
+  const top = (el) => lay(rawTop(el));
   const melts = [...document.querySelectorAll('.melt')].map((el) => {
     const t = top(el), h = el.offsetHeight;
     const c = (el.dataset.center || '0.5,0.5').split(',').map(Number);
@@ -33,7 +61,7 @@ function measure() {
   });
   const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
     const id = el.dataset.scene;
-    const t = top(el), h = el.offsetHeight;
+    const t = top(el), h = lay(rawTop(el) + el.offsetHeight) - t;
     const before = melts.find((m) => m.to === id);
     const after = melts.find((m) => m.from === id);
     return { id, start: before ? before.start : t, end: after ? after.end : t + h - vh * 0.15 };
@@ -42,7 +70,9 @@ function measure() {
   const says = [...document.querySelectorAll('.beat .say')].map((el) => {
     const beat = el.parentElement, sceneEl = el.closest('[data-scene]');
     const stick = parseFloat(getComputedStyle(el).top) || 0;
-    return { el, scene: sceneEl ? sceneEl.dataset.scene : null, t0: top(beat) - stick, travel: Math.max(1, beat.offsetHeight - el.offsetHeight), last: beat.classList.contains('b-last'), o: -1 };
+    // the text just above a sheet leaves as the sheet rises, and does not come back when the sheet has passed
+    const under = sheets.find((s) => s.el === beat.nextElementSibling) || null;
+    return { el, scene: sceneEl ? sceneEl.dataset.scene : null, t0: top(beat) - stick, travel: Math.max(1, beat.offsetHeight - el.offsetHeight), last: beat.classList.contains('b-last'), under, o: -1 };
   });
   map = { scenes, melts, says };
 }
@@ -63,13 +93,14 @@ function stateAt(y) {
 
 // ---------- the texts: each holds one place on the screen, appears and leaves with the scroll ----------
 let stage = null;
-function texts(y) {
+function texts(y, page) {
   const vh = viewH();
   const count = {};
   for (const q of map.says) {
     const t = (y - q.t0) / q.travel;
     const enter = smooth(-0.1, 0.08, t);
-    const o = reduce ? (t > -0.1 && (q.last || t < 0.97) ? 1 : 0) : enter * (q.last ? 1 : 1 - smooth(0.8, 0.97, t));
+    let o = reduce ? (t > -0.1 && (q.last || t < 0.97) ? 1 : 0) : enter * (q.last ? 1 : 1 - smooth(0.8, 0.97, t));
+    if (q.under) { const k = (page - (q.under.top - vh)) / (vh * 0.5); o = reduce ? (k > 0.5 ? 0 : o) : o * (1 - smooth(0.25, 0.95, k)); }
     const dy = reduce ? 0 : (1 - enter) * 0.03 * vh;
     const i = (count[q.scene] = (count[q.scene] ?? -1) + 1);
     if (stage && q.scene) { const s = stage.scenes.get(q.scene); s && s.textState(i, o, dy); }
@@ -89,7 +120,7 @@ function setLang(lang) {
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.ru;
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  if (marker) marker.dataset.cur = '';
+  if (marker) { const cur = marker.dataset.cur; marker.dataset.cur = ''; cur && mark(cur); }
   reletter();
 }
 
@@ -124,6 +155,22 @@ function mark(id) {
   marker.dataset.cur = id;
   const el = document.querySelector(`[data-scene="${id}"]`);
   marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';
+  for (const a of document.querySelectorAll('[data-ch]')) a.setAttribute('aria-current', String(a.dataset.ch === id));
+}
+
+// ---------- the list of chapters ----------
+// On a phone it opens from the small button in the bar. A jump to a chapter is a cut, not a flight through the scenes between.
+let jump = 0;
+const menu = document.querySelector('.menu');
+const openMenu = (on) => { root.classList.toggle('menu-open', on); menu && menu.setAttribute('aria-expanded', String(on)); };
+menu && menu.addEventListener('click', () => openMenu(!root.classList.contains('menu-open')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu(false); });
+for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('click', () => { jump = 3; openMenu(false); });
+// a sheet that changes its height (a font arrives, the language changes) moves everything after it
+if ('ResizeObserver' in window) {
+  let due = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(() => { measure(); onRelaid && onRelaid(); }); });
+  for (const el of document.querySelectorAll('[data-sheet]')) ro.observe(el);
 }
 
 // a window that only grew or shrank by a phone's address bar is the same window
@@ -151,7 +198,8 @@ function runStills() {
   const flash = document.createElement('i');
   stillsBox.appendChild(flash);
   const draw = () => {
-    const y = window.scrollY, st = stateAt(y);
+    chrome(window.scrollY);
+    const y = story(window.scrollY), st = stateAt(y);
     for (const [id, list] of imgs) {
       const p = id === st.a ? st.pa : st.pb;
       let cur = 0;
@@ -165,7 +213,7 @@ function runStills() {
     }
     flash.style.opacity = st.b && !reduce ? Math.exp(-Math.pow((st.melt - 0.3) / 0.12, 2)) * 0.5 : 0;
     mark(st.b && st.melt > 0.5 ? st.b : st.a);
-    texts(y);
+    texts(y, window.scrollY);
   };
   onRelaid = draw;
   relay();
@@ -219,12 +267,16 @@ async function runStage() {
     const dt = Math.min(0.1, raw);
     const target = window.scrollY;
     y += (target - y) * (1 - Math.exp(-dt * 7.5)); // the painting follows the scroll with a little weight
-    if (Math.abs(target - y) < 0.05) y = target;
-    const st = stateAt(y);
-    texts(y);
+    if (Math.abs(target - y) < 0.05 || jump) y = target;
+    if (jump) jump--;
+    const covered = chrome(target);
+    const ys = story(y);
+    const st = stateAt(ys);
+    texts(ys, y);
+    mark(st.b && st.melt > 0.5 ? st.b : st.a);
+    if (covered) return; // a sheet hides the whole painting: nothing to draw
     stage.set(st);
     stage.render((now - t0) / 1000);
-    mark(st.b && st.melt > 0.5 ? st.b : st.a);
     // a device that cannot keep up draws fewer pixels rather than stutter
     if (++settle > 90) {
       slow = raw > 1 / 42 ? slow + 1 : Math.max(0, slow - 2);

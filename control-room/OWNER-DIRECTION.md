@@ -37,7 +37,9 @@ No shade under text; text is part of the composition · no handwritten face and 
 
 **Helpers and cost (owner, 11 Dec 2026):** the strongest model is for design work only: scenes, art direction, the stage. Every helper started for reading, inventories, studies, checks or mechanical edits is given a cheaper model **by name** when it is started; a helper started without a named model takes the session's model, which is the mistake made on 11 Dec. Route each task with `njo-route` before delegating.
 
-**To ask him once (open conflict):** earlier he ruled "no buttons at all" and "no reading sheets, one continuous story". The reference has a chapter list at the left, small buttons and light sheets. With "close to the reference like 100%" now first, ask whether those three come back.
+**Answered (11 Dec 2026):** the chapter list, the small buttons and the rising sheets come back, as in the reference. This replaces his earlier "no buttons at all" and "no reading sheets".
+
+**Modern objects in the scenes (11 Dec 2026, on the first stills of part III):** "that scene is not following the same vibe of the first two approved scenes, it's totally fictitious" (it was set on the Moon) and "if we keep repeating the headphones it will look like a website selling headphones; we have a lot of other elements, or we can even create". So: (1) every scene is a real, believable old-world place in the manner of the hall and the study, never science fiction; (2) no modern object is used twice across the site: headphones are used up (the technology statue, the researcher), so are the pink trainers, the pink laptop, the pink chess piece and the pink balloon; (3) take new objects from NJO's own world (`brand/visual-world.md`, the decks) or invent them.
 
 ## 5. How the work goes (his workflow)
 

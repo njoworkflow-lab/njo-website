@@ -19,6 +19,7 @@ const PINK = '#EF3067', BLUSH = '#FFE4E8';
 
 // The page in screen heights (the same numbers as in css/site.css):
 // opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2210.
+// The sheets of paper are not counted: while one passes, the story waits (js/main.js). Chapter I waits at 1210, chapter II at 2010.
 const O = (y) => y / 580;                 // the opening runs to the end of the first melt
 const C = (y) => (y - 410) / 970;         // chapter I runs from the start of the first melt to the end of the second
 const S = (y) => (y - 1210) / 985;        // chapter II runs from the start of the second melt
@@ -173,7 +174,9 @@ export const SCENES = [
       // the moon in the window, the telescope pointing at it
       end: { at: [0.5, 0.6], depth: 10, box: [0.95, 0.62], narrow: { at: [0.86, 0.75], box: [0.2, 0.5] } },
     },
-    route: road(S, 1210, 1430, STUDY, ['research', 'strategy', 'analytics'], [[S(2040), 'end'], [S(2195), 'end', 'linear', { zoom: 0.95 }]]),
+    // the camera stays with the astronomer while the sheet of the chapter passes (the story waits at 2010), then looks up at the moon
+    route: road(S, 1210, 1430, STUDY, ['research', 'strategy', 'analytics'],
+      [[S(2014), 'analytics', 'linear', { push: 0.1 }], [S(2078), 'end'], [S(2195), 'end', 'linear', { zoom: 0.95 }]]),
     layers: [
       { kind: 'floor', src: A + 'study-room.webp', over: 1 },
       { id: 'room', src: A + 'study-room.webp', depth: 10, fit: 'cover', over: 1, cut: -0.466 },
