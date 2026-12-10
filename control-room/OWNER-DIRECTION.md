@@ -57,6 +57,13 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 - **"The angle is not nice and the table angle is wrong… you must have the skills to judge the generated thing, not take it; review and critique first, for all the next things."** From now on every picture goes through `.claude/skills/njo-art-judge` (its sheet, the 100% look, and the blind check by a fresh helper) before he sees it. A picture with a known defect is fixed or repainted, never shown with an apology.
 - **"In the scene before we are at night, so how do we have morning light in the next scene?"** The light moves forward through the site and never jumps: 0 sunset · I sunset in the hall · II night in the study · III deep night, candle and moon · then first light, morning and day, one step per chapter. Decide each chapter's hour before painting it.
 
+**And, the same evening: "be sure that we are following a good logic for the content of the website, not something empty and just pictures following each other without a real good reading logic."**
+
+- **The reading order (shown to him, waiting for his word):** who we are → how we think (approach) → we study the market (strategy, built) → we shape the product → we give it a name and a face (branding) → we tell its story on film (media production) → we bring it to people (digital and promotion) → what powers it (technology, USHA) → the proof (cases) → where we are → how to start. It is the order the work happens for a client and the order of the decks' five competencies. Where the symptoms chapter sits is still open.
+- **Each chapter reads as three steps in a row,** not three loose facts. Chapter III: the idea ("from 'what if?' to a sample in the hand") → the range → the launch.
+- **Thread proposed to him (yes or no pending):** the same blank pink product travels from chapter III onward: studied here, named and labelled in IV, filmed in V, on the billboard and in hands in VI. If he says yes, this is the one allowed exception to "no modern object twice".
+- **Show the reading order with every picture.** A picture without the lines it carries is "empty".
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
