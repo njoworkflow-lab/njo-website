@@ -82,3 +82,5 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Awaiting:** his yes. Then the content map (above) is drawn on this road, and one still of the next era is shown before anything is built.
 
 - **Owner's objection (same day):** "we are not covering all our content from the PDFs like that at all". He is right: the era table named only chapter headlines. The content map must go **slide by slide** through all three decks (company, cases, myths), the brand book and the knowledge base, and give every slide a place; no slide may be left without a row. Add the stop that was missing from the road: an age-of-sail harbour for geography and branches. The eight lines for Russia need their own place (a market page shown from the Russian version).
+
+- **The owner's documents are now in the repo: `sources/`** (three decks, brand book, knowledge base, slide notes). He does not need to attach them again. Owner's standing instruction: "always make sure that we are covering": check every chapter and the content map against `sources/`.
