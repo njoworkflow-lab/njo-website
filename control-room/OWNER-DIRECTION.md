@@ -17,6 +17,21 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 7. **Coverage** is reached by turning each page of `sources/` into a figure, a thing, a visit or a whole scene, part by part, and checking the content map. Not by pouring the decks onto the page.
 8. **Before building a part:** one still for his eye. Before painting a still: write down what each figure or thing in it stands for. If one stands for nothing, take it out.
 
+**Later the same day: the fish-market still ("The catch of the day") was rejected too.** He saw it in the picture account before I showed it: "what we have done now on Higgsfield is cheap too… let's take part by part… think first about which content is in order and think about the idea how we are going to make it… continue how we did in the proof scenes, because we are getting lost and destroying the beauty that we did."
+
+**Why the three rejected stills looked cheap next to the hall and the study (my reading; check it against the approved scenes in `site/art/` before painting anything):**
+
+- The approved scenes are **spacious, calm and monumental**: a grand empty room or a wide sea, a lot of air, a few full-length dignified figures standing apart, one small modern touch each. The rejected ones were **crowded and close**: a pile of props, a toy robot, a grotesque head filling the frame, one figure with his back to us.
+- The approved scenes were **painted the way the stage needs them**: the place painted empty, then each figure painted alone in the same manner and stood in it. The rejected stills were single one-shot pictures with everything in them.
+- The approved scenes are **noble first and witty second**. The joke is one quiet detail on a serious figure. A scene made of jokes reads as a children's book.
+
+**The order of work for every part, from now on (his words: "part by part"):**
+
+1. **Content first:** which pages of `sources/` this part carries, and the three or so things it must say.
+2. **The idea in words:** the place, the figures, what each stands for, the one modern touch each. Sent to him in chat. **No picture is painted before he agrees to the idea.**
+3. **Then the still, made like the proof scenes:** the empty place, the figures painted separately, assembled on the stage; the still he sees is a frame of the real scene.
+4. **Then the motion,** and the check against `sources/`.
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
