@@ -1,0 +1,29 @@
+NJO BUSINESS SOLUTIONS — COLOR PALETTE
+
+Ink                        #1C1719  RGB 28,23,25  CMYK~ 0/18/11/89
+   Primary dark: backgrounds, headlines on light
+NJO Pink                   #EF3067  RGB 239,48,103  CMYK~ 0/80/57/6
+   Accent: plaques, key numbers, eyebrows, CTAs
+Paper                      #F2EEEC  RGB 242,238,236  CMYK~ 0/2/2/5
+   Primary light background
+Cream                      #F4EFEC  RGB 244,239,236  CMYK~ 0/2/3/4
+   Headlines on dark, cover plaques
+Card White                 #FAF7F5  RGB 250,247,245  CMYK~ 0/1/2/2
+   Logo cards, photo frames, sticker borders
+Blush                      #F7C9D4  RGB 247,201,212  CMYK~ 0/19/14/3
+   Status chips, secondary plaques, soft accents
+Deep Wine                  #7A1032  RGB 122,16,50  CMYK~ 0/87/59/52
+   Rare deep accent, print shadows
+Mist (text on dark)        #CFC4C8  RGB 207,196,200  CMYK~ 0/5/3/19
+   Body text on Ink
+Smoke (labels on dark)     #B8ACB1  RGB 184,172,177  CMYK~ 0/7/4/28
+   Captions, stat labels on Ink
+Ash (footnotes)            #8C7F85  RGB 140,127,133  CMYK~ 0/9/5/45
+   Footnotes, sources
+Hairline on dark           #3A3236  RGB 58,50,54  CMYK~ 0/14/7/77
+   Dividers and card borders on Ink
+Graphite (text on light)   #5A4F54  RGB 90,79,84  CMYK~ 0/12/7/65
+   Body text on Paper
+
+CMYK values are mathematical conversions. For print, proof with the printer and pick the nearest Pantone from a physical swatch book.
+Proportion guide: Ink 50-60% · Paper/Cream 25-35% · Pink 8-12% · Blush/Card ≤5%.

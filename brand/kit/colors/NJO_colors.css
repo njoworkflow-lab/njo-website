@@ -1,0 +1,14 @@
+:root{
+  --njo-ink: #1c1719; /* Ink */
+  --njo-pink: #ef3067; /* NJO Pink */
+  --njo-paper: #f2eeec; /* Paper */
+  --njo-cream: #f4efec; /* Cream */
+  --njo-card: #faf7f5; /* Card White */
+  --njo-blush: #f7c9d4; /* Blush */
+  --njo-deep: #7a1032; /* Deep Wine */
+  --njo-muted-dark: #cfc4c8; /* Mist (text on dark) */
+  --njo-grey-dark: #b8acb1; /* Smoke (labels on dark) */
+  --njo-foot: #8c7f85; /* Ash (footnotes) */
+  --njo-line-dark: #3a3236; /* Hairline on dark */
+  --njo-muted-light: #5a4f54; /* Graphite (text on light) */
+}
