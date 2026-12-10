@@ -91,3 +91,12 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 
 - **11 Dec 2026:** the owner sent ten screenshots of the reference with notes and restated his priorities. Everything is in `control-room/OWNER-DIRECTION.md`, which `CLAUDE.md` now names as the first file to read.
 
+
+## Update, 11 Dec 2026 (the mix plan; awaiting the owner's yes)
+
+- **Both studies are done and in the repo:** `control-room/plans/content-map.md` (every page of `sources/`: 94 pages, 26 cases, about 180 client names, about 125 numbers, 20 myths; totals, gaps, cross-index) and `control-room/plans/reference-parts.md` (the reference part by part: fixed interface, the rhythm of one chapter, twelve chapters, a catalogue of 34 screen types; motion read from stills only).
+- **The mix plan** is with the owner as a private page: https://claude.ai/artifact/2WKhXR17gKSsHKr8gRfQkQ ; its source is `control-room/plans/mix-plan.html`. Twelve parts, each with: the reference screen it follows, the object it is found inside, the source pages it carries, what we add. Built: opening, I Approach (hall), II Strategy (study). New: III What we do · IV Brand (the vase as the first real 3D object) · V Promotion · VI Media production (cinema hall) · VII Cases (library) · VIII Team · IX Offices (harbour) · X Technology and USHA · XI How we start · XII Onward.
+- **Asked of the owner on that page:** (1) bring back the chapter list, small buttons and rising sheets, as in the reference (lead recommends yes: the sheets are how the content is covered); (2) the twelve parts; (3) go.
+- **After his yes, in order:** (1) the reference's frame on what is built: left chapter list, sheets under the hall and the study filled from the content map; (2) part III, a still first; (3) one part at a time.
+- **Missing from the owner:** a 21-slide B2B cases deck named in the knowledge base; the films and two cloud folders; office addresses; sources for numbers on five case slides.
+- **Helpers:** name a cheaper model when starting any helper that reads, lists or checks (owner's rule; see `OWNER-DIRECTION.md`).
