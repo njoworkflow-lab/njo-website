@@ -9,6 +9,8 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 3. **Interesting concepts, like the reference:** odd, witty, "how did they think of that". Fuse the ideas of section 3 into the reference's way, never instead of it.
 4. **One manner of painting:** rich old-master oil, as in the sea, the hall and the study. A flat poster-like chapter was rejected: "looks like kids stories".
 
+**11 Dec 2026, the owner on the legal risk:** "we accept that legal risk 100%… let's continue". What this changes: everything that can be followed is followed without holding back: the kinds of screen, the formation, the sizes, the motion, the transitions, the interface (chapter list, small buttons, light sheets), the fusion of old paintings with today's objects. What it does not change: the lead does not take the reference's own files (pictures, 3D models, code, typeface files) or its texts, and does not redraw one specific painting of theirs figure for figure. The honest route to the same look: real old-master paintings that are in the public domain (museums' open collections) as the base, with today's objects fused in, plus new pictures painted in that manner. Check in the study whether the reference builds its scenes the same way.
+
 ## 2. What he said about the reference's screens (11 Dec 2026, ten screenshots)
 
 | Reference screen | What is on it | His note |
