@@ -32,6 +32,15 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 3. **Then the still, made like the proof scenes:** the empty place, the figures painted separately, assembled on the stage; the still he sees is a frame of the real scene.
 4. **Then the motion,** and the check against `sources/`.
 
+**The same evening he said "looping", and the shipyard picture was rejected too.** His words: "the conflict now is that we are making chaos. What is our concept now and our style, and how are we going to connect the slides together, and where will the content be placed… now we are looping for nothing… even the generating quality and the ideas are really bad and make no sense… you were on the right path until scene two." By the project rule, iteration stopped and he was given one page with the whole road: `control-room/plans/road.html`. **Until he answers that page, paint nothing and propose no new scene.**
+
+**What the road page fixes (waiting for his yes; if he changes it, his version replaces this):**
+
+- **Concept:** "We have always been there." A walk through old paintings in which people of the past already do NJO's work, each with one tool of today in NJO Pink; the captain sails from painting to painting; the journey (the name) is the hidden layer.
+- **Rule the rejected pictures broke:** the figures really do the job the chapter is about (strategists play chess, the analyst looks through a telescope). **No riddles or metaphors** such as fish for services or a ship for a product.
+- **Build of every chapter:** enter with the giant word, three figures visited with one short line each, end on one glowing thing whose light opens the next painting (lantern, laptop and moon are built).
+- **Order:** 0 Opening · I Approach · II Strategy and analytics · III Product and innovation (inventor's workshop) · IV Branding and design (painter's atelier, the vase) · V Creative and media production (court theatre, his films) · VI Digital and promotion (market square) · VII Technology and USHA (clockmaker's workshop, storm night) · VIII Diagnosis (doctor's room, the eleven symptoms) · IX Cases and clients (library) · X The world (harbour) · XI How we start (the quay; boat, yacht, liner; the reserved table). Figures in III to XI are drafts, settled one chapter at a time, in words before any picture.
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).

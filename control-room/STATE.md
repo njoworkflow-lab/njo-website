@@ -127,3 +127,10 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Part III idea proposed in words only (waiting for his yes; nothing painted):** a great shipyard at morning, "every product is a ship". Three visits: the drawing table (a new product), the row of hulls from small to large (the range), the launch down the slip (the launch). One modern touch each, none used before.
 - Picture credits: 600.37 left.
 - **He asked for one picture of the shipyard to judge the idea (11 Dec 2026).** Shown on the private picture page (slug `2cadf33c-2491-4d66-adee-e3a3555cac4b`): a vast timber shipbuilding hall open to the sea at sunrise, a great hull on the slip seen from the bow; left, two shipwrights at a plan with pink paper notes; right, a woman measuring a row of five ship models; centre, the master in a pink hard hat with an axe at the launching rope. A second, wider variant (open beach, small figures) was not shown. **Waiting for his yes or his changes; nothing of part III is built.** His notes to watch: its sunrise is close to the hall's sunset. Picture credits: 596.37 left.
+
+## Update, 11 Dec 2026, night (he said "looping"; one page with the whole road is with him)
+
+- **The shipyard picture is rejected** ("ideas are really bad and make no sense", "generating quality bad"). He asked what the concept and the style are, how the scenes connect, and where the content goes.
+- **Answer given:** the road page, `control-room/plans/road.html` (private page for him: the artifact titled "NJO website: the whole road"). It supersedes `mix-plan.html` and the earlier order in this file.
+- **Two questions are with him:** is this the road (yes or changes); and was the shipyard wrong in idea, in look, or both.
+- **Do nothing else until he answers.** No pictures, no scene ideas. Picture credits: 596.37 left.
