@@ -62,3 +62,14 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Next session, in order:** (1) get his answer on the direction; (2) paint ONE test picture of the next chapter's room in the oil manner and show it to him as a still before building anything, since manner is his to judge; (3) only after his yes: groups, layers, build with the room engine (`site/README.md`), checks at six window shapes, publish, record. Chapter III's words ("Brand": naming, identity, packaging, from `brand/identity.md` lists A and B) were drafted and can be reused.
 - How a room chapter is made: a 4:3 painting of the empty room with no floor shadows; figure groups on transparent grounds painted with the room as reference; measure the wall's base line and the floor's vanishing line; `stand()` each group; stops and a `road()`.
 
+
+## Update, 10 Dec 2026 (end of session; the owner's open question)
+
+- The owner finds "one voyage" not bad as a concept and will look at it again after the reset. His bigger question: how the site covers **all** the material he sent (three decks, brand book, knowledge base) and the media production library, while keeping the flow of stories, checkpoints, wild ideas and odd inserts.
+- Lead's answer given to him (awaiting his yes): five kinds of place on one road.
+  1. **Chapters (ports):** one idea each, three short lines. The hook, never the whole information.
+  2. **Checkpoints:** short moments between chapters for hard facts: the numbers with footnotes, the five steps, the three formats.
+  3. **Odd inserts:** the myths deck and the eleven owner "symptoms" as short surprises on the road.
+  4. **Doors:** an object inside a painting opens the full information without breaking the story (a book in the library opens a case; the vase opens branding). Behind each door a calm page with everything from the decks; these pages also serve search engines.
+  5. **The gallery:** NJO's real videos play inside painted frames in the media production chapter; a tap opens the full film. Short loops of the same films appear in other chapters and on case pages.
+- **First job of the next session:** one private page, the **content map**: every item of his documents in a table with the place it takes on the site (chapter, checkpoint, insert, door or gallery), marked "in", "needs his input" or "left out, with the reason". He approves it before any new scene is painted. Sources: `brand/identity.md`, `knowledge/`, `control-room/plans/work-map.md`; the decks' notes were outside the repo and must be re-read from his uploads if needed.
