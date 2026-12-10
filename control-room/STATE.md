@@ -41,12 +41,12 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - Screenshots and downloaded code of the reference are study material kept outside this repo. They are never committed.
 - Some account plugins did not connect in the cloud session of 10 Dec (animated-site templates, Figma, Miro). The plan does not depend on them.
 
-## Update, 10 Dec 2026 (evening)
+## Update, 10 Dec 2026 (night)
 
 - Draft PR 1 "Bootstrap": https://github.com/njoworkflow-lab/njo-website/pull/1 . Waits for the owner's word "merge".
-- Draft PR 2 "Proof scene" (branch `claude/proof-scene`, stacked on the bootstrap branch): the engine with the real painted layers and the measured typefaces. See `site/README.md`.
-- The proof scene is on a private page for the owner: https://claude.ai/artifact/Pkk6e679RmrVXmy3vtPZKt
-- New owner rules: the lead decides technical questions; picture credits are spent at the lead's judgement (`DECISIONS.md`).
-- Credits: 32.5 spent on ten painted layers; 698.6 left.
-- **Waiting on the owner:** his judgement of the proof scene on his phone and laptop (look and smoothness); "merge" for PR 1.
-- **Next after his judgement:** fix what he names; one real 3D object in the proof scene; then the stack decision and the words for all twelve stops.
+- Draft PR 2 "Proof scene" (branch `claude/proof-scene`): round two after the owner's review. See `site/README.md` and the last section of `DECISIONS.md`.
+- Private page for the owner: https://claude.ai/artifact/Pkk6e679RmrVXmy3vtPZKt
+- Owner rules now in force: one continuous story with no reading sheets; no shade under text; close, heroic, living scenes; no element without a reason; the lead decides technical questions; credits at the lead's judgement.
+- Credits: 44.25 spent in total; 686.87 left.
+- **Waiting on the owner:** his pick of lettering set (1, 2 or 3) and his judgement of round two on his phone and laptop; "merge" for PR 1.
+- **Next:** fix what he names; then the story map for all twelve stops as one flow (how each chapter hands over to the next, which art tradition each uses), for his yes before more scenes are painted.

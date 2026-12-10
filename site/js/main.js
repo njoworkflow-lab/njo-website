@@ -32,8 +32,7 @@ function measure() {
     const after = melts.find((m) => m.from === id);
     return { id, start: before ? before.start : t, end: after ? after.end : t + h - vh * 0.15 };
   });
-  // opaque sections that hide the stage (so it can rest)
-  const covers = [...document.querySelectorAll('.sheet')].map((el) => ({ start: top(el), end: top(el) + el.offsetHeight - vh }));
+  const covers = [];
   map = { scenes, melts, covers };
 }
 
@@ -61,8 +60,27 @@ function setLang(lang) {
     el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.ru;
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  if (marker) marker.dataset.cur = '';
   measure();
+  reletter();
 }
+
+// the word painted inside the scene follows the page: its language and its lettering set
+function reletter() {
+  const st = window.__stage;
+  if (!st) return;
+  const done = () => st.letter();
+  const w = document.querySelector('.word');
+  const cs = w && getComputedStyle(w);
+  if (cs && document.fonts && document.fonts.load) document.fonts.load(`${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`, w.textContent).then(done, done); else done();
+}
+for (const b of document.querySelectorAll('[data-type-set]')) b.addEventListener('click', () => {
+  root.dataset.type = b.dataset.typeSet;
+  for (const o of document.querySelectorAll('[data-type-set]')) o.setAttribute('aria-pressed', String(o === b));
+  try { sessionStorage.setItem('njo-type', b.dataset.typeSet); } catch (e) { /* private mode */ }
+  measure(); reletter();
+});
+try { const t = sessionStorage.getItem('njo-type'); if (t) document.querySelector(`[data-type-set="${t}"]`)?.click(); } catch (e) { /* private mode */ }
 for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));
 
 // ---------- chapter marker in the bar ----------
@@ -71,8 +89,27 @@ function mark(id) {
   if (!marker || marker.dataset.cur === id) return;
   marker.dataset.cur = id;
   const el = document.querySelector(`[data-scene="${id}"]`);
-  marker.textContent = (el && el.dataset.label) || '';
+  marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';
 }
+
+// ---------- the short texts of a chapter ----------
+const says = [...document.querySelectorAll('.beat .say')];
+function beats() {
+  const vh = window.innerHeight;
+  for (const el of says) {
+    const wrap = el.parentElement.getBoundingClientRect();
+    const stick = parseFloat(getComputedStyle(el).top) || 0;
+    const travel = Math.max(1, wrap.height - el.offsetHeight);
+    const t = (stick - wrap.top) / travel;
+    const last = el.parentElement.classList.contains('b-end');
+    const o = reduce ? 1 : smooth(-0.1, 0.08, t) * (last ? 1 : 1 - smooth(0.8, 0.97, t));
+    el.style.opacity = o.toFixed(3);
+    el.style.transform = reduce ? '' : `translateY(${((1 - smooth(-0.1, 0.08, t)) * 0.03 * vh).toFixed(1)}px)`;
+    el.style.pointerEvents = o < 0.5 ? 'none' : '';
+  }
+}
+window.addEventListener('scroll', beats, { passive: true });
+window.addEventListener('resize', beats);
 
 // ---------- still pictures: reduced motion, or no graphics support ----------
 function runStills() {
@@ -80,7 +117,7 @@ function runStills() {
   const imgs = new Map();
   for (const s of SCENES) {
     const im = new Image();
-    im.src = s.still; im.alt = ''; im.decoding = 'async';
+    im.src = (window.innerWidth / window.innerHeight < 0.85 && s.stillPortrait) || s.still; im.alt = ''; im.decoding = 'async';
     stillsBox.appendChild(im); imgs.set(s.id, im);
   }
   const flash = document.createElement('i');
@@ -96,7 +133,7 @@ function runStills() {
     flash.style.opacity = st.b && !reduce ? Math.exp(-Math.pow((st.melt - 0.3) / 0.12, 2)) * 0.5 : 0;
     mark(st.b && st.melt > 0.5 ? st.b : st.a);
   };
-  measure(); draw();
+  measure(); draw(); beats();
   window.addEventListener('scroll', draw, { passive: true });
   window.addEventListener('resize', () => { measure(); draw(); });
   root.classList.add('is-ready');
@@ -112,6 +149,7 @@ async function runStage() {
     stage = new Stage(canvas, SCENES, { maxDpr: coarse ? 1.5 : 1.75 });
   } catch (e) { return runStills(); }
   window.__stage = stage; // for the automated checks
+  root.classList.add('is-live');
 
   measure();
   let y = window.scrollY;
@@ -119,13 +157,20 @@ async function runStage() {
   let visible = true;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.search.includes('mode=') || location.replace(location.pathname + '?mode=stills'); });
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
-  window.addEventListener('resize', () => { stage.resize(); measure(); });
+  window.addEventListener('resize', () => { stage.resize(); measure(); stage.letter(); });
+  // a click or a tap on a figure: it answers (the boat rocks, the captain blinks, the balloon swings)
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button')) return;
+    stage.poke((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
+  }, { passive: true });
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     stage.setPointer((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
   }, { passive: true });
 
   await stage.load(SCENES[0].id);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reletter);
+  beats();
   root.classList.add('is-ready');
   for (const s of SCENES.slice(1)) stage.load(s.id); // the rest arrive behind the first scene
 
@@ -151,13 +196,3 @@ window.addEventListener('load', measure);
 
 const gl = (() => { try { const c = document.createElement('canvas'); return c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { return null; } })();
 if (forced === 'stills' || reduce || !gl) runStills(); else runStage();
-
-// the bar turns dark while a light sheet sits under it
-const bar = document.querySelector('.bar');
-const sheets = [...document.querySelectorAll('.sheet')];
-function barTone() {
-  const on = sheets.some((s) => { const r = s.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
-  bar.classList.toggle('on-sheet', on);
-}
-window.addEventListener('scroll', barTone, { passive: true });
-barTone();

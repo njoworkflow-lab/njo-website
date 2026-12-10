@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-type="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1C1719">
+<meta name="theme-color" content="#14110f">
 <title>NJO Business Solutions: proof scene</title>
-<meta name="claude:search" content="A proof scene for a company website: two painted scenes that move in depth as you scroll, joined by a light burst that melts one painting into engraved lines and into the next. The visitor scrolls from an opening sea scene with a fish captain in a small boat to a chapter called Approach, with a reading sheet of text and cards. Old-master oil painting look with one loud pink, in Russian and English. A scroll story, parallax landing page, animated chapter page.">
-<link rel="preload" href="fonts/inter-tight-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="claude:search" content="A proof scene for a company website: painted scenes that move in depth as you scroll, joined by a light burst that melts one painting into engraved lines and into the next. The visitor scrolls from a sea scene with a fish captain in a small boat and a giant marble head, to a chapter called Approach where a colossal statue in three broken pieces joins into one while short texts appear beside it. Old-master oil painting look with one loud pink, in Russian and English, with a switch between three lettering styles. A scroll story, parallax landing page, animated chapter page.">
+<link rel="preload" href="fonts/cormorant-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -17,48 +17,74 @@
 <div class="veil" aria-hidden="true"><img src="art/njo-mark-white.svg" alt="" width="56" height="56"></div>
 
 <header class="bar">
-  <a class="logo" href="#top" aria-label="NJO Business Solutions"><img src="art/njo-mark-white.svg" alt="" width="44" height="44"></a>
+  <a class="logo" href="#top" aria-label="NJO Business Solutions"><img src="art/njo-mark-white.svg" alt="" width="40" height="40"></a>
   <span class="marker" data-marker aria-hidden="true"></span>
   <span class="grow"></span>
   <div class="lang" role="group" aria-label="Язык / Language">
-    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ru" aria-pressed="true">Рус</button>
+    <button type="button" data-lang="en" aria-pressed="false">Eng</button>
   </div>
-  <a class="pill" href="#contact" data-en="Discuss a project">Обсудить проект</a>
+  <a class="btn" href="#contact"><span data-en="Discuss a project">Обсудить проект</span><i aria-hidden="true"></i></a>
 </header>
 
 <main id="top">
   <section class="scene opening" data-scene="opening" data-label="NJO Business Solutions">
     <div class="hero">
-      <h1 class="frame" data-en="Business is an <span class=&quot;script&quot;>adventure</span>">Бизнес — это <span class="script">приключение</span></h1>
+      <div class="frame">
+        <h1><span data-en="Business is an">Бизнес — это</span> <span class="script" data-en="adventure">приключение</span></h1>
+      </div>
       <p class="hint" data-en="Scroll">Листайте</p>
     </div>
   </section>
 
-  <div class="melt" data-from="opening" data-to="approach" data-center="0.62,0.58" data-center-portrait="0.84,0.55" data-anchor="3,0.868,0.414" aria-hidden="true"></div>
+  <div class="melt" data-from="opening" data-to="approach" data-center="0.7,0.5" data-center-portrait="0.7,0.5" data-anchor="4,0.868,0.414" aria-hidden="true"></div>
 
-  <section class="scene chapter" id="approach" data-scene="approach" data-label="I · Подход">
-    <p class="num">I</p>
-    <h2 class="word" data-en="Approach">Подход</h2>
-    <p class="lead" data-en="We join what others keep apart: <em>business, technology and creative</em> in one team.">Мы соединяем то, что другие разделяют: <em>бизнес, технологии и креатив</em> в одной команде.</p>
-  </section>
-
-  <section class="sheet" id="contact">
-    <div class="in">
-      <p class="eyebrow" data-en="Chapter I · Approach">Глава I · Подход</p>
-      <h3 data-en="Three crafts usually bought from three different contractors. Here they sit at one table.">Три ремесла, которые обычно покупают у трёх разных подрядчиков. У нас они за одним столом.</h3>
-      <ul class="cards">
-        <li><span class="tag" data-en="Business">Бизнес</span><p data-en="First the numbers and the market, then the idea.">Сначала цифры и рынок, потом идея.</p></li>
-        <li><span class="tag" data-en="Technology">Технологии</span><p data-en="Tools that take the routine away and leave people the decisions.">Инструменты, которые забирают рутину и оставляют людям решения.</p></li>
-        <li><span class="tag" data-en="Creative">Креатив</span><p data-en="A picture people remember, and can tell apart from the others.">Образ, который запоминают и не путают с другими.</p></li>
-      </ul>
-      <div class="end">
-        <a class="pill" href="#top" data-en="Back to the start">В начало</a>
-        <p class="note" data-en="This is a test page: one opening, one chapter and the passage between them. The words are drafts.">Это пробная страница: вступление, одна глава и переход между ними. Тексты черновые.</p>
+  <section class="scene chapter" id="approach" data-scene="approach" data-label="I · Подход" data-label-en="I · Approach">
+    <div class="beat b-word">
+      <div class="say top">
+        <p class="num">I</p>
+        <h2 class="word" data-en="Approach">Подход</h2>
+      </div>
+    </div>
+    <div class="beat b-lead">
+      <div class="say">
+        <p class="lead" data-en="<span class=&quot;dc&quot;>W</span>e join what others keep apart: business, technology and creative in one team."><span class="dc">М</span>ы соединяем то, что другие разделяют: бизнес, технологии и креатив в одной команде.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="say">
+        <p class="tag" data-en="Business">Бизнес</p>
+        <p class="line" data-en="First the numbers and the market, then the idea.">Сначала цифры и рынок, потом идея.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="say">
+        <p class="tag" data-en="Technology">Технологии</p>
+        <p class="line" data-en="Tools that take the routine away and leave people the decisions.">Инструменты, которые забирают рутину и оставляют людям решения.</p>
+      </div>
+    </div>
+    <div class="beat">
+      <div class="say">
+        <p class="tag" data-en="Creative">Креатив</p>
+        <p class="line" data-en="A picture people remember, and can tell apart from the others.">Образ, который запоминают и не путают с другими.</p>
+      </div>
+    </div>
+    <div class="beat b-end" id="contact">
+      <div class="say">
+        <p class="line" data-en="Three crafts usually bought from three contractors. Here they are one figure.">Три ремесла обычно покупают у трёх подрядчиков. У нас это одна фигура.</p>
+        <p class="acts"><a class="btn" href="#top"><span data-en="Back to the start">В начало</span><i aria-hidden="true"></i></a></p>
+        <p class="note" data-en="A test page: one opening, one chapter and the passage between them. The words are drafts.">Пробная страница: вступление, одна глава и переход между ними. Тексты черновые.</p>
       </div>
     </div>
   </section>
 </main>
+
+<div class="typeswitch" role="group" aria-label="Lettering test">
+  <span data-en="Lettering">Шрифт</span>
+  <button type="button" data-type-set="1" aria-pressed="true">1</button>
+  <button type="button" data-type-set="2" aria-pressed="false">2</button>
+  <button type="button" data-type-set="3" aria-pressed="false">3</button>
+</div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

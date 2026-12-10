@@ -74,3 +74,23 @@ Method: each candidate was drawn letter by letter at the same capital height as 
 - The raw files stay outside the repo; `site/art/` holds the cut and compressed layers.
 - The light burst of the melt is tied to a point on a painted layer (the captain's lantern), so it stays on the flame at every screen size.
 - The private page for the owner is published from `site/` as it is. In the viewer check it opens with no errors; that check has no graphics support, so it showed the still-picture mode only.
+
+## 10 Dec 2026 · Owner's review of the first proof, and round two
+
+The owner scrolled the first proof and called it "a nice base, about 40% of the reference". His points, each now a rule:
+
+- 2026-12-10 · **No reading sheets. The site is one continuous story** (owner) · the pale sheets of the reference break the world into "scenes, then a document"; he wants journeys, styles, scenes and ideas to flow into each other · keeping the reference's sheet-after-scene rhythm rejected. Consequence: every text and card lives inside a scene, and each chapter's content is told by the scene itself (camera, light, pieces).
+- 2026-12-10 · **Never a shade, glow or plate under text to make it readable** (owner: "this is very cheap") · text is part of the composition: each painting is composed with a calm area for it, and the big chapter word is painted inside the scene, behind the figure · darkening the picture under the text rejected.
+- 2026-12-10 · **Scenes are close, heroic and strange, and they are alive** (owner) · the first chapter scene was three statues standing in a row with pasted-on light; the reference's scenes are close-ups with small and hidden movements · figures placed side by side as cut-outs rejected.
+- 2026-12-10 · **No element without a reason** (owner, about a ribbon) · every object in a scene either tells the chapter's idea or reacts to the visitor.
+- 2026-12-10 · **One painting, then layers** (lead, technical) · each scene is painted whole first, so light and shadow belong together; the background without the figure and the figure alone are then made from that painting · painting each layer separately (round one) rejected: it caused the mismatched light the owner saw.
+- 2026-12-10 · **Buttons are small paper tags with a pink arrow square; engraved lines run across them under the pointer** (lead) · takes the reference's small tag buttons and ties them to the engraving of the melt · round pills rejected by the owner as off style.
+- 2026-12-10 · **Lettering: the owner chooses from three sets shown live in the scene** · he found the first typefaces "basic, like default fonts", although they measured closest to the reference's (which are themselves plain; their effect comes from how they are set). Sets on the proof page: 1 Cormorant throughout (classical, sharp); 2 Inter Tight with Source Serif 4 (closest to the reference); 3 Unbounded with Source Serif 4 italic (poster). All free, all with Russian letters, each with its licence in `site/fonts/`. In all three: giant chapter word, small tight text, a script capital to open a sentence, as in the reference · `[CONFIRM: owner's pick; or custom-drawn chapter words as a further step]`.
+
+Round two as built:
+
+- **Opening:** the fish captain rows past a colossal marble head with pink headphones, half sunk in the sea. The title sits in a thin frame between them. Moving details: the sea ripples, the lantern flickers, the captain blinks, dust drifts in the light, the balloon sways. A click or tap on the captain, the head or the balloon makes it rock.
+- **Chapter I:** one colossal statue (blazer for business, headphones and laptop for technology, brush for creative) cut along two cracks into three pieces. The scroll joins them; the seams light up in NJO Pink and stay as fine veins. Then the camera visits each piece while its text appears and the other two step back. The captain of the opening rows by, tiny, far in the background.
+- **Credits:** 11.75 for four pictures (the whole painting, its empty background, the isolated statue, the marble head). Balance 686.87.
+- **Checked** in the test browser at 1440 × 810 and 390 × 844: no page errors, no failed requests, no sideways scroll, three lettering sets, both languages, still-picture mode with its own upright pictures, a click on the captain.
+- **Not checked:** smoothness and the moving version inside the private preview page (the checks there have no graphics support). The new pictures were judged by eye, not with the art-judge script.
