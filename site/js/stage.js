@@ -377,12 +377,6 @@ function blockCanvas(say, dpr) {
     if (spaced) g.letterSpacing = `${ls}px`;
     const m0 = g.measureText('Hg');
     const asc = m0.fontBoundingBoxAscent ?? fs * 0.92;
-    const tilt = el.closest('.aside');
-    if (tilt) {
-      // the handwritten asides sit a little askew
-      const ar = tilt.getBoundingClientRect(), ox = ar.left, oy = ar.top + ar.height / 2;
-      g.save(); g.translate(ox, oy); g.rotate((-3 * Math.PI) / 180); g.translate(-ox, -oy);
-    }
     const re = spaced || !ls ? /\S+/g : /\S/g;
     for (let m; (m = re.exec(node.data));) {
       range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
@@ -391,7 +385,6 @@ function blockCanvas(say, dpr) {
       g.fillText(upper ? m[0].toUpperCase() : m[0], r.left, r.top + asc);
       any = true;
     }
-    if (tilt) g.restore();
   }
   // the small square that opens an eyebrow line
   for (const e of say.querySelectorAll('.eyebrow')) {

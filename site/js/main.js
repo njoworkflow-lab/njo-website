@@ -112,7 +112,7 @@ function relay() {
 }
 function reletter() {
   const text = [...document.querySelectorAll('.say')].map((e) => e.textContent).join('');
-  const faces = ['700 100px Oswald', '500 100px Oswald', '600 100px Oswald', '400 100px "Marck Script"', '500 100px Manrope'];
+  const faces = ['700 100px Oswald', '500 100px Oswald', '600 100px Oswald', '500 100px Manrope'];
   if (document.fonts && document.fonts.load) Promise.all(faces.map((f) => document.fonts.load(f, text + text.toUpperCase()))).then(relay, relay); else relay();
 }
 for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));

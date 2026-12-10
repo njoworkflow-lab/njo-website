@@ -9,7 +9,7 @@ An opening, two chapters and the two melts between them: the test of whether the
 | `js/scenes.js` | The scene sheets: layers, the room's floor, the figures, the stops and the camera's road, wide and narrow framing, the list of still pictures per moment |
 | `js/main.js` | Reads the scroll once per frame, smooths it, and drives pictures, camera and texts from that one value. Fits the title lines. A still-picture mode for reduced motion and for devices without graphics support, with one still per moment |
 | `vendor/` | three.js 0.187.0 as one file, with its licence |
-| `fonts/` | NJO's brand typefaces: Oswald (display, capitals) and Manrope (text). Marck Script stands in for the brand's handwritten accent until that face's web licence is confirmed. All three under the SIL Open Font Licence, each with its licence file |
+| `fonts/` | NJO's brand typefaces: Oswald (display, capitals) and Manrope (text). Both under the SIL Open Font Licence, each with its licence file |
 | `art/` | The painted layers, cut and compressed, and the still pictures (wide and upright, `-p`) |
 
 Scroll map, in screen heights (the same numbers are in `css/site.css` and `js/scenes.js`): opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2210.

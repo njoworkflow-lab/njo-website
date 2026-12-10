@@ -121,9 +121,10 @@ export const SCENES = [
     },
     route: road(C, 410, 630, HALL, ['left', 'mid', 'right'], [[C(1380), 'laptop', 'in']]),
     layers: [
-      { src: A + 'approach-sky.webp', depth: 14, fit: 'cover', over: 1.3 },
-      { kind: 'rays', depth: 13.6, size: 1.7, x: -0.321, y: -0.218, color: 0xffb26a, opacity: 0.5 },
-      { kind: 'glow', depth: 13.6, size: 0.5, x: -0.321, y: -0.218, color: 0xffd9a0, flicker: 0.06, opacity: 0.5 },
+      { id: 'sky', src: A + 'approach-sky.webp', depth: 14, fit: 'cover', over: 1.3 },
+      // the light belongs to the painted sun: pinned to its place in the sky, so there is one sun from every stop
+      { kind: 'rays', attach: { to: 'sky', u: 0.3055, v: 0.6142 }, size: 1.3, color: 0xffb26a, opacity: 0.5 },
+      { kind: 'glow', attach: { to: 'sky', u: 0.3055, v: 0.6142 }, size: 0.385, color: 0xffd9a0, flicker: 0.06, opacity: 0.5 },
       // the balloon of the opening has followed you here
       { src: A + 'opening-prop.webp', depth: 13.2, fit: 'sprite', alpha: true, size: 0.05, shade: 0.8, x: keys(C, [[410, 0.16], [1380, 0.04]]), y: 0.74,
         float: { y: 0.004, rot: 0.03, speed: 0.4 } },

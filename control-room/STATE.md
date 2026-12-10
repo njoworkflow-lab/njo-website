@@ -51,3 +51,14 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - Credits: 97.25 spent in total; 633.87 left.
 - **Waiting on the owner:** his judgement of round four on his phone and laptop (smoothness above all); "merge" for PR 1.
 - **Next:** fix what he names; a real 3D object in one scene; then the story map for all twelve stops as one flow, with the painting tradition of each, for his yes before more scenes are painted.
+
+## Update, 10 Dec 2026 (round five; read this first)
+
+- The owner called round four "simply perfect". Round five fixed his two points (one sun in the hall; no handwritten face, no side comments) and is on the private page and in draft PR 2.
+- **A third chapter was tried and rejected.** A flat, poster-like manner read as "kids stories". Rule now in `DECISIONS.md`: every scene stays in the old-master oil manner; only era, place, light and subject change. Nothing of that chapter is in the repo.
+- His four draft ideas (library for cases, logos by kind of business, storm-night laboratory for technologies, age-of-sail harbour for branches) are recorded as ideas, not orders.
+- Credits: 118.75 spent in total; 612.37 left.
+- **Waiting on the owner:** his choice of direction for the next chapters (the lead proposed "one voyage"); "merge" for PR 1.
+- **Next session, in order:** (1) get his answer on the direction; (2) paint ONE test picture of the next chapter's room in the oil manner and show it to him as a still before building anything, since manner is his to judge; (3) only after his yes: groups, layers, build with the room engine (`site/README.md`), checks at six window shapes, publish, record. Chapter III's words ("Brand": naming, identity, packaging, from `brand/identity.md` lists A and B) were drafted and can be reused.
+- How a room chapter is made: a 4:3 painting of the empty room with no floor shadows; figure groups on transparent grounds painted with the room as reference; measure the wall's base line and the floor's vanishing line; `stand()` each group; stops and a `road()`.
+

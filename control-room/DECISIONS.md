@@ -138,3 +138,21 @@ Round four as built:
 - **Checked** in the test browser at six window shapes (1440 × 810, 1920 × 1080, 1200 × 900, 1000 × 1000, 554 × 755, 390 × 844): no page errors, no failed requests, no sideways scroll, no text past the screen's edge at twelve stops, both languages, still-picture mode, a click on the captain and on the cat.
 - **Not checked:** smoothness, and the moving version inside the private preview page (no graphics support in the checks). The pictures were judged by eye, not with the art-judge script. No 3D object yet. The narrow view of the chess players crops both men's backs on the slimmest phones.
 
+## 10 Dec 2026 · Owner's review of round four, and round five
+
+The owner's verdict on round four: "thats simply perfect". Two fixes asked for and made; one new chapter tried and rejected.
+
+- 2026-12-10 · **One sun in the hall** (owner) · the rays and the glow stood beside the painted sun and read as a second sun · both are now pinned to the painted sun's place in the sky picture, so they stay on it from every stop.
+- 2026-12-10 · **No handwritten accent and no side comments** (owner) · "breaks up the mood… remove them and not make them" · every side comment is gone from the page; the handwritten face, its files and its styles are removed; the scroll hint is set in the display face. The question about the brand's own script face is closed: it is not used on the site.
+- 2026-12-10 · **Every scene stays in the old-master oil manner** (owner) · a third chapter ("Brand") was painted as a 1900 print workshop in a flat poster manner; the owner rejected it before it was shown as built: "not matching the before style at all… looks like kids stories" · rule: scenes may change era, place, light and subject, never the way they are painted. Deep, lit, painted like the sea, the hall and the study. Flat, outlined or illustrated manners are out. The rejected pictures are not in the repo.
+- 2026-12-10 · **The owner's draft ideas, kept as ideas, not orders** (owner: "its not order to use them at all… keep your logic") · cases as a library where a book opens, with the vase; client logos grouped by kind of business; technologies as a storm-night laboratory in the spirit of the old galvanism stories; branches as an age-of-sail harbour with sea rovers. His aim: ideas odd enough that a visitor asks "how did they think of that". Nothing may be taken from any existing film or book: the era and the mood only.
+
+Round five as built:
+
+- **Page:** the same opening and two chapters as round four, with the two fixes. Hall stills remade.
+- **Credits:** 21.5 by the account balance (633.87 before, 612.37 after) for nine pictures of the rejected workshop: two rooms, two reworked rooms, three groups, a bird, a lamp. Total so far: 118.75.
+- **Checked** in the test browser: no page errors and no failed requests at 1440 × 810, at 390 × 844 in English, and in still-picture mode; one sun and no side comments seen at eight points of the scroll at 1440 × 810.
+- **Not checked:** smoothness on real devices; the other window shapes were not re-run this round (the changes do not touch layout).
+
+**Open, for the owner (asked 10 Dec):** the direction of the next chapters. Lead's proposal: one voyage. Each chapter is a port on the captain's road, each a grand oil painting of another world and hour, with people of that time at work and today's tools in NJO Pink; his four ideas fit it as chapters.
+
