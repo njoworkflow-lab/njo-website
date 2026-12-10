@@ -41,12 +41,13 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - Screenshots and downloaded code of the reference are study material kept outside this repo. They are never committed.
 - Some account plugins did not connect in the cloud session of 10 Dec (animated-site templates, Figma, Miro). The plan does not depend on them.
 
-## Update, 10 Dec 2026 (night)
+## Update, 10 Dec 2026 (late night)
 
 - Draft PR 1 "Bootstrap": https://github.com/njoworkflow-lab/njo-website/pull/1 . Waits for the owner's word "merge".
-- Draft PR 2 "Proof scene" (branch `claude/proof-scene`): round two after the owner's review. See `site/README.md` and the last section of `DECISIONS.md`.
+- Draft PR 2 "Proof scene" (branch `claude/proof-scene`): round three. The owner preferred round one to round two, so round three rebuilds round one's two pictures. See `site/README.md` and the last section of `DECISIONS.md`.
 - Private page for the owner: https://claude.ai/artifact/Pkk6e679RmrVXmy3vtPZKt
-- Owner rules now in force: one continuous story with no reading sheets; no shade under text; close, heroic, living scenes; no element without a reason; the lead decides technical questions; credits at the lead's judgement.
-- Credits: 44.25 spent in total; 686.87 left.
-- **Waiting on the owner:** his pick of lettering set (1, 2 or 3) and his judgement of round two on his phone and laptop; "merge" for PR 1.
-- **Next:** fix what he names; then the story map for all twelve stops as one flow (how each chapter hands over to the next, which art tradition each uses), for his yes before more scenes are painted.
+- Owner rules now in force: one continuous story with no reading sheets; no shade under text; no buttons on the story page; arranged, close, living scenes with deep layers; no element without a reason; the lead decides technical questions; credits at the lead's judgement.
+- Lettering: NJO's brand typefaces (Oswald, Manrope); Marck Script stands in for the handwritten accent.
+- Credits: 69.75 spent in total; 661.37 left.
+- **Waiting on the owner:** his judgement of round three on his phone and laptop; "merge" for PR 1.
+- **Next:** fix what he names; a real 3D object in one scene; then the story map for all twelve stops as one flow, for his yes before more scenes are painted.

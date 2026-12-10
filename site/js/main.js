@@ -65,22 +65,21 @@ function setLang(lang) {
   reletter();
 }
 
-// the word painted inside the scene follows the page: its language and its lettering set
-function reletter() {
-  const st = window.__stage;
-  if (!st) return;
-  const done = () => st.letter();
-  const w = document.querySelector('.word');
-  const cs = w && getComputedStyle(w);
-  if (cs && document.fonts && document.fonts.load) document.fonts.load(`${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`, w.textContent).then(done, done); else done();
+// lines set to an exact width: the font size is worked out from the width of the block
+function fit() {
+  for (const el of document.querySelectorAll('.fit')) {
+    const box = el.closest('.say'); if (!box) continue;
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    if (w > 0) el.style.fontSize = ((100 * box.clientWidth) / w).toFixed(2) + 'px';
+  }
 }
-for (const b of document.querySelectorAll('[data-type-set]')) b.addEventListener('click', () => {
-  root.dataset.type = b.dataset.typeSet;
-  for (const o of document.querySelectorAll('[data-type-set]')) o.setAttribute('aria-pressed', String(o === b));
-  try { sessionStorage.setItem('njo-type', b.dataset.typeSet); } catch (e) { /* private mode */ }
-  measure(); reletter();
-});
-try { const t = sessionStorage.getItem('njo-type'); if (t) document.querySelector(`[data-type-set="${t}"]`)?.click(); } catch (e) { /* private mode */ }
+// the words painted inside the scenes follow the page: its language, its sizes, its places
+function reletter() {
+  const done = () => { fit(); measure(); beats(); window.__stage && window.__stage.letter(); };
+  const text = [...document.querySelectorAll('.fit')].map((e) => e.textContent).join('').toUpperCase();
+  if (document.fonts && document.fonts.load) document.fonts.load('700 100px Oswald', text).then(done, done); else done();
+}
 for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));
 
 // ---------- chapter marker in the bar ----------
@@ -114,28 +113,38 @@ window.addEventListener('resize', beats);
 // ---------- still pictures: reduced motion, or no graphics support ----------
 function runStills() {
   root.classList.add('is-stills');
-  const imgs = new Map();
+  const upright = window.innerWidth / window.innerHeight < 0.85;
+  const imgs = new Map(); // scene id -> [{ from, im }]: a scene has a still for each of its moments
   for (const s of SCENES) {
-    const im = new Image();
-    im.src = (window.innerWidth / window.innerHeight < 0.85 && s.stillPortrait) || s.still; im.alt = ''; im.decoding = 'async';
-    stillsBox.appendChild(im); imgs.set(s.id, im);
+    imgs.set(s.id, s.stills.map(([from, name]) => {
+      const im = new Image();
+      im.src = `art/still-${name}${upright ? '-p' : ''}.webp`; im.alt = ''; im.decoding = 'async';
+      stillsBox.appendChild(im);
+      return { from, im };
+    }));
   }
   const flash = document.createElement('i');
   stillsBox.appendChild(flash);
   const draw = () => {
     const st = stateAt(window.scrollY);
-    for (const [id, im] of imgs) {
-      let o = 0;
-      if (id === st.a) o = 1;
-      if (st.b && id === st.b) o = smooth(0.35, 0.75, st.melt);
-      im.style.opacity = o; im.style.zIndex = id === st.b ? 2 : 1;
+    for (const [id, list] of imgs) {
+      const p = id === st.a ? st.pa : st.pb;
+      let cur = 0;
+      list.forEach((q, i) => { if (p >= q.from) cur = i; });
+      list.forEach((q, i) => {
+        let o = 0;
+        if (i === cur && id === st.a) o = 1;
+        if (i === cur && st.b && id === st.b) o = smooth(0.35, 0.75, st.melt);
+        q.im.style.opacity = o; q.im.style.zIndex = id === st.b ? 2 : 1;
+      });
     }
     flash.style.opacity = st.b && !reduce ? Math.exp(-Math.pow((st.melt - 0.3) / 0.12, 2)) * 0.5 : 0;
     mark(st.b && st.melt > 0.5 ? st.b : st.a);
   };
-  measure(); draw(); beats();
+  fit(); measure(); draw(); beats();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); measure(); draw(); });
   window.addEventListener('scroll', draw, { passive: true });
-  window.addEventListener('resize', () => { measure(); draw(); });
+  window.addEventListener('resize', () => { fit(); measure(); draw(); });
   root.classList.add('is-ready');
 }
 
@@ -157,7 +166,7 @@ async function runStage() {
   let visible = true;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.search.includes('mode=') || location.replace(location.pathname + '?mode=stills'); });
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
-  window.addEventListener('resize', () => { stage.resize(); measure(); stage.letter(); });
+  window.addEventListener('resize', () => { stage.resize(); fit(); measure(); stage.letter(); });
   // a click or a tap on a figure: it answers (the boat rocks, the captain blinks, the balloon swings)
   window.addEventListener('pointerdown', (e) => {
     if (e.target.closest('a, button')) return;

@@ -149,6 +149,7 @@ uniform float uOpacity;
 uniform float uShade;
 uniform float uTime;
 uniform vec4 uWave;   // sideways amount, up-down amount, how many ripples, speed
+uniform float uPremul; // 1 = the picture multiplies what is behind it (lettering printed into the sky)
 void main() {
   vec2 uv = vUv;
   if (uWave.x + uWave.y > 0.0) {
@@ -157,7 +158,26 @@ void main() {
     uv.y += sin(uv.x * uWave.z * 0.8 + uTime * uWave.w * 0.8) * uWave.y * k;
   }
   vec4 c = texture2D(map, uv);
-  gl_FragColor = vec4(c.rgb * uShade, c.a * uOpacity);
+  float a = c.a * uOpacity;
+  gl_FragColor = uPremul > 0.5 ? vec4(c.rgb * uShade * a, a) : vec4(c.rgb * uShade, a);
+}`;
+
+// rays of a low sun: soft beams turning slowly around a point
+const RAYS_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform float uOpacity;
+uniform float uTime;
+uniform vec3 uColor;
+void main() {
+  vec2 p = (vUv - 0.5) * 2.0;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float beams = (0.5 + 0.5 * sin(a * 9.0 + uTime * 0.07)) * (0.55 + 0.45 * sin(a * 23.0 - uTime * 0.05 + 1.3));
+  beams = smoothstep(0.25, 0.95, beams);
+  float fall = exp(-r * 2.4) * smoothstep(1.0, 0.45, r);
+  float al = (beams * 0.75 + 0.25) * fall * uOpacity * (0.9 + 0.1 * sin(uTime * 0.6));
+  gl_FragColor = vec4(uColor * al, al);
 }`;
 
 // a soft light with a flicker: a flame, a glowing seam, a screen
@@ -222,7 +242,7 @@ void main() {
 }`;
 
 /** Lettering drawn into a picture, so it can sit inside the scene, behind a figure. */
-function letteringCanvas(el, px) {
+function letteringCanvas(el, px, l = {}) {
   const cs = getComputedStyle(el);
   let text = el.textContent.trim();
   if (cs.textTransform === 'uppercase') text = text.toUpperCase();
@@ -238,9 +258,10 @@ function letteringCanvas(el, px) {
   g.setTransform(k, 0, 0, 1, 0, 0);
   g.font = font;
   if ('letterSpacing' in g) g.letterSpacing = `${ls * px}px`;
-  g.fillStyle = cs.getPropertyValue('--word-ink').trim() || '#F7F7EE';
+  if (l.plaque) { g.fillStyle = l.plaque; g.fillRect(0, px * 0.07, w, px * 1.12); }
+  g.fillStyle = l.color || cs.getPropertyValue('--word-ink').trim() || '#F7F7EE';
   g.textBaseline = 'alphabetic';
-  g.fillText(text, px * 0.06, px * 1.0);
+  g.fillText(text, px * 0.08, px * 1.0);
   return c;
 }
 
@@ -279,6 +300,11 @@ class PaintedScene {
           ...base, fragmentShader: GLOW_FRAG, blending: THREE.AdditiveBlending,
           uniforms: { uOpacity: { value: 1 }, uTime: { value: 0 }, uFlicker: { value: l.flicker ?? 0.25 }, uColor: { value: new THREE.Color(l.color ?? 0xffc477) } },
         }));
+      } else if (kind === 'rays') {
+        mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+          ...base, fragmentShader: RAYS_FRAG, blending: THREE.AdditiveBlending,
+          uniforms: { uOpacity: { value: 1 }, uTime: { value: 0 }, uColor: { value: new THREE.Color(l.color ?? 0xffc98a) } },
+        }));
       } else if (kind === 'lid') {
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
           ...base, fragmentShader: LID_FRAG,
@@ -287,8 +313,10 @@ class PaintedScene {
       } else {
         const mat = new THREE.ShaderMaterial({
           ...base, transparent: kind === 'type' || !!l.alpha || !!l.add, fragmentShader: L_FRAG,
-          blending: l.add ? THREE.AdditiveBlending : THREE.NormalBlending,   // add: a picture of light, laid over what is behind it
-          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
+          // add: a picture of light, laid over what is behind it; multiply: ink that lets the paint show through
+          blending: l.add ? THREE.AdditiveBlending : l.blend === 'multiply' ? THREE.MultiplyBlending : THREE.NormalBlending,
+          premultipliedAlpha: l.blend === 'multiply',
+          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
         });
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
         if (kind === 'image') {
@@ -318,7 +346,7 @@ class PaintedScene {
       if (mesh.userData.kind !== 'type') continue;
       const el = document.querySelector(mesh.userData.def.el);
       if (!el) continue;
-      const c = letteringCanvas(el, window.innerWidth < 760 ? 220 : 360);
+      const c = letteringCanvas(el, window.innerWidth < 760 ? 220 : 360, mesh.userData.def);
       const u = mesh.material.uniforms.map;
       if (u.value) u.value.dispose();
       const t = new THREE.CanvasTexture(c);
@@ -326,7 +354,16 @@ class PaintedScene {
       u.value = t;
       mesh.userData.imgAspect = c.width / c.height;
       // as tall on the stage as the same word set in the page
-      mesh.userData.typeSize = (1.3 * parseFloat(getComputedStyle(el).fontSize)) / window.innerHeight;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      mesh.userData.typeSize = (1.3 * fs) / window.innerHeight;
+      // where the same word sits in the page when its block has come to rest: the painted word takes that place
+      const say = el.closest('.say');
+      if (say) {
+        const top = parseFloat(getComputedStyle(say).top) || 0;
+        const sr = say.getBoundingClientRect(), er = el.getBoundingClientRect();
+        const cx = er.left + er.width / 2, cy = top + (er.top - sr.top) + er.height / 2 + fs * 0.1;
+        mesh.userData.dom = { x: (cx / window.innerWidth) * 2 - 1, y: 1 - (cy / window.innerHeight) * 2 };
+      }
     }
   }
 
@@ -377,10 +414,10 @@ class PaintedScene {
         h = ph * (l.size ?? 0.1) * track(l.scale ?? 1, pc); w = h * (l.aspect ?? 1);
         rot += pr;
       } else {
-        if (l.fit === 'sprite' || ud.kind === 'type' || ud.kind === 'glow') {
+        if (l.fit === 'sprite' || ud.kind === 'type' || ud.kind === 'glow' || ud.kind === 'rays') {
           // sized as a share of the view height, so it holds on phones too
           h = viewH * ((ud.kind === 'type' && ud.typeSize) || l.size || 0.5) * track(l.scale ?? 1, pc);
-          w = h * (ud.kind === 'glow' ? (l.aspect ?? 1) : ia);
+          w = h * (ud.kind === 'glow' || ud.kind === 'rays' ? (l.aspect ?? 1) : ia);
         } else {
           const over = l.over ?? 1.16; // room for the camera to move without showing an edge
           if (viewW / viewH > ia) { w = viewW * over; h = w / ia; } else { h = viewH * over; w = h * ia; }
@@ -390,11 +427,32 @@ class PaintedScene {
         x = track(l.x ?? 0, pc) * viewW * 0.5 + ((l.ox ?? 0) + track(l.dx ?? 0, pc)) * unit;
         y = track(l.y ?? 0, pc) * viewH * 0.5 + ((l.oy ?? 0) + track(l.dy ?? 0, pc)) * unit + bob;
         if (l.anchor === 'left') x += w * 0.5;
+        if (ud.kind === 'type' && ud.dom) {
+          // ref: the camera position at which the painted word matches the word in the page
+          const ref = l.ref ?? [0, 0, 0], dist = depth + ref[2], th = Math.tan(fovRest / 2);
+          const k = dist / depth; w *= k; h *= k;
+          x += ref[0] + ud.dom.x * dist * th * aspect; y += ref[1] + ud.dom.y * dist * th;
+        }
         if (l.float) {
           const f = l.float, k = track(f.fade ?? 1, pc), ph = f.phase ?? 0, sp = f.speed ?? 0.5;
           x += Math.sin(time * sp + ph) * (f.x ?? 0) * viewH * k;
           y += Math.cos(time * sp * 0.83 + ph * 1.7) * (f.y ?? 0) * viewH * k;
           rot += Math.sin(time * sp * 0.61 + ph * 2.3) * (f.rot ?? 0) * k;
+        }
+        ud.timeOp = 1;
+        if (l.drift) {
+          // crosses the view at its own pace and comes round again
+          const span = l.drift.span ?? 3, u2 = ((((time * l.drift.speed + (l.drift.phase ?? 0)) % span) + span) % span) - span / 2;
+          x += u2 * viewW * 0.5;
+        }
+        if (l.leap) {
+          // now and then it jumps in an arc and is gone
+          const b = l.leap, tt = (time + (b.phase ?? 0)) % b.every;
+          if (tt < b.dur) {
+            const u2 = tt / b.dur;
+            x += (u2 - 0.5) * b.dx * viewH; y += 4 * u2 * (1 - u2) * b.h * viewH; rot += (0.5 - u2) * (b.rot ?? 1.6);
+            ud.timeOp = Math.min(1, u2 * 8, (1 - u2) * 8);
+          } else ud.timeOp = 0;
         }
         if (l.poke && ud.poke > 0.001) {
           // touched: it rocks and settles
@@ -408,7 +466,7 @@ class PaintedScene {
       mesh.position.set(x, y, -depth);
       mesh.rotation.z = rot;
 
-      const op = track(l.opacity ?? 1, pc);
+      const op = track(l.opacity ?? 1, pc) * (ud.timeOp ?? 1);
       if (ud.kind === 'lid') {
         // blinks now and then, and when its owner is touched
         const b = l.blink ?? { every: 4.6, dur: 0.16 };
@@ -418,7 +476,7 @@ class PaintedScene {
         if (l.double && second > 0 && second < b.dur) close = Math.sin((second / b.dur) * Math.PI);
         if (parent && parent.userData.poke > 0.25) close = Math.max(close, Math.abs(Math.sin(parent.userData.pokeT * 9)));
         u.uClose.value = close;
-      } else if (ud.kind === 'glow') {
+      } else if (ud.kind === 'glow' || ud.kind === 'rays') {
         u.uTime.value = time + (l.phase ?? 0); u.uOpacity.value = op;
       } else {
         u.uTime.value = time; u.uOpacity.value = op; u.uShade.value = track(l.shade ?? 1, pc);

@@ -1,48 +1,41 @@
-/* NJO proof scene, second round. Measured values of the reference: control-room/plans/reference-study.md. */
-@font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-cyrillic-wght-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-latin-wght-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-cyrillic-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-cyrillic-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Unbounded"; src: url("../fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Unbounded"; src: url("../fonts/unbounded-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Imperial Script"; src: url("../fonts/imperial-script-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Great Vibes"; src: url("../fonts/great-vibes-cyrillic-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* NJO proof scene, third round: the brand's own lettering (brand/visual-world.md, section 2) set inside the paintings. */
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the handwritten accent: a free stand-in until the licence of the brand's own script face is confirmed for the web */
+@font-face { font-family: "Marck Script"; src: url("../fonts/marck-script-cyrillic-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Marck Script"; src: url("../fonts/marck-script-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --word-ink: #F7F7EE;
-  --ui: "Inter Tight", "Arial Narrow", Arial, sans-serif;
-  --script: "Imperial Script", "Great Vibes", "Snell Roundhand", cursive; /* Latin: the reference's own free script; Russian: its sister face */
-  --say-top: 43vh; --say-left: 7vw; --say-w: min(27vw, 500px);
+  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE;
+  --display: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --text: "Manrope", Arial, sans-serif;
+  --hand: "Marck Script", "Segoe Script", cursive;
+  --fg: var(--paper);
+  /* one grid for every text: the same sizes and edges all the way down */
+  --head: 3.3vw; --lead: 2.05vw; --eyebrow: max(12px, .95vw); --aside: 2.7vw; --gap: 1.1vw;
 }
-/* three lettering sets, switched by the small control at the bottom right (a test control, not part of the site) */
-[data-type="1"] { --wf: "Cormorant", "Times New Roman", serif; --ww: 700; --wls: -.035em; --wsize: 15.6vw; --wsize-p: 21.5vw;
-  --tf: "Cormorant", "Times New Roman", serif; --tw: 500; --tstyle: normal; --tls: -.025em; --tsize: 3.1vw; --tlh: .95; --tvar: normal; --hsize: 2.5vw; --hsize-p: 30px; }
-[data-type="2"] { --wf: "Inter Tight", Arial, sans-serif; --ww: 700; --wls: -.031em; --wsize: 13.2vw; --wsize-p: 21vw;
-  --tf: "Source Serif 4", "Times New Roman", serif; --tw: 350; --tstyle: normal; --tls: -.045em; --tsize: 3.04vw; --tlh: .98; --tvar: "opsz" 60; --hsize: 2.1vw; --hsize-p: 25px; }
-[data-type="3"] { --wf: "Unbounded", Arial, sans-serif; --ww: 800; --wls: -.05em; --wsize: 9.6vw; --wsize-p: 15.5vw;
-  --tf: "Source Serif 4", "Times New Roman", serif; --tw: 350; --tstyle: italic; --tls: -.04em; --tsize: 3.04vw; --tlh: 1; --tvar: "opsz" 60; --hsize: 1.7vw; --hsize-p: 20px; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--ink); -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--paper); font-family: var(--ui); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--paper); font-family: var(--text); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 p, h1, h2 { margin: 0; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 50; border-radius: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 50; }
 .skip:focus { left: 8px; }
 
 /* the stage */
 #stage, #stills { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
 #stage { height: 100lvh; }
 #stills { display: none; background: var(--ink); height: 100lvh; }
-#stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+#stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
 #stills i { position: absolute; inset: 0; z-index: 3; opacity: 0; background: radial-gradient(circle at 60% 46%, #fff8ea 0, rgba(255,248,234,.5) 22%, rgba(255,248,234,0) 60%); }
 .is-stills #stage { display: none; }
 .is-stills #stills { display: block; }
@@ -52,80 +45,75 @@ p, h1, h2 { margin: 0; }
 .is-ready .veil { opacity: 0; visibility: hidden; }
 @keyframes breathe { 50% { opacity: .35; } }
 
-/* top bar: quiet, like a caption on the picture */
-.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 14px clamp(14px, 1.6vw, 24px); font: 500 14px/1 var(--ui); letter-spacing: -.01em; color: var(--paper); }
+/* top bar: the mark, where you are, the language. Nothing else. */
+.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 2vw, 30px); font: 500 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--paper); }
 .bar .logo img { width: 40px; height: auto; }
-.bar .marker { opacity: .9; }
 .bar .grow { flex: 1; }
-.lang { display: flex; gap: 14px; }
-.lang button { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0 8px; cursor: pointer; opacity: .55; border-bottom: 1px solid transparent; }
+.lang { display: flex; gap: 16px; }
+.lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 10px 0 8px; cursor: pointer; opacity: .6; border-bottom: 1px solid transparent; }
 .lang button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
 .lang button:hover { opacity: 1; }
-
-/* the button: a small paper tag; engraved lines run across it under the pointer */
-.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 5px 0 13px; border-radius: 3px; background: var(--paper); color: var(--ink); text-decoration: none; font: 500 14px/1 var(--ui); letter-spacing: -.01em; }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(-58deg, rgba(20,17,15,.34) 0 1px, transparent 1px 4px); transform: translateX(-102%); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-.btn:hover::before, .btn:focus-visible::before { transform: none; }
-.btn i { width: 26px; height: 26px; border-radius: 2px; background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M9 17 17 9M10.5 9H17v6.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/26px no-repeat; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.btn:hover i { transform: rotate(45deg); }
 
 main { position: relative; z-index: 1; overflow-x: clip; }
 .scene { position: relative; }
 .melt { height: 170vh; }
 
-/* opening: a thin frame holds the title, placed between the two figures */
-.opening { height: 230vh; }
-.hero { height: 100svh; position: relative; }
-.frame { position: absolute; left: 43%; top: 47%; transform: translate(-50%, -50%); width: clamp(230px, 23vw, 380px); aspect-ratio: 6 / 7; border: 1px solid rgba(247,247,238,.9); display: flex; align-items: center; padding: 0 0 0 clamp(14px, 1.3vw, 22px); }
-.frame h1 { font: var(--ww) var(--hsize)/.92 var(--wf); letter-spacing: var(--wls); }
-.frame h1 > span { display: block; white-space: nowrap; }
-.frame .script { font: 400 1.9em/.82 var(--script); letter-spacing: 0; margin: .1em 0 0 -.03em; }
-html[lang="ru"] .frame .script { font-size: 1.62em; }
-.hint { position: absolute; left: 50%; bottom: 5svh; transform: translateX(-50%); font: 500 13px/1 var(--ui); letter-spacing: .02em; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+/* every text holds a designed place in the picture while the scene acts */
+.beat { height: 130vh; }
+.say { position: sticky; top: var(--top, 30vh); margin-left: var(--left, 8vw); width: var(--w, 30vw); color: var(--fg); }
+.eyebrow { display: flex; align-items: center; gap: .9em; font: 600 var(--eyebrow)/1 var(--display); letter-spacing: .24em; text-transform: uppercase; margin-bottom: var(--gap); }
+.eyebrow::before { content: ""; width: .8em; height: .8em; background: var(--pink); flex: none; }
+.head { font: 700 var(--head)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.004em; text-wrap: balance; }
+.lead { font: 500 var(--lead)/1.14 var(--display); text-transform: uppercase; letter-spacing: .004em; text-wrap: pretty; }
+.hand { font: 400 var(--aside)/1 var(--hand); }
+.aside { display: inline-block; margin-top: calc(var(--gap) * 1.2); transform: rotate(-3deg); transform-origin: 0 50%; }
+.note { font: 500 13px/1.45 var(--text); opacity: .8; max-width: 46ch; }
+/* a line set to an exact width, so two lines make one block with straight edges */
+.fit + .fit { margin-top: .16em; }
+.fit { display: block; width: max-content; white-space: nowrap; font: 700 10vw/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+
+/* opening */
+.opening { --fg: var(--paper); }
+.b-title { height: 220vh; }
+.b-cap { height: 240vh; }
+.s-title { --top: 10vh; --w: 50vw; --left: 25vw; }
+.title .t1 { color: var(--ink); }
+.title .t2, .fin .f2 { color: var(--pink); }
+.hint { position: absolute; left: 50%; top: 76svh; transform: translateX(-50%); color: var(--paper); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .hint::after { content: ""; width: 1px; height: 30px; background: currentColor; animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.s-cap { --top: 33vh; --left: 58vw; --w: 33vw; }
 
-/* chapter: each short text has its own place in the picture and holds it while the scene acts */
-.beat { height: 100vh; }
-.b-word { height: 120vh; }
-.b-lead, .b-end { height: 110vh; }
-.say { position: sticky; top: var(--say-top); margin-left: var(--say-left); width: var(--say-w); }
-.say.top { top: 15vh; }
-.num { font: 500 14px/1 var(--ui); letter-spacing: .08em; margin-bottom: 1vw; }
-.word { font: var(--ww) var(--wsize)/.9 var(--wf); letter-spacing: var(--wls); color: var(--word-ink); white-space: nowrap; }
-.is-live .word { color: transparent; }  /* in the moving version the word is painted inside the scene, behind the figure */
-.lead, .line { font: var(--tstyle) var(--tw) var(--tsize)/var(--tlh) var(--tf); font-variation-settings: var(--tvar); letter-spacing: var(--tls); color: var(--paper); }
-.line { font-size: calc(var(--tsize) * .86); }
-.dc { font: 400 2.5em/.5 var(--script); letter-spacing: 0; margin-right: -.03em; vertical-align: -.1em; }
-html[lang="ru"] .dc { font-size: 2.1em; margin-right: .02em; }
-.tag { display: inline-flex; align-items: center; gap: 9px; font: 600 12px/1 var(--ui); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 1.1vw; }
-.tag::before { content: ""; width: 9px; height: 9px; background: var(--pink); }
-.acts { margin-top: 1.8vw; }
-.note { margin-top: 1.4vw; font: 400 13px/1.4 var(--ui); opacity: .7; max-width: 44ch; }
-
-/* test control for the three lettering sets */
-.typeswitch { position: fixed; z-index: 30; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 6px; font: 500 12px/1 var(--ui); color: var(--paper); }
-.typeswitch span { opacity: .7; margin-right: 4px; }
-.typeswitch button { font: inherit; width: 28px; height: 28px; border-radius: 3px; border: 1px solid rgba(247,247,238,.5); background: rgba(20,17,15,.35); color: inherit; cursor: pointer; }
-.typeswitch button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+/* chapter I */
+.b-word { height: 280vh; }
+.b-end { height: 170vh; }
+.s-word { --top: 13vh; --left: 30vw; --w: 40vw; }
+.s-word .lead { margin-top: 2vw; }
+.s-one { --top: 31vh; --left: 5vw; --w: 27vw; }
+.s-two { --top: 27vh; --left: 6vw; --w: 30vw; }
+.s-three { --top: 27vh; --left: 68vw; --w: 28vw; }
+.s-end { --top: 12vh; --left: 32vw; --w: 36vw; }
+.s-end .note { position: absolute; top: 74vh; left: 0; right: 0; margin: 0 auto; text-align: center; }
+/* in the moving version these words are painted inside the scene, behind the figures */
+.is-live .title, .is-live .word, .is-live .fin { color: transparent; }
+.is-live .title .t1, .is-live .title .t2, .is-live .fin .f2 { color: transparent; }
 
 @media (max-width: 760px) {
-  :root { --say-top: 11vh; --say-left: 20px; --say-w: calc(100vw - 40px); }
-  [data-type] { --tsize: 7vw; }
-  .bar { gap: 14px; padding: 12px 14px; }
+  :root { --head: 7.6vw; --lead: 5vw; --eyebrow: 12px; --aside: 7vw; --gap: 12px; }
+  .bar { gap: 14px; padding: 12px 16px; font-size: 12px; }
   .bar .marker { display: none; }
   .bar .logo img { width: 34px; }
-  .btn { min-height: 34px; font-size: 13px; }
-  .frame { left: 50%; top: 24%; width: 60vw; aspect-ratio: 6 / 5; padding-left: 16px; }
-  .frame h1 { font-size: var(--hsize-p); }
-  .say.top { top: 10vh; }
-  .word { font-size: var(--wsize-p); }
-  .num { margin-bottom: 8px; }
-  .tag { margin-bottom: 12px; }
-  .acts { margin-top: 18px; } .note { margin-top: 14px; }
+  .say { --left: 20px; --w: calc(100vw - 40px); }
+  .s-title { --top: 12vh; --left: 7vw; --w: 86vw; }
+  .s-cap { --top: 12vh; }
+  .s-word { --top: 12vh; --left: 9vw; --w: 82vw; }
+  .s-one, .s-two, .s-three { --top: 11vh; }
+  .b-visit .aside { display: none; }
+  .s-word .lead { margin-top: 14px; }
+  .s-end { --top: 13vh; --left: 14vw; --w: 72vw; }
+  .s-end .note { top: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
-  #stage, #stills, .veil { transition: none; }
-  .btn::before, .btn i { transition: none; }
+  #stage, #stills, #stills img, .veil { transition: none; }
 }

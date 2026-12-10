@@ -2,97 +2,139 @@
 // the camera and the pieces move as the visitor scrolls through it (0 = start, 1 = end).
 // x / y are in shares of the view (-1 left/bottom … 1 right/top); size is a share of view height.
 // "portrait" overrides apply on phones held upright.
-// kind: 'type' = a word of the page painted inside the scene; 'glow' = a soft flickering light;
-// 'lid' = an eyelid that blinks; 'motes' = dust in the light. "attach" fixes a detail to a point of another layer.
+// kind: 'type' = a word of the page painted inside the scene (it takes its place and size from the page);
+// 'glow' = a soft flickering light; 'rays' = beams of a low sun; 'lid' = an eyelid that blinks; 'motes' = dust.
+// "attach" fixes a detail to a point of another layer. drift = crosses the view on its own; leap = jumps now and then.
 const A = 'art/';
+const INK = '#14110f', PINK = '#EF3067', PAPER = '#F7F7EE';
 
-// The statue of chapter I is one painting cut along two cracks into three pieces.
-// Each piece is placed in shares of the whole statue's height (S), so the three fit exactly when joined.
-const S = 1.06, SP = 0.68;                // statue height as a share of the view: wide screens, upright phones
-const SX = 0.33, SY = -0.03, PX = -0.07, PY = -0.4;   // where the statue stands: wide screens (x, y), phones (shift, y)
-const JOIN = [0.2, 0.4];                  // the pieces come together between these two points of the scroll
-const apart = (v) => [[JOIN[0], v], [JOIN[1], 0, 'inOut']];
-const drift = (phase) => ({ x: 0.006, y: 0.009, rot: 0.012, speed: 0.55, phase, fade: [[JOIN[0], 1], [JOIN[1], 0]] });
-// When each of the three short texts is on screen (o shifts everything a little later on phones, where the text sits higher)
-const T = (o) => ({ b0: 0.47 + o, b1: 0.49 + o, b2: 0.575 + o, h0: 0.6 + o, h1: 0.62 + o, h2: 0.69 + o, a0: 0.715 + o, a1: 0.735 + o, a2: 0.81 + o, e0: 0.835 + o, e1: 0.875 + o });
-const DIM = 0.4, LIT = 1.1;
-const light = {   // the piece a text speaks about is lit, the other two step back
-  body: (t) => [[t.b0, 1], [t.b1, LIT], [t.b2, LIT], [t.h0, DIM], [t.a2, DIM], [t.e1, 1]],
-  head: (t) => [[t.b0, 1], [t.b1, DIM], [t.b2, DIM], [t.h1, LIT], [t.h2, LIT], [t.a0, DIM], [t.a2, DIM], [t.e1, 1]],
-  arm: (t) => [[t.b0, 1], [t.b1, DIM], [t.h2, DIM], [t.a1, LIT], [t.a2, LIT], [t.e1, 1]],
-};
-const placed = (o, h) => ({ unit: S, x: SX, y: SY, ox: o[0], oy: o[1], size: S * h });
-const placedP = (o, h) => ({ unit: SP, x: 0, y: PY, ox: o[0] + PX, size: SP * h });
-const piece = (name, o, h, away, phase) => ({
-  src: A + `approach-${name}.webp`, depth: 6, fit: 'sprite', alpha: true, ...placed(o, h),
-  dx: apart(away[0]), dy: apart(away[1]), rot: apart(away[2]), float: drift(phase), shade: light[name](T(0)),
-  poke: { rot: 0.012, y: 0.004, reach: 0.7 },
-  portrait: { ...placedP(o, h), shade: light[name](T(0.037)) },
+// The page in screen heights (the same numbers as in css/site.css):
+// opening 0–460, melt 460–630, chapter I 630–1470.
+const O = (y) => y / 580;                 // the opening runs to the end of the melt
+const C = (y) => (y - 410) / 1045;        // chapter I runs from the start of the melt
+const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
+
+// ---- chapter I: where the camera stands ([x, y, z]) ----
+const SKY = [0, 1.82, -5.0];       // under the arch, looking up at the sky: the chapter's title card
+const LEFT = [-3.16, 0.44, -3.4];  // the business statue, the dark wall beside it for the text
+const MID = [-0.78, 0.55, -5.1];    // the creative statue against the sky
+const RIGHT = [3.14, 0.44, -3.4];  // the technology statue
+const WIDE = [0, 0.02, 0.5];       // all three, the whole hall
+const path = (i) => keys(C, [
+  [410, SKY[i] + (i === 2 ? 0.5 : 0)], [625, SKY[i], 'out'], [800, SKY[i] + (i === 2 ? -0.06 : 0), 'linear'],
+  [885, LEFT[i]], [962, LEFT[i] + (i === 2 ? -0.18 : 0), 'linear'],
+  [1012, MID[i]], [1092, MID[i] + (i === 2 ? -0.16 : 0), 'linear'],
+  [1142, RIGHT[i]], [1222, RIGHT[i] + (i === 2 ? -0.18 : 0), 'linear'],
+  [1292, WIDE[i]], [1455, WIDE[i] + (i === 2 ? -0.5 : 0), 'linear'],
+]);
+// upright phones: the three figures stand closer together and smaller, and the camera goes nearer to each
+const SKY_P = [0, 0.51, -4.2], LEFT_P = [-0.92, 0.23, -3.8], MID_P = [0, -0.08, -5.6], RIGHT_P = [0.92, 0.21, -3.8], WIDE_P = [0, -0.25, 0.3];
+const pathP = (i) => keys(C, [
+  [410, SKY_P[i] + (i === 2 ? 0.4 : 0)], [625, SKY_P[i], 'out'], [800, SKY_P[i] + (i === 2 ? -0.05 : 0), 'linear'],
+  [885, LEFT_P[i]], [962, LEFT_P[i] + (i === 2 ? -0.12 : 0), 'linear'],
+  [1012, MID_P[i]], [1092, MID_P[i] + (i === 2 ? -0.1 : 0), 'linear'],
+  [1142, RIGHT_P[i]], [1222, RIGHT_P[i] + (i === 2 ? -0.12 : 0), 'linear'],
+  [1292, WIDE_P[i]], [1455, WIDE_P[i] + (i === 2 ? -0.3 : 0), 'linear'],
+]);
+// the figure a text speaks about is lit; the other two step back
+const LIT = 1.06, DIM = 0.62;
+const lit = (n) => keys(C, [
+  [840, 1], [885, n === 0 ? LIT : DIM], [962, n === 0 ? LIT : DIM],
+  [1012, n === 1 ? LIT : DIM], [1092, n === 1 ? LIT : DIM],
+  [1142, n === 2 ? LIT : DIM], [1222, n === 2 ? LIT : DIM], [1292, 1],
+]);
+const statue = (name, n, depth, size, x, y, portrait) => ({
+  src: A + `approach-${name}.webp`, depth, fit: 'sprite', alpha: true, size, x, y, shade: lit(n),
+  float: { rot: 0.0016, y: 0.0012, speed: 0.33, phase: n * 2.1 }, poke: { rot: 0.012, y: 0.003, reach: 0.8 }, portrait,
 });
-// the camera goes to each piece in turn: [x, y, z] for the body, the head, the arm
-const visit = (t, start, v, end) => {
-  const k = (i) => [[0, start[i]], [JOIN[1], 0, 'out'], [t.b0 - 0.02, 0], [t.b1, v[0][i]], [t.b2, v[0][i]], [t.h1, v[1][i]], [t.h2, v[1][i]], [t.a1, v[2][i]], [t.a2, v[2][i]], [t.e1, end[i]], [1, end[i]]];
-  return { fov: 40, x: k(0), y: k(1), z: k(2) };
-};
 
 export const SCENES = [
   {
-    // The fish captain rows past a giant marble head that listens to the sea.
+    // A sunset sea. The fish captain rows under a pink balloon; the title stands in the sky behind him.
     id: 'opening',
-    still: A + 'opening-still.webp', stillPortrait: A + 'opening-still-p.webp',
-    camera: { z: [[0, 0], [1, -1.3, 'inOut']], x: [[0, 0], [1, 0.5, 'inOut']], y: [[0, 0], [1, 0.03]], fov: 40 },
-    cameraPortrait: { z: [[0, 0], [1, -0.8, 'inOut']], x: [[0, 0], [1, 0.12]], y: [[0, 0], [1, 0.02]], fov: 40 },
+    // still pictures for visitors without motion: one for each moment of the scene, from which point of the scroll
+    stills: [[0, 'opening-1'], [O(180), 'opening-2']],
+    camera: {
+      fov: 40,
+      x: keys(O, [[0, 0], [140, 0.1], [205, 0.75], [365, 0.9, 'linear'], [470, 0.82]]),
+      y: keys(O, [[0, 0], [140, -0.06], [205, -0.25], [365, -0.3, 'linear'], [470, -0.4]]),
+      z: keys(O, [[0, 0], [140, -0.9, 'in'], [205, -3.1], [365, -3.4, 'linear'], [580, -3.75]]),
+    },
+    cameraPortrait: {
+      fov: 40,
+      x: keys(O, [[0, 0], [205, 0.02], [470, 0.3]]),
+      y: keys(O, [[0, 0], [140, -0.05], [205, -0.25], [365, -0.28, 'linear'], [470, -0.4]]),
+      z: keys(O, [[0, 0], [140, -0.4, 'in'], [205, -1.4], [365, -1.6, 'linear'], [580, -2.1]]),
+    },
     layers: [
-      { src: A + 'opening-sky.webp', depth: 12, fit: 'cover', over: 1.2 },
-      { src: A + 'opening-far.webp', depth: 9.5, fit: 'cover', over: 1.22, alpha: true, x: [[0, 0.05], [1, -0.05]], y: 0.44, opacity: 0.85,
+      { src: A + 'opening-sky.webp', depth: 12, fit: 'cover', over: 1.25 },
+      // far off, a ship under full sail keeps its own course
+      { src: A + 'opening-ship.webp', depth: 11, fit: 'sprite', alpha: true, size: 0.075, shade: 0.85,
+        x: keys(O, [[0, -0.72], [580, -0.5]]), y: -0.17, float: { y: 0.002, rot: 0.02, speed: 0.5 },
+        portrait: { size: 0.05, x: keys(O, [[0, -0.6], [580, -0.2]]), y: -0.05 } },
+      { src: A + 'opening-far.webp', depth: 9.5, fit: 'cover', over: 1.22, alpha: true, x: keys(O, [[0, 0.05], [580, -0.05]]), y: 0.44, opacity: 0.85,
         float: { x: 0.012, y: 0.003, speed: 0.12 } },
+      // the title, printed into the sky: the captain and the balloon pass in front of it
+      { kind: 'type', el: '.title .t1', depth: 9, color: INK, blend: 'multiply', opacity: keys(O, [[118, 0.92], [158, 0]]), y: keys(O, [[0, 0], [160, 0.1]]) },
+      { kind: 'type', el: '.title .t2', depth: 9, color: PINK, opacity: keys(O, [[118, 1], [158, 0]]), y: keys(O, [[0, 0], [160, 0.1]]) },
+      { src: A + 'opening-gulls.webp', depth: 8.8, fit: 'sprite', alpha: true, size: 0.15, y: 0.46, drift: { speed: 0.045, phase: 0.05, span: 3.2 },
+        float: { y: 0.012, rot: 0.02, speed: 0.7 }, portrait: { size: 0.08, y: 0.3 } },
       {
-        src: A + 'opening-prop.webp', depth: 8.6, fit: 'sprite', alpha: true, size: 0.26,
-        x: [[0, -0.06], [1, -0.16]], y: [[0, 0.7], [1, 0.84]], rot: [[0, 0.04], [1, -0.05]],
-        float: { x: 0.006, y: 0.008, rot: 0.05, speed: 0.4, phase: 1.3 }, poke: { rot: 0.3, y: 0.03, reach: 1 },
-        portrait: { size: 0.15, x: [[0, 0.56], [1, 0.4]], y: [[0, 0.74], [1, 0.8]] },
+        src: A + 'opening-prop.webp', depth: 7.6, fit: 'sprite', alpha: true, size: 0.36,
+        x: keys(O, [[0, 0.8], [205, 0.98]]), y: keys(O, [[0, 0.3], [205, 0.62]]), rot: keys(O, [[0, 0.04], [205, -0.05]]),
+        float: { x: 0.005, y: 0.008, rot: 0.04, speed: 0.4, phase: 1.3 }, poke: { rot: 0.3, y: 0.03, reach: 1 },
+        portrait: { size: 0.17, x: keys(O, [[0, 0.56], [205, 0.75]]), y: keys(O, [[0, 0.2], [205, 0.5]]) },
       },
       {
-        src: A + 'opening-head.webp', depth: 8, fit: 'sprite', alpha: true, size: 0.8,
-        x: [[0, -0.64], [1, -0.56]], y: [[0, -0.2], [1, -0.24]], rot: [[0, -0.02], [1, 0.01]],
-        float: { y: 0.004, rot: 0.004, speed: 0.5, phase: 0.4 }, poke: { rot: 0.02, y: 0.004, reach: 0.7 },
-        portrait: { size: 0.4, x: [[0, -0.8], [1, -0.68]], y: [[0, 0.02], [1, -0.02]] },
+        src: A + 'opening-hero.webp', depth: 6, fit: 'sprite', alpha: true, size: 0.64,
+        x: 0, y: -0.4, rot: keys(O, [[0, -0.018], [580, 0.022]]),
+        bob: 0.006, bobSpeed: 0.8, poke: { rot: 0.07, y: 0.012, reach: 0.75 },
+        portrait: { size: 0.4, x: 0, y: -0.3 },
       },
-      {
-        src: A + 'opening-hero.webp', depth: 6, fit: 'sprite', alpha: true, size: 0.8,
-        x: [[0, 0.42], [1, 0.36]], y: [[0, -0.07], [1, -0.11]], rot: [[0, -0.018], [1, 0.022]],
-        bob: 0.007, bobSpeed: 0.8, poke: { rot: 0.07, y: 0.012, reach: 0.75 },
-        portrait: { size: 0.5, x: 0.2, y: [[0, -0.24], [1, -0.2]] },
-      },
-      { kind: 'lid', attach: { to: 4, u: 0.2405, v: 0.122 }, size: 0.046, color: 0x93693a, blink: { every: 4.6, dur: 0.17 }, double: true },
-      { kind: 'glow', attach: { to: 4, u: 0.868, v: 0.414 }, size: 0.42, color: 0xffb25a, flicker: 0.4, opacity: 0.8 },
+      { kind: 'lid', attach: { to: 7, u: 0.2405, v: 0.122 }, size: 0.046, color: 0x93693a, blink: { every: 4.6, dur: 0.17 }, double: true },
+      { kind: 'glow', attach: { to: 7, u: 0.868, v: 0.414 }, size: 0.42, color: 0xffb25a, flicker: 0.4, opacity: 0.8 },
+      // now and then a fish jumps out of the water on the left
+      { src: A + 'opening-fish.webp', depth: 5.4, fit: 'sprite', alpha: true, size: 0.1, x: -0.62, y: -0.52,
+        leap: { every: 7.5, dur: 1.15, dx: 0.2, h: 0.17, rot: 1.5, phase: 3 }, portrait: { size: 0.07, x: -0.5, y: -0.5 } },
       { src: A + 'opening-near.webp', depth: 4.4, fit: 'cover', over: 1.34, alpha: true, wave: [0.0035, 0.006, 17, 1.05],
-        x: [[0, -0.04], [1, 0.04]], y: [[0, -0.12], [1, -0.16]], bob: 0.004, bobSpeed: 0.9, bobPhase: 0.6,
-        portrait: { y: [[0, -0.1], [1, -0.14]] } },
+        x: keys(O, [[0, -0.04], [580, 0.04]]), y: keys(O, [[0, -0.12], [580, -0.16]]), bob: 0.004, bobSpeed: 0.9, bobPhase: 0.6,
+        portrait: { y: keys(O, [[0, -0.1], [580, -0.14]]) } },
       { kind: 'motes', depth: 3.6, count: 70, color: 0xffd9a0, opacity: 0.75, dot: 0.8 },
+      // the camera dives through a cloud on its way down to the boat
+      { src: A + 'opening-far.webp', depth: 2.7, fit: 'cover', over: 1.5, alpha: true, y: 0.1,
+        opacity: keys(O, [[138, 0], [168, 0.6], [196, 0]]) },
     ],
   },
   {
-    // One colossal figure in three broken pieces: business, technology, creative. The scroll joins them.
+    // A hall at sunset. Three statues: business, creative, technology. The camera visits each, then sees them as one.
     id: 'approach',
-    still: A + 'approach-still.webp', stillPortrait: A + 'approach-still-p.webp',
-    camera: visit(T(0), [0, 0, 0.7], [[-0.3, -0.35, -1.0], [-0.1, 0.5, -1.3], [-0.9, 0.35, -1.1]], [0, 0, 0.25]),
-    cameraPortrait: visit(T(0.037), [0, 0, 0.3], [[0.05, -0.3, -0.5], [0.1, 0.05, -0.9], [-1.0, 0.1, -0.7]], [0, 0, 0.2]),
+    stills: [[-1, 'approach-1'], [C(850), 'approach-2'], [C(985), 'approach-3'], [C(1115), 'approach-4'], [C(1250), 'approach-5']],
+    camera: { fov: 40, x: path(0), y: path(1), z: path(2) },
+    cameraPortrait: { fov: 40, x: pathP(0), y: pathP(1), z: pathP(2) },
     layers: [
-      { src: A + 'approach-sky.webp', depth: 12, fit: 'cover', over: 1.2 },
-      // far away, the captain of the opening is still rowing
-      { src: A + 'opening-hero.webp', depth: 11, fit: 'sprite', alpha: true, size: 0.07, shade: 0.5,
-        x: [[0, -0.84], [1, -0.6]], y: -0.66, float: { y: 0.004, rot: 0.03, speed: 0.8 },
-        portrait: { size: 0.04, x: [[0, -0.85], [1, -0.45]], y: 0.2 } },
-      { kind: 'type', el: '#approach .word', depth: 7.6, anchor: 'left', x: -0.86, y: [[0, 0.46], [0.4, 0.52], [0.52, 0.64]],
-        opacity: [[0.45, 1], [0.5, 0]], portrait: { x: -0.9, y: [[0, 0.6], [0.3, 0.62], [0.4, 0.72]], opacity: [[0.31, 1], [0.37, 0]] } },
-      piece('body', [0.003, -0.1863], 0.6274, [0.03, -0.1, 0.03], 0.2),
-      piece('arm', [-0.3766, 0.0746], 0.6032, [-0.17, 0.07, -0.15], 2.1),
-      piece('head', [0.1403, 0.2329], 0.5262, [0.09, 0.055, 0.1], 4.0),
-      // the seams light up in the brand's pink at the moment the pieces meet, and stay as fine veins
-      { src: A + 'approach-seam.webp', add: true, aspect: 1155 / 510, depth: 6, fit: 'sprite', ...placed([-0.0851, -0.0629], 0.4113),
-        opacity: [[0.33, 0], [0.4, 0.85], [0.5, 0.28], [1, 0.28]], portrait: placedP([-0.0851, -0.0629], 0.4113) },
-      { kind: 'motes', depth: 4, count: 110, color: 0xffd9a0, opacity: 0.8, dot: 0.9 },
+      { src: A + 'approach-sky.webp', depth: 14, fit: 'cover', over: 1.3 },
+      { kind: 'rays', depth: 13.6, size: 1.7, x: -0.321, y: -0.218, color: 0xffb26a, opacity: 0.5 },
+      { kind: 'glow', depth: 13.6, size: 0.5, x: -0.321, y: -0.218, color: 0xffd9a0, flicker: 0.06, opacity: 0.5 },
+      // the balloon of the opening has followed you here
+      { src: A + 'opening-prop.webp', depth: 13.2, fit: 'sprite', alpha: true, size: 0.05, shade: 0.8, x: keys(C, [[410, 0.34], [1455, 0.2]]), y: 0.1,
+        float: { y: 0.004, rot: 0.03, speed: 0.4 }, portrait: { opacity: 0 } },
+      { src: A + 'opening-gulls.webp', depth: 13, fit: 'sprite', alpha: true, size: 0.06, shade: 0.75, y: 0.42, drift: { speed: 0.03, phase: 0.4, span: 2.4 },
+        float: { y: 0.006, speed: 0.6 } },
+      // the chapter word stands in the sky under the arch; the hall and the figures are in front of it
+      { kind: 'type', el: '#approach .word', depth: 12.5, color: PAPER, ref: SKY, opacity: keys(C, [[810, 1], [860, 0]]), portrait: { ref: SKY_P } },
+      { kind: 'type', el: '#approach .f1', depth: 12.5, color: PAPER, ref: WIDE, opacity: keys(C, [[1255, 0], [1295, 1]]), portrait: { ref: WIDE_P } },
+      { kind: 'type', el: '#approach .f2', depth: 12.5, color: PINK, ref: WIDE, opacity: keys(C, [[1270, 0], [1310, 1]]), portrait: { ref: WIDE_P } },
+      { src: A + 'approach-hall.webp', depth: 10, fit: 'cover', over: 1.16, alpha: true },
+      statue('mid', 1, 9.2, 0.541, 0.006, -0.08, { size: 0.357, x: 0, y: -0.264 }),
+      // the wet tip of the brush catches the light
+      { kind: 'glow', attach: { to: 9, u: 0.217, v: 0.034 }, size: 0.085, color: 0xff5c8f, flicker: 0.5, opacity: 0.55 },
+      statue('left', 0, 7.6, 0.767, -0.625, -0.011, { size: 0.506, x: -0.72, y: -0.272, opacity: keys(C, [[800, 0], [850, 1], [962, 1], [1000, 0], [1240, 0], [1290, 1]]) }),
+      statue('right', 2, 7.6, 0.767, 0.6025, -0.018, { size: 0.506, x: 0.72, y: -0.279, opacity: keys(C, [[1100, 0], [1140, 1]]) }),
+      // the laptop lights her hands
+      { kind: 'glow', attach: { to: 12, u: 0.77, v: 0.25 }, size: 0.3, color: 0xff3f7a, flicker: 0.12, opacity: 0.3 },
+      { src: A + 'approach-curtains.webp', depth: 6.4, fit: 'cover', over: 1.3, alpha: true, y: 0.62, wave: [0.0012, 0.0006, 9, 0.5],
+        opacity: keys(C, [[1215, 0], [1262, 1]]), portrait: { opacity: 0 } },
+      { kind: 'motes', depth: 5, count: 120, color: 0xffd9a0, opacity: 0.8, dot: 0.9 },
     ],
   },
 ];
