@@ -11,6 +11,8 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 **11 Dec 2026, the owner on the legal risk:** "we accept that legal risk 100%… let's continue". What this changes: everything that can be followed is followed without holding back: the kinds of screen, the formation, the sizes, the motion, the transitions, the interface (chapter list, small buttons, light sheets), the fusion of old paintings with today's objects. What it does not change: the lead does not take the reference's own files (pictures, 3D models, code, typeface files) or its texts, and does not redraw one specific painting of theirs figure for figure. The honest route to the same look: real old-master paintings that are in the public domain (museums' open collections) as the base, with today's objects fused in, plus new pictures painted in that manner. Check in the study whether the reference builds its scenes the same way.
 
+**11 Dec 2026, "we need to mix all together":** the plan and every part of the site mix four things, none dropped: (1) the reference's screens, formation and motion; (2) NJO's content from `sources/`; (3) the ideas of section 3; (4) what is already built and approved: the opening on the sea, the hall of three statues (approach) and the night study (strategy), "simply perfect" in his words. The built scenes stay in the site and are fitted into the plan, not replaced.
+
 ## 2. What he said about the reference's screens (11 Dec 2026, ten screenshots)
 
 | Reference screen | What is on it | His note |
