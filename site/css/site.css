@@ -1,17 +1,21 @@
 /* NJO proof scene. Sizes follow the measured values in control-room/plans/reference-study.md. */
 @font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Noto Serif Display"; src: url("../fonts/noto-serif-display-cyrillic-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Noto Serif Display"; src: url("../fonts/noto-serif-display-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-cyrillic-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Imperial Script"; src: url("../fonts/imperial-script-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Great Vibes"; src: url("../fonts/great-vibes-cyrillic-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-@font-face { font-family: "Great Vibes"; src: url("../fonts/great-vibes-latin-400-normal.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
 
 :root {
   --ink: #1C1719; --pink: #EF3067; --paper: #F2EEEC; --cream: #F4EFEC; --card: #FAF7F5; --blush: #F7C9D4;
   --graphite: #5A4F54; --hair: #3A3236;
   --grot: "Inter Tight", "Arial Narrow", Arial, sans-serif;
-  --serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
-  --script: "Great Vibes", "Snell Roundhand", cursive;
+  --serif: "Literata", "Times New Roman", Times, serif;
+  --serif-set: "opsz" 48;   /* with weight 350 and tracking -0.073em this sets lines the same length as the reference serif */
+  --serif-ls: -0.073em;
+  --grot-k: 0.979;          /* the free grotesque is drawn slightly larger than the reference face: scale it down */
+  --grot-ls: -0.031em;
+  --script: "Imperial Script", "Great Vibes", "Snell Roundhand", cursive; /* Latin from the reference's own free script; Russian letters from its sister face */
   --edge: 20vw;            /* where the big lettering starts */
   --col: min(1152px, 80vw);
 }
@@ -54,36 +58,38 @@ a { color: inherit; }
 .bar.on-sheet .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .bar.on-sheet .pill { background: var(--ink); color: var(--cream); }
 
-main { position: relative; z-index: 1; }
+main { position: relative; z-index: 1; overflow-x: clip; }
 .scene { position: relative; }
 .melt { height: 170vh; }
 
 /* opening */
 .opening { height: 230vh; }
-.hero { height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 20px 14svh; text-align: center; }
-.frame { display: inline-block; border: 1px solid rgba(244,239,236,.8); padding: 18px 28px 16px; font: 700 32px/1.05 var(--grot); letter-spacing: -.02em; text-transform: none; backdrop-filter: blur(2px); background: rgba(28,23,25,.12); }
+.hero { height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 20px 7svh; text-align: center; }
+.frame { display: inline-block; border: 1px solid rgba(244,239,236,.8); padding: 18px 28px 16px; font: 700 calc(32px * var(--grot-k))/0.95 var(--grot); letter-spacing: var(--grot-ls); text-transform: none; backdrop-filter: blur(2px); background: rgba(28,23,25,.12); }
 .frame .script { font: 400 1.75em/0.6 var(--script); letter-spacing: 0; padding: 0 .08em; position: relative; top: .08em; }
-.hint { margin-top: 26px; font: 500 14px/1 var(--grot); letter-spacing: .04em; opacity: .85; display: inline-flex; align-items: center; gap: 10px; }
-.hint::after { content: ""; width: 1px; height: 34px; background: currentColor; animation: drip 2s ease-in-out infinite; transform-origin: top; }
+.hint { margin-top: 16px; font: 500 14px/1 var(--grot); letter-spacing: .04em; opacity: .85; display: inline-flex; align-items: center; gap: 10px; }
+.hint::after { content: ""; width: 1px; height: 22px; background: currentColor; animation: drip 2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
 /* chapter */
 .chapter { min-height: 300vh; padding: 18vh 0 60vh; }
 .chapter .num { margin: 0 0 1.2vw var(--edge); font: 500 14px/1 var(--grot); letter-spacing: .08em; }
-.word { margin: 0 0 0 var(--edge); font: 700 13.45vw/0.9 var(--grot); letter-spacing: -.03em; color: #F7F7EE; text-shadow: 0 2px 40px rgba(16,13,14,.25); }
-.lead { margin: 46vh 0 0 var(--edge); max-width: 59vw; font: 400 3.04vw/0.96 var(--serif); font-stretch: 80%; letter-spacing: -.05em; color: #F7F7EE; text-shadow: 0 0 2px rgba(16,13,14,.5), 0 2px 18px rgba(16,13,14,.75), 0 0 60px rgba(16,13,14,.6); }
+.word { margin: 0 0 0 var(--edge); font: 700 calc(13.45vw * var(--grot-k))/0.92 var(--grot); letter-spacing: var(--grot-ls); color: #F7F7EE; text-shadow: 0 2px 40px rgba(16,13,14,.25); }
+.lead { margin: 46vh 0 0 var(--edge); max-width: 59vw; font: 350 3.04vw/0.96 var(--serif); font-variation-settings: var(--serif-set); letter-spacing: var(--serif-ls); color: #F7F7EE; text-shadow: 0 0 2px rgba(16,13,14,.5), 0 2px 18px rgba(16,13,14,.75), 0 0 60px rgba(16,13,14,.6); }
+.lead { position: relative; isolation: isolate; }
+.lead::before { content: ""; position: absolute; z-index: -1; inset: -40% -18%; background: radial-gradient(closest-side, rgba(16,13,14,.62), rgba(16,13,14,.38) 55%, rgba(16,13,14,0)); pointer-events: none; }
 .lead em { font-style: normal; color: var(--blush); }
 
 /* reading sheet */
 .sheet { position: relative; background: var(--paper); color: var(--ink); padding: clamp(72px, 10vw, 160px) 0 clamp(80px, 10vw, 160px); border-radius: 28px 28px 0 0; margin-top: -28px; }
 .sheet .in { width: var(--col); margin: 0 auto; }
 .eyebrow { font: 600 14px/1 var(--grot); letter-spacing: .08em; text-transform: uppercase; color: var(--pink); margin: 0 0 20px; }
-.sheet h3 { margin: 0 0 clamp(40px, 6vw, 96px); max-width: 850px; font: 400 clamp(30px, 3.04vw, 58px)/0.98 var(--serif); font-stretch: 80%; letter-spacing: -.045em; color: #292919; }
+.sheet h3 { margin: 0 0 clamp(40px, 6vw, 96px); max-width: 850px; font: 350 clamp(30px, 3.04vw, 58px)/0.96 var(--serif); font-variation-settings: var(--serif-set); letter-spacing: var(--serif-ls); color: #292919; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .cards li { background: var(--card); border-radius: 12px; padding: 28px 26px 30px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(28,23,25,.08); }
 .cards .tag { display: inline-block; align-self: flex-start; font: 600 12px/1 var(--grot); letter-spacing: .06em; text-transform: uppercase; padding: 7px 9px 6px; border-radius: 3px; background: var(--ink); color: var(--cream); }
 .cards li:nth-child(2) .tag { background: var(--pink); color: #fff; }
-.cards p { margin: 40px 0 0; font: 400 27.9px/1.02 var(--serif); font-stretch: 80%; letter-spacing: -.04em; color: #292919; }
+.cards p { margin: 40px 0 0; font: 350 27.9px/1.02 var(--serif); font-variation-settings: var(--serif-set); letter-spacing: var(--serif-ls); color: #292919; }
 .sheet .end { margin-top: clamp(48px, 6vw, 96px); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
 .sheet .end .pill { background: var(--ink); color: var(--cream); min-height: 48px; padding: 0 24px; font-size: 15px; }
 .sheet .end .pill:hover { background: var(--pink); color: #fff; }
@@ -94,9 +100,9 @@ main { position: relative; z-index: 1; }
   .bar { gap: 10px; padding: 14px 16px; }
   .bar .marker { display: none; }
   .bar .pill { min-height: 36px; padding: 0 14px; font-size: 13px; }
-  .frame { font-size: 22px; padding: 14px 18px 12px; }
-  .word { font-size: 19vw; }
-  .lead { max-width: none; margin-right: 20px; font-size: 8.2vw; line-height: 1; letter-spacing: -.04em; margin-top: 40vh; }
+  .frame { font-size: calc(22px * var(--grot-k)); padding: 14px 18px 12px; }
+  .word { font-size: calc(19vw * var(--grot-k)); }
+  .lead { max-width: none; margin-right: 20px; font-size: 8.2vw; line-height: 1; letter-spacing: -.06em; margin-top: 40vh; }
   .chapter { padding-top: 22vh; }
   .cards { grid-template-columns: 1fr; }
   .cards li { min-height: 0; }

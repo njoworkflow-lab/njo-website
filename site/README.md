@@ -9,9 +9,11 @@ One opening, one chapter and the melt between them: the test of whether the site
 | `js/scenes.js` | The scene sheets: layers, depths, movement, placing for upright phones |
 | `js/main.js` | Reads the scroll, picks the scene and the melt progress; a still-picture mode for reduced motion and for devices without graphics support |
 | `vendor/` | three.js 0.187.0 as one file, with its licence |
-| `fonts/` | Free typefaces with Russian letters (Inter Tight, Noto Serif Display, Great Vibes), each with its licence |
-| `art/` | **Stand-in layers** cut from the brand kit, for testing the engine only. Not for review |
+| `fonts/` | Free typefaces chosen by measurement against the reference (Inter Tight, Literata, Imperial Script for English, Great Vibes for Russian), each with its licence |
+| `art/` | The painted layers of the two scenes, cut and compressed, plus one still picture per scene for the still-picture mode |
 
 Run it: `python3 -m http.server 8765 --directory site`, then open `http://localhost:8765/`. Add `?mode=stills` to see the still-picture mode.
 
 Checked in a test browser at 1440 × 810 and 390 × 844: no page errors, no failed requests, no sideways scroll, both modes, both languages. Smoothness cannot be judged there (no graphics card): it is judged on the owner's phone and laptop.
+
+The owner sees it as a private page published from this folder as it is (the licence files get a `.txt` ending there). One `meta` line in `index.html` exists only for that preview page and is removed when the production site is built.

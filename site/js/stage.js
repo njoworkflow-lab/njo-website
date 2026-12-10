@@ -234,6 +234,7 @@ export class Stage {
     this.postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.post));
     this.state = { a: null, pa: 0, b: null, pb: 0, melt: 0, center: [0.5, 0.5] };
     this.frames = 0;
+    this._v = new THREE.Vector3();
     this.resize();
   }
 
@@ -283,6 +284,15 @@ export class Stage {
       this.renderer.setRenderTarget(this.rtB);
       this.renderer.render(B.scene, B.camera);
       melt = st.melt;
+    }
+    if (st.anchor) {
+      // the melt starts from a point on a painted layer (the lantern, say), wherever that layer is on screen
+      const m = A.layers[st.anchor.layer];
+      if (m) {
+        m.updateMatrixWorld(); A.camera.updateMatrixWorld();
+        const v = this._v.set(st.anchor.u - 0.5, 0.5 - st.anchor.v, 0).applyMatrix4(m.matrixWorld).project(A.camera);
+        st.center = [v.x * 0.5 + 0.5, v.y * 0.5 + 0.5];
+      }
     }
     const u = this.post.uniforms;
     u.uMelt.value = melt; u.uTime.value = time; u.uCenter.value.set(st.center[0], st.center[1]);

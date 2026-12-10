@@ -22,7 +22,8 @@ function measure() {
     const t = top(el), h = el.offsetHeight;
     const c = (el.dataset.center || '0.5,0.5').split(',').map(Number);
     const cp = (el.dataset.centerPortrait || el.dataset.center || '0.5,0.5').split(',').map(Number);
-    return { from: el.dataset.from, to: el.dataset.to, start: t - vh * 0.5, end: t + h - vh * 0.5, center: c, centerPortrait: cp };
+    const an = el.dataset.anchor ? el.dataset.anchor.split(',').map(Number) : null; // layer index, then the point inside that picture (0-1 from its top left)
+    return { from: el.dataset.from, to: el.dataset.to, start: t - vh * 0.5, end: t + h - vh * 0.5, center: c, centerPortrait: cp, anchor: an ? { layer: an[0], u: an[1], v: an[2] } : null };
   });
   const scenes = sceneEls.map((el) => {
     const id = el.dataset.scene;
@@ -42,13 +43,13 @@ function stateAt(y) {
   const prog = (id) => { const s = scenes.find((q) => q.id === id); return s ? (y - s.start) / (s.end - s.start) : 0; };
   for (const m of melts) {
     if (y >= m.start && y <= m.end) {
-      return { a: m.from, pa: prog(m.from), b: m.to, pb: prog(m.to), melt: (y - m.start) / (m.end - m.start), center: portrait ? m.centerPortrait : m.center };
+      return { a: m.from, pa: prog(m.from), b: m.to, pb: prog(m.to), melt: (y - m.start) / (m.end - m.start), center: portrait ? m.centerPortrait : m.center, anchor: m.anchor };
     }
   }
   // not in a melt: the last scene whose start we have passed
   let cur = scenes[0];
   for (const s of scenes) { const before = melts.find((m) => m.to === s.id); if (y >= (before ? before.end : s.start)) cur = s; }
-  return { a: cur.id, pa: prog(cur.id), b: null, pb: 0, melt: 0, center: [0.5, 0.5] };
+  return { a: cur.id, pa: prog(cur.id), b: null, pb: 0, melt: 0, center: [0.5, 0.5], anchor: null };
 }
 const covered = (y) => map.covers.some((c) => y >= c.start && y <= c.end);
 
