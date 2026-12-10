@@ -1,0 +1,44 @@
+# The owner's direction: read this first, every session and after every compaction
+
+Written 11 Dec 2026 from the owner's own words. If anything else in the repo disagrees with this file, this file wins until the owner says otherwise. Update it whenever he changes direction.
+
+## 1. Priorities, in his order
+
+1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).
+2. **All of NJO's content is covered.** Every page of `sources/` gets a place on the site or a written reason. He asked: "always make sure that we are covering". Never claim coverage from memory: check against `sources/`.
+3. **Interesting concepts, like the reference:** odd, witty, "how did they think of that". Fuse the ideas of section 3 into the reference's way, never instead of it.
+4. **One manner of painting:** rich old-master oil, as in the sea, the hall and the study. A flat poster-like chapter was rejected: "looks like kids stories".
+
+## 2. What he said about the reference's screens (11 Dec 2026, ten screenshots)
+
+| Reference screen | What is on it | His note |
+|---|---|---|
+| "Online" | A figure seen from behind at work between a code screen and a drawing board, sky and red drapery; the giant word across the middle, partly behind the figure; a serif line with a script first letter below; chapter list I–XII at the left | "Something like this and the way of transition and animation": use it to introduce our services and what we do |
+| A feature inside "Agentic" | A dark library, a seated portrait in shadow, a painted hand holding a real phone screen in front; title, paragraph, small button | Good for online and digital marketing ("a very old sarcastic digital marketing or social media of very old centuries"), or for USHA |
+| A feature inside "Retail" | A painted ceiling with a round opening to the sky, doves, a 3D product taken apart in the air; a list of features with icons | "Looks nice and artistic too" |
+| "Marketing" | A landscape painting with a modern billboard standing in the forest; a shepherd with goats | "Very nice the fusion of billboard with the forest" |
+| "Checkout" | A portrait of a woman in a pink knitted hat holding a pink card; landscape behind | "Very nice the style of everything" |
+| "Operations" | A group portrait around a globe; a light sheet rising from below | "Very nice for talking about the team as well" |
+| "B2B", "Finance", "Shipping", "Developer" | Two figures with a laptop on a terrace; a figure tossing coins at night; a cheetah carrying a parcel, a glowing key; an engraved sepia drawing with dark lettering | Sent without notes, as examples he likes |
+
+## 3. Ideas to fuse in (discussed 10–11 Dec 2026)
+
+- **Decided visible idea: a world inside every thing.** Each scene is found inside an object of the one before (lantern → hall → laptop → study → moon …). The journey is the hidden layer: the captain is small somewhere in every world, and the end pulls back out to the sea, where he rows on. A journey through time as the *visible* idea was rejected by him as a cliché for a company named New Journey Onward.
+- **His draft ideas, not orders:** cases as a library where a book opens, with the vase; logos grouped by kind of business; technologies as a storm-night laboratory; branches as an age-of-sail harbour; media production as the first cinema hall with NJO's real films on the painted screen; the industrial age for the beginnings of advertising; the AI era for USHA; then the unknown.
+- **Content structure proposed by the lead (not yet confirmed by him):** chapters (one idea, three lines) · checkpoints (numbers with sources, five steps, three formats) · odd inserts (myths, owner "symptoms") · doors (an object opens the full information) · the gallery (videos).
+
+## 4. Standing rules from his reviews
+
+No shade under text; text is part of the composition · no handwritten face and no side comments · no black lettering, light pink below full strength · scenes close, heroic, alive, with small hidden moves · no element without a reason · no subject visited twice · figures stand on the floor with correct shadows · not limited to NJO's statues: people of other times at work with today's tools in NJO Pink · he reviews a moving page on his own phone and laptop · show ONE still of a new chapter before building it.
+
+**To ask him once (open conflict):** earlier he ruled "no buttons at all" and "no reading sheets, one continuous story". The reference has a chapter list at the left, small buttons and light sheets. With "close to the reference like 100%" now first, ask whether those three come back.
+
+## 5. How the work goes (his workflow)
+
+One part at a time: (1) re-study the matching part of the live reference; (2) list the slides of `sources/` the part carries; (3) name the object, the world and what we add; (4) one still for his eye; (5) build; (6) check against the reference and `sources/`; then the next part.
+
+**Next session starts with:** (a) the live reference studied part by part; (b) the slide-by-slide content map from `sources/`; (c) one private page for him joining the two; (d) after his yes, part one, still first.
+
+## 6. Where things are
+
+State and history: `control-room/STATE.md`, `control-room/DECISIONS.md`. His documents: `sources/`. The built page: `site/` (README inside). Private preview page and pull requests: see `STATE.md`. The reference's screenshots are study material and are never committed.
