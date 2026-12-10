@@ -1,6 +1,6 @@
 ---
 name: njo-motion
-description: Design, build and review motion for the NJO website: the fixed 3D stage with painted scenes driven by scroll, the melt between chapters, particles, chapter lettering, the calm reading sheets with looping cards, with the asset pipeline, performance budgets and fallbacks. Use when working on any animation, a scene's timeline, the melt effect, scroll behaviour, the phone fallback, or when the owner asks about "the animation", "the morph", "the transition", "scroll", "make it move" or "it feels slow".
+description: Design, build and review motion for the NJO website, covering the fixed 3D stage with painted scenes driven by scroll, the melt between chapters, particles, chapter lettering, the calm reading sheets with looping cards, with the asset pipeline, performance budgets and fallbacks. Use when working on any animation, a scene's timeline, the melt effect, scroll behaviour, the phone fallback, or when the owner asks about "the animation", "the morph", "the transition", "scroll", "make it move" or "it feels slow".
 ---
 
 # Motion on the NJO site

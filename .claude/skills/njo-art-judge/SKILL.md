@@ -1,6 +1,6 @@
 ---
 name: njo-art-judge
-description: Judge whether a generated picture, layer set, 3D object or clip for the NJO website is good enough to show: the painting manner of its chapter, originality against the studied reference, anatomy, light, NJO Pink accuracy, fitness for depth layers and consistency with the set. Returns a scored sheet with ACCEPT, RETOUCH or REJECT and the exact reason. Use on every output from Higgsfield or any other generator before the owner sees it, when asked "is this good enough", "accept or reject", "judge this render", or when comparing candidates.
+description: Judge whether a generated picture, layer set, 3D object or clip for the NJO website is good enough to show, checking the painting manner of its chapter, originality against the studied reference, anatomy, light, NJO Pink accuracy, fitness for depth layers and consistency with the set. Returns a scored sheet with ACCEPT, RETOUCH or REJECT and the exact reason. Use on every output from Higgsfield or any other generator before the owner sees it, when asked "is this good enough", "accept or reject", "judge this render", or when comparing candidates.
 ---
 
 # Art judge
