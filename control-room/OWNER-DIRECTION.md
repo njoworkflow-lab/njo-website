@@ -4,6 +4,19 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### HE REJECTED THE SEVEN NEW-PAINTED STILLS. NEW METHOD: EDIT THE REAL ORIGINAL (11 Dec 2026, after the night run). This block wins.
+
+His words: "i think you changed the technique of how our website must work and all the transitions and murphing" · "the images looks like bad AI bro and very far from the original its like a cheap copy" · "its better to attach the original and make modification on the original painting not creating a new one with different taste" · "finding a room to know how we gonna connect all this" · "the elements that belongs to us is not creative and the hint of fun is very less and dark sarcasm" · "lets work on the original copy as the people who takes the munaliza and make her wear sunglasses".
+
+- **Never paint a new picture "in the manner of" a masterpiece again.** Take the real public-domain original (high resolution from Wikimedia Commons by the file names in `control-room/plans/research/art-icons.md`) and change ONE thing in it. Everything else stays the original's own pixels: after the edit, paste only the changed region back onto the untouched original.
+- **Edit tool:** the picture account's instruction-edit model `seedream_5_5` (role `image_references`, aspect `auto`, resolution `4k`), with the original uploaded first. Then composite by difference mask onto the original.
+- **Humour: more of it, darker, sarcastic.** The owner symptoms from the cases deck (p26–27) are the richest source: each is already a bitter joke. The joke must be instantly funny, like sunglasses on the Mona Lisa, not a polite pun.
+- **Our element must be creative,** not just "a pink object on the table".
+- **The site's technique has NOT changed** (layers on a deep stage, the melt between scenes, text painted into the scene). Stills are only frames. He must SEE that: after he accepts a look, cut an edited original into layers and show two of them joined by the melt in the real engine.
+- **Still open:** how the stops connect ("a room"): show it, do not describe it.
+- **First test (running):** Rembrandt's Anatomy Lesson (media `6ec9e965-2341-4c0c-afd2-541a3aae7fa1`; jobs: pink laptop replaces the book `c725adc7-8c5a-4226-8130-97c9f3aff40c`, the body holds a pink phone `3379159f-8d44-40e1-96ce-9375ebc5268a`) and Repin's Barge Haulers (media `a603a71f-4f0d-4f6e-aa49-ee0ff77dde19`; jobs: they tow a giant pink flamingo float `cd3a6a41-857a-4556-84e5-3281854b3a27`, a giant pink shopping trolley `d4884c71-f434-4af7-a23a-8c512fe491e7`). Originals are in `/home/user/njo-inputs/originals/` (outside the repo).
+- The seven stills in `control-room/plans/stills/night-1/` are REJECTED; kept only as a record.
+
 ### HE ACCEPTED THE MASTERPIECES PLAN AS THE BASE, AND ORDERED A NIGHT RUN (11 Dec 2026, about 01:00 UTC). This block wins.
 
 His words: "thats nice bro but of course we gonna take them as a base and add ods and fusions and halusinations and our elemenets but without number 3 because its so obvoiuse and very cliche we can use Egyptian thing from pharaohs but it must be very indirect" · "enough letter and start to see" · "start work and save everything with your PRs… continue directly after reset… like auto continue… send me more solid scenes in the morning · lets check something big to judge" · "generating of AI must not look cheap at all please im begging you and we must really cover the content and really care about composition so much and think high… advanced and artistic… and be honest".
