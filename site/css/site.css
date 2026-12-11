@@ -138,7 +138,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #film .b-tail { height: 70vh; }
 /* chapter VI: a constructivist poster. The words stand on its printed bars, set on the tilt */
 #promo .s-word { --top: 6vh; --left: 4vw; --w: 44vw; }
-#promo .s-word .lead { margin-top: 1.4vw; max-width: none; }
+#promo .s-word .lead { margin-top: 2.4vw; max-width: none; }
 #promo .head { line-height: 1.06; }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   .is-live #promo .s-word .eyebrow { display: none; }
@@ -243,7 +243,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #ride .plate { text-align: center; }
 #ride .plate .eyebrow { display: none; }
 #ride .plate .word { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
-#ride .plate .lead { font-size: 2.1vw; margin: 1.3vw 0 0; max-width: none; text-transform: uppercase; letter-spacing: .08em; }
+#ride .plate .lead { font-size: 2.9vw; margin: 1.4vw auto 0; width: 17em; white-space: normal; line-height: 1.2; max-width: none; text-transform: uppercase; letter-spacing: .06em; }
 /* the six routes: one column, like the lines of a departures board */
 #ride .routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1vw; text-align: left; font-size: 3.4vw; line-height: 1; }
 #ride .routes b { --c: #ef3067; font-weight: 700; margin-right: .6em; }
@@ -258,66 +258,66 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
   .is-stills #ride .s-word { --top: 20vh; }
   .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
-  .is-stills #ride .s-word .plate { left: 49.92vw; top: 42.23vh; transform: translate(-50%, -50%) scale(0.6859); }
-  .is-stills #ride .s-routes .plate { left: 49.92vw; top: 59.07vh; transform: translate(-50%, -50%) scale(0.647); }
-  .is-stills #ride .s-routes .note { left: 49.92vw; top: 79.83vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
-  .is-stills:lang(en) #ride .s-word .plate { left: 49.92vw; top: 42.23vh; transform: translate(-50%, -50%) scale(0.8773); }
-  .is-stills:lang(en) #ride .s-routes .plate { left: 49.92vw; top: 59.07vh; transform: translate(-50%, -50%) scale(0.647); }
-  .is-stills:lang(en) #ride .s-routes .note { left: 49.92vw; top: 79.83vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
-  .is-stills #ride .s-one .head { left: 72.45vw; top: 20.44vh; transform: translate(-50%, -50%) scale(0.5411); }
-  .is-stills:lang(en) #ride .s-one .head { left: 72.45vw; top: 20.44vh; transform: translate(-50%, -50%) scale(0.5411); }
-  .is-stills #ride .s-one .note { left: 72.47vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5634); }
-  .is-stills:lang(en) #ride .s-one .note { left: 72.47vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5889); }
-  .is-stills #ride .s-two .head { left: 27.4vw; top: 20.78vh; transform: translate(-50%, -50%) scale(0.3728); }
-  .is-stills:lang(en) #ride .s-two .head { left: 27.4vw; top: 20.78vh; transform: translate(-50%, -50%) scale(0.4484); }
-  .is-stills #ride .s-two .note { left: 27.33vw; top: 91.25vh; transform: translate(-50%, -50%) scale(0.5833); }
-  .is-stills:lang(en) #ride .s-two .note { left: 27.33vw; top: 91.25vh; transform: translate(-50%, -50%) scale(0.5105); }
-  .is-stills #ride .s-three .head { left: 72.58vw; top: 21.02vh; transform: translate(-50%, -50%) scale(0.4723); }
-  .is-stills:lang(en) #ride .s-three .head { left: 72.58vw; top: 21.02vh; transform: translate(-50%, -50%) scale(0.3888); }
-  .is-stills #ride .s-three .note { left: 72.54vw; top: 91.12vh; transform: translate(-50%, -50%) scale(0.6702); }
-  .is-stills:lang(en) #ride .s-three .note { left: 72.54vw; top: 91.12vh; transform: translate(-50%, -50%) scale(0.6935); }
-  .is-stills #ride .s-four .head { left: 27.4vw; top: 21.52vh; transform: translate(-50%, -50%) scale(0.4846); }
-  .is-stills:lang(en) #ride .s-four .head { left: 27.4vw; top: 21.52vh; transform: translate(-50%, -50%) scale(0.4846); }
-  .is-stills #ride .s-four .note { left: 27.45vw; top: 92.23vh; transform: translate(-50%, -50%) scale(0.5609); }
-  .is-stills:lang(en) #ride .s-four .note { left: 27.45vw; top: 92.23vh; transform: translate(-50%, -50%) scale(0.5365); }
-  .is-stills #ride .s-five .head { left: 72.68vw; top: 19.25vh; transform: translate(-50%, -50%) scale(0.3977); }
-  .is-stills:lang(en) #ride .s-five .head { left: 72.68vw; top: 19.25vh; transform: translate(-50%, -50%) scale(0.5333); }
-  .is-stills #ride .s-five .note { left: 72.67vw; top: 92.14vh; transform: translate(-50%, -50%) scale(0.5357); }
-  .is-stills:lang(en) #ride .s-five .note { left: 72.67vw; top: 92.14vh; transform: translate(-50%, -50%) scale(0.5683); }
-  .is-stills #ride .s-end .fin { left: 27.52vw; top: 24.19vh; transform: translate(-50%, -50%) scale(0.3248); }
-  .is-stills:lang(en) #ride .s-end .fin { left: 27.52vw; top: 24.19vh; transform: translate(-50%, -50%) scale(0.4631); }
+  .is-stills #ride .s-word .plate { left: 34.41vw; top: 11.81vh; transform: translate(-50%, -50%) scale(0.2897); }
+  .is-stills #ride .s-routes .plate { left: 34.41vw; top: 30.48vh; transform: translate(-50%, -50%) scale(0.2732); }
+  .is-stills #ride .s-routes .note { left: 34.41vw; top: 39.25vh; transform: translate(-50%, -50%) scale(0.2196); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 34.41vw; top: 11.81vh; transform: translate(-50%, -50%) scale(0.3705); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 34.41vw; top: 30.48vh; transform: translate(-50%, -50%) scale(0.2732); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 34.41vw; top: 39.25vh; transform: translate(-50%, -50%) scale(0.2196); --c: #f3ead9; }
+  .is-stills #ride .s-one .head { left: 64.63vw; top: 16.47vh; transform: translate(-50%, -50%) scale(0.4775); }
+  .is-stills:lang(en) #ride .s-one .head { left: 64.63vw; top: 16.47vh; transform: translate(-50%, -50%) scale(0.4775); }
+  .is-stills #ride .s-one .note { left: 64.65vw; top: 79.52vh; transform: translate(-50%, -50%) scale(0.4972); }
+  .is-stills:lang(en) #ride .s-one .note { left: 64.65vw; top: 79.52vh; transform: translate(-50%, -50%) scale(0.5197); }
+  .is-stills #ride .s-two .head { left: 35.24vw; top: 16.88vh; transform: translate(-50%, -50%) scale(0.3289); }
+  .is-stills:lang(en) #ride .s-two .head { left: 35.24vw; top: 16.88vh; transform: translate(-50%, -50%) scale(0.3957); }
+  .is-stills #ride .s-two .note { left: 35.18vw; top: 79.07vh; transform: translate(-50%, -50%) scale(0.5147); }
+  .is-stills:lang(en) #ride .s-two .note { left: 35.18vw; top: 79.07vh; transform: translate(-50%, -50%) scale(0.4505); }
+  .is-stills #ride .s-three .head { left: 64.74vw; top: 17.16vh; transform: translate(-50%, -50%) scale(0.4167); }
+  .is-stills:lang(en) #ride .s-three .head { left: 64.74vw; top: 17.16vh; transform: translate(-50%, -50%) scale(0.3431); }
+  .is-stills #ride .s-three .note { left: 64.7vw; top: 79.02vh; transform: translate(-50%, -50%) scale(0.5914); }
+  .is-stills:lang(en) #ride .s-three .note { left: 64.7vw; top: 79.02vh; transform: translate(-50%, -50%) scale(0.612); }
+  .is-stills #ride .s-four .head { left: 35.23vw; top: 17.6vh; transform: translate(-50%, -50%) scale(0.4277); }
+  .is-stills:lang(en) #ride .s-four .head { left: 35.23vw; top: 17.6vh; transform: translate(-50%, -50%) scale(0.4277); }
+  .is-stills #ride .s-four .note { left: 35.27vw; top: 80vh; transform: translate(-50%, -50%) scale(0.495); }
+  .is-stills:lang(en) #ride .s-four .note { left: 35.27vw; top: 80vh; transform: translate(-50%, -50%) scale(0.4734); }
+  .is-stills #ride .s-five .head { left: 64.81vw; top: 15.55vh; transform: translate(-50%, -50%) scale(0.3509); }
+  .is-stills:lang(en) #ride .s-five .head { left: 64.81vw; top: 15.55vh; transform: translate(-50%, -50%) scale(0.4706); }
+  .is-stills #ride .s-five .note { left: 64.81vw; top: 79.87vh; transform: translate(-50%, -50%) scale(0.4727); }
+  .is-stills:lang(en) #ride .s-five .note { left: 64.81vw; top: 79.87vh; transform: translate(-50%, -50%) scale(0.5015); }
+  .is-stills #ride .s-end .fin { left: 37.54vw; top: 22.12vh; transform: translate(-50%, -50%) scale(0.2699); }
+  .is-stills:lang(en) #ride .s-end .fin { left: 37.54vw; top: 22.12vh; transform: translate(-50%, -50%) scale(0.3849); }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
   .is-stills #ride .s-word { --top: 20vh; }
   .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
-  .is-stills #ride .s-word .plate { left: 49.8vw; top: 33.16vh; transform: translate(-50%, -50%) scale(1.1044); }
-  .is-stills #ride .s-routes .plate { left: 49.8vw; top: 51.73vh; transform: translate(-50%, -50%) scale(1.1215); }
-  .is-stills #ride .s-routes .note { left: 49.8vw; top: 61.09vh; transform: translate(-50%, -50%) scale(0.8476); --c: #f3ead9; }
-  .is-stills:lang(en) #ride .s-word .plate { left: 49.8vw; top: 33.16vh; transform: translate(-50%, -50%) scale(1.4124); }
-  .is-stills:lang(en) #ride .s-routes .plate { left: 49.8vw; top: 51.73vh; transform: translate(-50%, -50%) scale(1.1215); }
-  .is-stills:lang(en) #ride .s-routes .note { left: 49.8vw; top: 61.09vh; transform: translate(-50%, -50%) scale(0.9237); --c: #f3ead9; }
-  .is-stills #ride .s-one .head { left: 49.96vw; top: 29.56vh; transform: translate(-50%, -50%) scale(1.4476); }
-  .is-stills:lang(en) #ride .s-one .head { left: 49.96vw; top: 29.56vh; transform: translate(-50%, -50%) scale(1.4476); }
-  .is-stills #ride .s-one .note { left: 50vw; top: 79.24vh; transform: translate(-50%, -50%) scale(1.266); }
-  .is-stills:lang(en) #ride .s-one .note { left: 50vw; top: 79.24vh; transform: translate(-50%, -50%) scale(1.3332); }
-  .is-stills #ride .s-two .head { left: 50.44vw; top: 29.79vh; transform: translate(-50%, -50%) scale(0.9973); }
-  .is-stills:lang(en) #ride .s-two .head { left: 50.44vw; top: 29.79vh; transform: translate(-50%, -50%) scale(1.1997); }
-  .is-stills #ride .s-two .note { left: 50vw; top: 78.79vh; transform: translate(-50%, -50%) scale(1.3117); }
-  .is-stills:lang(en) #ride .s-two .note { left: 50vw; top: 78.79vh; transform: translate(-50%, -50%) scale(1.1538); }
-  .is-stills #ride .s-three .head { left: 50.51vw; top: 30.01vh; transform: translate(-50%, -50%) scale(1.2635); }
-  .is-stills:lang(en) #ride .s-three .head { left: 50.51vw; top: 30.01vh; transform: translate(-50%, -50%) scale(1.0401); }
-  .is-stills #ride .s-three .note { left: 50vw; top: 78.75vh; transform: translate(-50%, -50%) scale(1.5148); }
-  .is-stills:lang(en) #ride .s-three .note { left: 50vw; top: 78.75vh; transform: translate(-50%, -50%) scale(1.5731); }
-  .is-stills #ride .s-four .head { left: 50.29vw; top: 30.45vh; transform: translate(-50%, -50%) scale(1.2966); }
-  .is-stills:lang(en) #ride .s-four .head { left: 50.29vw; top: 30.45vh; transform: translate(-50%, -50%) scale(1.2966); }
-  .is-stills #ride .s-four .note { left: 50vw; top: 79.62vh; transform: translate(-50%, -50%) scale(1.2602); }
-  .is-stills:lang(en) #ride .s-four .note { left: 50vw; top: 79.62vh; transform: translate(-50%, -50%) scale(1.2192); }
-  .is-stills #ride .s-five .head { left: 50.33vw; top: 29vh; transform: translate(-50%, -50%) scale(1.0639); }
-  .is-stills:lang(en) #ride .s-five .head { left: 50.33vw; top: 29vh; transform: translate(-50%, -50%) scale(1.4268); }
-  .is-stills #ride .s-five .note { left: 50vw; top: 79.68vh; transform: translate(-50%, -50%) scale(1.2009); }
-  .is-stills:lang(en) #ride .s-five .note { left: 50vw; top: 79.68vh; transform: translate(-50%, -50%) scale(1.2885); }
-  .is-stills #ride .s-end .fin { left: 50.07vw; top: 32.55vh; transform: translate(-50%, -50%) scale(0.869); }
-  .is-stills:lang(en) #ride .s-end .fin { left: 50.07vw; top: 32.55vh; transform: translate(-50%, -50%) scale(1.239); }
+  .is-stills #ride .s-word .plate { left: 49.87vw; top: 19.73vh; transform: translate(-50%, -50%) scale(0.9833); }
+  .is-stills #ride .s-routes .plate { left: 49.87vw; top: 38.56vh; transform: translate(-50%, -50%) scale(0.9275); }
+  .is-stills #ride .s-routes .note { left: 49.87vw; top: 46.29vh; transform: translate(-50%, -50%) scale(0.7547); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 49.87vw; top: 19.73vh; transform: translate(-50%, -50%) scale(1.2575); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 49.87vw; top: 38.56vh; transform: translate(-50%, -50%) scale(0.9275); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 49.87vw; top: 46.29vh; transform: translate(-50%, -50%) scale(0.8025); --c: #f3ead9; }
+  .is-stills #ride .s-one .head { left: 49.97vw; top: 26.31vh; transform: translate(-50%, -50%) scale(1.6137); }
+  .is-stills:lang(en) #ride .s-one .head { left: 49.97vw; top: 26.31vh; transform: translate(-50%, -50%) scale(1.6137); }
+  .is-stills #ride .s-one .note { left: 50vw; top: 81.69vh; transform: translate(-50%, -50%) scale(1.266); }
+  .is-stills:lang(en) #ride .s-one .note { left: 50vw; top: 81.69vh; transform: translate(-50%, -50%) scale(1.3332); }
+  .is-stills #ride .s-two .head { left: 50.4vw; top: 26.67vh; transform: translate(-50%, -50%) scale(1.1116); }
+  .is-stills:lang(en) #ride .s-two .head { left: 50.4vw; top: 26.67vh; transform: translate(-50%, -50%) scale(1.3373); }
+  .is-stills #ride .s-two .note { left: 50vw; top: 81.29vh; transform: translate(-50%, -50%) scale(1.3117); }
+  .is-stills:lang(en) #ride .s-two .note { left: 50vw; top: 81.29vh; transform: translate(-50%, -50%) scale(1.1538); }
+  .is-stills #ride .s-three .head { left: 50.42vw; top: 26.97vh; transform: translate(-50%, -50%) scale(1.4083); }
+  .is-stills:lang(en) #ride .s-three .head { left: 50.42vw; top: 26.97vh; transform: translate(-50%, -50%) scale(1.1593); }
+  .is-stills #ride .s-three .note { left: 50vw; top: 81.3vh; transform: translate(-50%, -50%) scale(1.5148); }
+  .is-stills:lang(en) #ride .s-three .note { left: 50vw; top: 81.3vh; transform: translate(-50%, -50%) scale(1.5731); }
+  .is-stills #ride .s-four .head { left: 50.15vw; top: 27.43vh; transform: translate(-50%, -50%) scale(1.4456); }
+  .is-stills:lang(en) #ride .s-four .head { left: 50.15vw; top: 27.43vh; transform: translate(-50%, -50%) scale(1.4456); }
+  .is-stills #ride .s-four .note { left: 50vw; top: 82.25vh; transform: translate(-50%, -50%) scale(1.2602); }
+  .is-stills:lang(en) #ride .s-four .note { left: 50vw; top: 82.25vh; transform: translate(-50%, -50%) scale(1.2192); }
+  .is-stills #ride .s-five .head { left: 50.23vw; top: 25.73vh; transform: translate(-50%, -50%) scale(1.1861); }
+  .is-stills:lang(en) #ride .s-five .head { left: 50.23vw; top: 25.73vh; transform: translate(-50%, -50%) scale(1.5907); }
+  .is-stills #ride .s-five .note { left: 50vw; top: 82.23vh; transform: translate(-50%, -50%) scale(1.2009); }
+  .is-stills:lang(en) #ride .s-five .note { left: 50vw; top: 82.23vh; transform: translate(-50%, -50%) scale(1.2885); }
+  .is-stills #ride .s-end .fin { left: 50.01vw; top: 31.95vh; transform: translate(-50%, -50%) scale(0.9012); }
+  .is-stills:lang(en) #ride .s-end .fin { left: 50.01vw; top: 31.95vh; transform: translate(-50%, -50%) scale(1.2849); }
 }
 /* ride-stills:end */

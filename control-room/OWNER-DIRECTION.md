@@ -4,6 +4,17 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VII REFUSED AS EXECUTED (11 Dec 2026, evening). Read before touching the ride.
+
+His words, with two of my test frames (one with the platform line cut "ЕЩЁ ЛУЧ…"): "No brother, it has a lot of mistakes and a lot of glitches everywhere, even from the old parts, and a lot of glitch and text positioning, and it's not good at all. The concept is nice but execution has a lot of mistakes. And the transition is wrong: we supposed to walk in depth like attached, not switching between images at all. And not drone or steam nothing. Something wrong bro. It's like uncompleted work."
+
+What this means:
+- **The concept (the ride, the halts, the boards) is accepted; the execution is not.**
+- **Motion: one continuous walk IN DEPTH along the track,** the vanishing point always in view, as in the frames he attached. No cutting, swinging or zooming between views (close-up of the clock, then the board, then the whole halt, then "ahead", then the next side). The camera only moves forward; at most it leans gently toward the halt it is passing.
+- **He saw no drone and no steam on his device.** Treat as a fault of mine until proven otherwise (a clip that never loaded, a picture that never showed).
+- **Glitches "even in the old parts" and text positioning:** something I changed in the shared engine may be breaking the approved chapters on his device. Check every chapter, not only the new one.
+- **Never again show him work whose test frames still have faults.** He reads my test frames in the chat.
+
 ### CHAPTER VII: HIS WORD WHILE IT WAS BEING BUILT (11 Dec 2026)
 
 I had written that I was dropping two details (the engine's pink steam, the drone hovering by itself). He answered: "Why? The drone and steam was nice, at least in the beginning of the transition. Maybe generate as video and inject it if it can help." So: BOTH STAY. The steam belongs to the beginning of each move-off and is made as a real moving clip laid over the scene; the drone hovers. General lesson: small living details matter to him; do not cut one because it is awkward to build, and a generated video clip is an allowed tool for such details.

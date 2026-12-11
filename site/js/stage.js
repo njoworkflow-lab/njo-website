@@ -452,7 +452,7 @@ function blockCanvas(say, dpr) {
       if (!r || !r.width) continue;
       const word = upper ? m[0].toUpperCase() : m[0];
       // the canvas may space letters differently from the page: each word is fitted to the width the page gave it
-      const mw = g.measureText(word).width, k = mw > 0 ? r.width / mw : 1;
+      const mw = g.measureText(word).width, k = spaced && mw > 0 ? r.width / mw : 1;
       if (Math.abs(k - 1) > 0.01) { g.save(); g.translate(r.left, r.top + asc); g.scale(k, 1); g.fillText(word, 0, 0); g.restore(); }
       else g.fillText(word, r.left, r.top + asc);
       any = true;
@@ -603,7 +603,7 @@ class PaintedScene {
         // a film that plays on a painted screen (silent, looping). Its still picture stands in until the film runs,
         // and stays if the browser will not play it. The film runs only while its layer is seen.
         const v = document.createElement('video');
-        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = l.preload ? 'auto' : 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
         for (const src of [].concat(l.video)) { const so = document.createElement('source'); so.src = src; so.type = src.endsWith('.webm') ? 'video/webm' : 'video/mp4'; v.appendChild(so); }
         const vt = new THREE.VideoTexture(v);
         vt.colorSpace = THREE.NoColorSpace; vt.minFilter = THREE.LinearFilter; vt.magFilter = THREE.LinearFilter; vt.generateMipmaps = false;
@@ -812,7 +812,15 @@ class PaintedScene {
     const cam = this.camera;
     cam.aspect = aspect;
     let fovRest = (40 * Math.PI) / 180, lens = null;
-    if (design && d.route) {
+    if (design && d.walk) {
+      // a walk in depth: the camera stands at the eye, looks along the way, and only leans (by sliding its lens) toward
+      // what it passes; it never turns and never cuts
+      const c = d.walk(rideNow, this.mode, pc);
+      cam.fov = (2 * Math.atan(c.tan) * 180) / Math.PI; fovRest = (cam.fov * Math.PI) / 180;
+      cam.position.set(pointer.x * 0.04 + Math.sin(time * 0.21) * 0.01, pointer.y * 0.02 + Math.cos(time * 0.17) * 0.008 + Math.sin(rideNow * 1.9) * 0.012, c.z ?? 0);
+      cam.rotation.set(0, 0, 0);
+      lens = [c.tx / (c.tan * aspect), c.ty / c.tan];
+    } else if (design && d.route) {
       const c = this.routeAt(pc);
       cam.fov = (2 * Math.atan(c.tan) * 180) / Math.PI;
       const sway = c.tan / T0;   // the closer the lens, the smaller the breathing
@@ -862,6 +870,8 @@ class PaintedScene {
         mesh.visible = parent.visible && ud.on !== false;
         if (!mesh.visible) continue;
         ud.fog = parent.userData.fog; mesh.renderOrder = parent.renderOrder + 0.00001;
+        // words on a thing we are passing close by fade before the screen's edge can cut them
+        if (ud.kind === 'type') ud.fog *= clamp((parent.userData.depth - 6.8) / 1.2, 0, 1);
       }
       ud.depth = depth;
       const viewH = 2 * depth * th;                 // the size of the view at this depth, with the camera at rest

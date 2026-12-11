@@ -38,6 +38,8 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
       const main = i === 0 ? '.plate' : i === 6 ? '.fin' : '.head';
       const fit = (s, w, h, kw, kh) => +Math.min((w * kw) / s[0], (h * kh) / s[1]).toFixed(4);
       const pct = (v) => +(v * 100).toFixed(2);
+      // a line never runs past the screen's edge: its middle is moved in as far as needed
+      const inside = (x, wpx) => Math.min(Math.max(x, (wpx / 2 + 0.04 * W) / W), 1 - (wpx / 2 + 0.04 * W) / W);
       const rule = (lang, sel, x, y, k, extra = '') => `  .is-stills${lang} #ride .${SAY[i]} ${sel} { left: ${pct(x)}vw; top: ${pct(y)}vh; transform: translate(-50%, -50%) scale(${k});${extra} }`;
       const out = css[mode];
       const [kw, kh] = i === 0 ? [mode === 'narrow' ? Math.min(0.9, (W * 0.84) / bw) : 0.9, 0.86] : [mode === 'narrow' && bw > W ? (W / bw) * 0.9 : 0.9, 0.62];
@@ -52,8 +54,10 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
         }
         continue;
       }
-      out.push(rule('', main, cx, cy, fit(ru[i].main, bw, bh, kw, kh)));
-      out.push(rule(':lang(en)', main, cx, cy, fit(en[i].main, bw, bh, kw, kh)));
+      for (const [lang, sz] of [['', ru], [':lang(en)', en]]) {
+        const k = Math.min(fit(sz[i].main, bw, bh, kw, kh), +((W * 0.9) / sz[i].main[0]).toFixed(4));
+        out.push(rule(lang, main, inside(cx, sz[i].main[0] * k), cy, k));
+      }
       if (ru[i].note) { out.push(rule('', '.note', ex, ey, fit(ru[i].note, ew, eh, 0.92, 1.05))); out.push(rule(':lang(en)', '.note', ex, ey, fit(en[i].note, ew, eh, 0.92, 1.05))); }
     }
     await p.close();

@@ -357,3 +357,12 @@ Steps: [x] 1 master · [x] 2 parts · [x] 3 the ride in the stage · [x] 4 words
 
 Published: the private proof page (slug `b844979d-35ae-406c-9c01-4bdfe2cda507`, same link) now carries the opening and seven chapters; version `1797006720-32c8`.
 Next by the ledger: chapter VIII, the three formats and the free demonstration (company deck p8, p9): the deck's own picture is a reserved table with a tasting menu at 0 ₽. It must shift again: not a ride, not a poster, not a hall; a small step in time after 1936.
+
+## CHAPTER VII REBUILT AS ONE WALK IN DEPTH (11 Dec 2026, evening, after his refusal; see OWNER-DIRECTION)
+- The views (clock close-up, board, whole halt, "ahead", left, right) are gone. NEW in `site/js/stage.js`: a scene may give `walk(ride, mode)` instead of stops and a route; it returns the lens (`tan`), how far the camera leans by sliding its lens (`tx`, `ty`) and where it stands (`z`). The camera never turns and never cuts. Chapter VII's `walk`: on wide screens it leans 0.3 toward the halt that is 6 to 15 m ahead; on narrow screens it stands 1.5 m further on, with a wider lens (tan 0.5), and keeps that halt in the middle of the screen. The ride never stops: it strolls beside a halt (from 1 m before to 0.5 m after) and walks on between halts.
+- Words on a halt we pass close fade before the screen's edge can cut them (stage: attached words fade between 8 and 6.8 m).
+- The departures board's lines are larger: the line under the name takes two lines; the routes' face is sized so the English list fits.
+- Steam: thinner (opacity 0.8, smaller, lower) so the walk stays visible; the clip now loads at once (`preload`) and its still is a real frame of steam (so something shows even if the clip cannot play). The drone hovers as before.
+- Painted words are no longer stretched where a browser cannot space letters in its canvas (`blockCanvas`: fit a word to the page's width only in word mode). This could have deformed lettering in every chapter on such browsers.
+- Code files are versioned (`?v=8` in `site/index.html` and `site/js/main.js`) so that a browser never mixes an old engine with a new page. Raise the number whenever `stage.js`, `scenes.js`, `main.js` or `site.css` change.
+- Older chapters swept frame by frame at laptop and phone sizes (`/home/user/njo-inputs/sweep/`): I found no broken text. Fixed one old fault: chapter VI's lead line sat on its heading (`#promo .s-word .lead` margin 2.4vw).
