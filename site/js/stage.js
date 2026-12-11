@@ -511,7 +511,7 @@ class PaintedScene {
         // and stays if the browser will not play it. The film runs only while its layer is seen.
         const v = document.createElement('video');
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-        v.src = l.video;
+        for (const src of [].concat(l.video)) { const so = document.createElement('source'); so.src = src; so.type = src.endsWith('.webm') ? 'video/webm' : 'video/mp4'; v.appendChild(so); }
         const vt = new THREE.VideoTexture(v);
         vt.colorSpace = THREE.NoColorSpace; vt.minFilter = THREE.LinearFilter; vt.magFilter = THREE.LinearFilter; vt.generateMipmaps = false;
         v.addEventListener('playing', () => { mesh.material.uniforms.map.value = vt; });

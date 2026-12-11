@@ -19,12 +19,13 @@ const PINK = '#EF3067', BLUSH = '#FFE4E8';
 
 // The page in screen heights (the same numbers as in css/site.css):
 // opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2130, melt 2130–2300,
-// chapter III 2300–3000, melt 3000–3170, chapter IV 3170–3950.
+// chapter III 2300–3000, melt 3000–3170, chapter IV 3170–3900, melt 3900–4070, chapter V 4070–4850.
 const O = (y) => y / 580;                 // the opening runs to the end of the first melt
 const C = (y) => (y - 410) / 970;         // chapter I runs from the start of the first melt to the end of the second
 const S = (y) => (y - 1210) / 1040;       // chapter II runs from the start of the second melt to the end of the third
 const P = (y) => (y - 2080) / 1040;       // chapter III runs from the start of the third melt to the end of the fourth
-const B = (y) => (y - 2950) / 985;        // chapter IV runs from the start of the fourth melt
+const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of the fourth melt to the end of the fifth
+const F = (y) => (y - 3850) / 985;        // chapter V runs from the start of the fifth melt
 const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
 
 // a figure that stands on the floor: placed by its feet
@@ -295,11 +296,13 @@ export const SCENES = [
       name: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
       identity: { at: [-0.27, 0.85], depth: 10, box: [0.8, 0.73], slide: 1, rise: 1, narrow: { at: [-0.42, 1.88], box: [0.66, 0.5] } },
       pack: { at: [0.06, -1.27], depth: 10, box: [1.4, 0.93], slide: 1, rise: 1, narrow: { at: [0.63, -1.77], box: [0.66, 0.5] } },
+      // the halo alone: the next chapter opens out of it
+      halo: { at: [0, 1.22], depth: 10, box: [0.8, 0.8], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
       end: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
     },
     route: [[B(2950), 'open', null, { zoom: 0.9 }], [B(3120), 'open', 'linear'], [B(3235), 'title'], [B(3335), 'title', 'linear', { zoom: 0.97 }],
       [B(3385), 'name'], [B(3465), 'name', 'linear', { zoom: 0.95 }], [B(3515), 'identity'], [B(3610), 'identity', 'linear', { zoom: 0.95 }],
-      [B(3655), 'pack'], [B(3745), 'pack', 'linear', { zoom: 0.95 }], [B(3795), 'end'], [B(3935), 'end', 'linear', { zoom: 0.96 }]],
+      [B(3655), 'pack'], [B(3745), 'pack', 'linear', { zoom: 0.95 }], [B(3795), 'end'], [B(3890), 'end', 'linear', { zoom: 0.97 }], [B(4020), 'halo', 'in']],
     layers: [
       { id: 'ground', src: A + 'brand-ground.webp', depth: 10, fit: 'cover', over: 1 },
       // the chapter word is set in the poster's title band; the lines stand in its plaques, one after another
@@ -308,7 +311,7 @@ export const SCENES = [
       { kind: 'type', block: true, only: 'wide', el: '#brand .s-one', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3385, 0], [3420, 0.95], [3485, 0.95], [3515, 0]]) },
       { kind: 'type', block: true, only: 'wide', el: '#brand .s-two', depth: 10, at: [-0.7, 0.3], wide: 0.18, opacity: keys(B, [[3470, 0], [3525, 0.95]]) },
       { kind: 'type', block: true, only: 'wide', el: '#brand .s-three', depth: 10, at: [-0.675, -1.95], wide: 0.19, opacity: keys(B, [[3615, 0], [3662, 0.95]]) },
-      { kind: 'type', block: true, only: 'wide', el: '#brand .s-end', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3795, 0], [3835, 0.95]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#brand .s-more', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3795, 0], [3835, 0.95]]) },
       // the halo turns as you scroll
       { id: 'halo', src: A + 'brand-halo.webp', depth: 10.7, fit: 'sprite', alpha: true, size: 0.7, x: -0.002, y: 1.16, rot: keys(B, [[2950, -0.5], [3935, 0.9]]) },
       { kind: 'glow', attach: { to: 'halo', u: 0.5, v: 0.5 }, size: 1.45, color: 0xff9e8a, flicker: 0.05, opacity: 0.2 },
@@ -319,6 +322,57 @@ export const SCENES = [
       { id: 'peacock', src: A + 'brand-peacock.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.8755, x: 0.6574, y: -1.2227, float: { rot: 0.004, y: 0.002, speed: 0.5 }, poke: { rot: 0.03, squash: 0.05, reach: 1 } },
       { kind: 'glow', attach: { to: 'peacock', u: 0.6, v: 0.55 }, size: 0.3, color: 0xff3f7a, flicker: 0.1, opacity: keys(B, [[3600, 0], [3655, 0.28], [3760, 0.28], [3800, 0.1]]) },
       { kind: 'motes', depth: 6, count: 70, color: 0xffe2a8, opacity: 0.5, dot: 0.7 },
+    ],
+  },
+  {
+    // About 1905: one of the first cinemas, seen from the back of the hall. The camera goes INTO the picture, over the
+    // heads, to the screen. Every word is a silent-film title card on that screen, and between the cards the films
+    // themselves play (NJO's own productions; test clips, see site/film/README.md). The projector's reels are pink
+    // (the poster's halo opens into one); a lady's enormous hat blocks a gentleman's view; a man holds pink popcorn.
+    id: 'film',
+    frame: 'design',
+    stills: [[-1, 'film-1'], [F(4270), 'film-2'], [F(4400), 'film-3'], [F(4530), 'film-4'], [F(4660), 'film-5']],
+    textAlpha: 0.95,
+    ext: { side: 1, top: 1, bottom: 1 },
+    stops: {
+      // the projector's pink reel, where the halo was
+      open: { at: [0.66, 0.5], depth: 3.2, box: [0.5, 0.5], narrow: { at: [0.62, 0.55], box: [0.26, 0.4] } },
+      // the whole hall from the back; on a narrow screen, the stage and the first heads
+      hall: { at: [-0.06, 0.1], depth: 10, box: [1.3, 0.78], narrow: { at: [-0.156, 0.16], box: [0.62, 0.9] } },
+      // forward, row by row: the projector, then the near row, then the far row pass behind
+      one: { at: [-0.156, 0.27], depth: 10, box: [1.0, 0.62], dolly: 0.25, slide: 1, rise: 1, narrow: { at: [-0.156, 0.22], box: [0.58, 0.8], dolly: 0.2 } },
+      two: { at: [-0.156, 0.26], depth: 10, box: [0.8, 0.56], dolly: 0.45, slide: 1, rise: 1, narrow: { at: [-0.156, 0.26], box: [0.55, 0.7], dolly: 0.4 } },
+      three: { at: [-0.156, 0.33], depth: 10, box: [0.64, 0.43], dolly: 0.62, slide: 1, rise: 1, narrow: { at: [-0.156, 0.3], box: [0.53, 0.6], dolly: 0.58 } },
+      end: { at: [-0.156, 0.37], depth: 10, box: [0.58, 0.36], dolly: 0.68, slide: 1, rise: 1, narrow: { at: [-0.156, 0.32], box: [0.52, 0.56], dolly: 0.64 } },
+    },
+    route: [[F(3850), 'open', null, { zoom: 0.9 }], [F(4020), 'open', 'linear'], [F(4135), 'hall'], [F(4255), 'hall', 'linear', { zoom: 0.97 }],
+      [F(4305), 'one'], [F(4425), 'one', 'linear', { push: 0.25 }], [F(4460), 'two'], [F(4555), 'two', 'linear', { push: 0.2 }],
+      [F(4590), 'three'], [F(4690), 'three', 'linear', { push: 0.15 }], [F(4730), 'end'], [F(4835), 'end', 'linear', { zoom: 0.97 }]],
+    layers: [
+      { id: 'hall', src: A + 'film-hall.webp', depth: 10, fit: 'cover', over: 1 },
+      // the films: each runs only while it is on the screen
+      { id: 'reel1', src: 'film/poster-cheese.webp', video: ['film/film-cheese.mp4', 'film/film-cheese.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+        opacity: keys(F, [[4355, 0], [4362, 1], [4448, 1], [4455, 0]]) },
+      { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+        opacity: keys(F, [[4485, 0], [4492, 1], [4578, 1], [4585, 0]]) },
+      { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+        opacity: keys(F, [[4615, 0], [4622, 1], [4715, 1], [4722, 0]]) },
+      // the title card: on the screen whenever a line is to be read, lifted when a film runs
+      { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, size: 0.268, portrait: { size: 0.25 }, x: -0.1557, y: 0.3898,
+        opacity: keys(F, [[4368, 1], [4388, 0], [4428, 0], [4442, 1], [4498, 1], [4515, 0], [4558, 0], [4572, 1], [4628, 1], [4645, 0], [4696, 0], [4712, 1]]) },
+      { kind: 'type', block: true, el: '#film .s-word', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4095, 0], [4135, 0.95], [4262, 0.95], [4292, 0]]) },
+      { kind: 'type', block: true, el: '#film .s-one', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4298, 0], [4316, 0.95], [4356, 0.95], [4372, 0]]) },
+      { kind: 'type', block: true, el: '#film .s-two', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4438, 0], [4452, 0.95], [4486, 0.95], [4500, 0]]) },
+      { kind: 'type', block: true, el: '#film .s-three', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4568, 0], [4582, 0.95], [4616, 0.95], [4630, 0]]) },
+      { kind: 'type', block: true, el: '#film .s-end', depth: 9.97, at: [-0.1557, 0.39], wide: 0.17, opacity: keys(F, [[4708, 0], [4726, 0.95]]) },
+      // the light of the projection: it flickers on the screen, and its cone crosses the hall
+      { kind: 'glow', depth: 9.9, x: -0.1557, y: 0.39, size: 0.75, color: 0xfff0d6, flicker: 0.6, opacity: 0.1 },
+      { src: A + 'film-beam.webp', depth: 9.9, fit: 'cover', over: 1, alpha: true, add: true, opacity: keys(F, [[4255, 0.5], [4330, 0.2], [4460, 0]]) },
+      { id: 'far', src: A + 'film-far.webp', depth: 7.5, fit: 'sprite', alpha: true, size: 0.4585, x: 0, y: -0.398, shade: 0.9 },
+      { id: 'near', src: A + 'film-near.webp', depth: 5.5, fit: 'sprite', alpha: true, size: 0.62, x: 0.1, y: -0.53, float: { rot: 0.0015, speed: 0.4 }, poke: { rot: 0.006, reach: 0.5 } },
+      { id: 'proj', src: A + 'film-proj.webp', depth: 3.2, fit: 'sprite', alpha: true, size: 0.944, x: 0.747, y: 0.088, poke: { rot: 0.004, reach: 0.6 } },
+      { kind: 'glow', attach: { to: 'proj', u: 0.46, v: 0.36 }, size: 0.16, color: 0xffc46a, flicker: 0.6, opacity: 0.5 },
+      { kind: 'motes', depth: 5, count: 80, color: 0xfff1d0, opacity: 0.5, dot: 0.7 },
     ],
   },
 ];
