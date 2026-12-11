@@ -467,7 +467,7 @@ export const SCENES = [
     const side = (i) => (i % 2 ? 1 : -1);
     const fx = (x) => x / ((16 / 9) * T * Z0), fy = (y) => (y - EYE) / (T * Z0);   // metres to the stop's own measure
     const view = (i) => (side(i) > 0 ? 'right' : 'left');
-    const route = [[H(5720), 'clock'], [H(5925), 'clock', 'linear'], [H(5990), 'board'], [H(6100), 'board', 'linear'], [H(6150), 'first'], [H(6200), 'first', 'linear']];
+    const route = [[H(5720), 'clock'], [H(5900), 'clock', 'linear'], [H(5960), 'board'], [H(6155), 'board', 'linear'], [H(6188), 'first'], [H(6200), 'first', 'linear']];
     LEAVE.forEach((y, i) => {
       route.push([H((y + ARRIVE[i]) / 2), 'ahead', 'in', { zoom: 1.08 }], [H(ARRIVE[i]), view(i + 1), 'out'], [H(i < 5 ? LEAVE[i + 1] : 7025), view(i + 1), 'linear']);
     });
@@ -475,7 +475,7 @@ export const SCENES = [
       run: { s: Z0 + LEG * i, x: side(i) * X, h: HALTS[i].h, sink: HALTS[i].sink }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.3 } });
     // the words: the name on the enamel board, the line under it painted on the edge of the platform
     const name = (i, el, k = 1, nw) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: HALTS[i].board[0], v: HALTS[i].board[1], wide: HALTS[i].board[2] * 0.97, narrowWide: nw }, size: HALTS[i].board[3] * 1.3 * k, opacity: 0.94 });
-    const edge = (i, el, nw = 0.86) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.88, narrowWide: nw }, size: HALTS[i].edge[1] * 0.92, opacity: 0.9 });
+    const edge = (i, el, nw = 0.8) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.88, narrowWide: nw }, size: HALTS[i].edge[1] * 0.92, narrowSize: HALTS[i].edge[1] * 1.35, opacity: 0.9 });
     const poles = [], bits = [];
     // telegraph poles: along each leg they stand on the side of the halt that is coming, so none stands behind the halt we have stopped at
     for (let i = 0; i < 9; i++) for (const d of [10, 20, 30]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
@@ -508,7 +508,7 @@ export const SCENES = [
         // the station clock, where chapter VI's pink circle was
         // on a narrow screen the chapter opens on the whole board at once: a close view of the clock would cut the words below it
         clock: { at: [st(0), fy(HALTS[0].h * 0.905)], depth: Z0, box: [0.2, 0.2], narrow: { at: [st(0), mid(0)], box: [0.5, 0.86], rect: [0, 0.1, 1, 0.96] } },
-        board: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], depth: Z0, box: [0.5, 0.43], rect: [0, 0.09, 1, 0.97], narrow: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.3)], box: [0.4, 0.3], rect: [0, 0.12, 1, 0.9] } },
+        board: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], depth: Z0, box: [0.5, 0.43], rect: [0, 0.09, 1, 0.97], narrow: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.3)], box: [0.5, 0.3], rect: [0, 0.12, 1, 0.9] } },
         // the whole first halt: on a narrow screen the board view already shows all of it
         first: { at: [-st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.02, 0.1, 0.62, 0.96], narrow: { at: [st(0), mid(0)], box: [0.5, 0.86], rect: [0, 0.1, 1, 0.96] } },
         left: { at: [-st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.02, 0.1, 0.62, 0.96], narrow: { rect: [0, 0.14, 1, 0.92], box: [0.68, 0.88] } },
@@ -521,7 +521,10 @@ export const SCENES = [
         { id: 'plain', kind: 'ground', src: A + 'ride-plain.webp', rail: A + 'ride-rail.webp', tile: 12, railWide: 6, railLong: 4, haze: 0xb9a892, fog: [25, 300] },
         ...bits, ...poles,
         halt(6), halt(5), halt(4), halt(3), halt(2), halt(1), halt(0),
-        name(0, '#ride .plate', 0.72, HALTS[0].board[2] * 0.9), edge(0, '#ride .s-word .note', 0.68),
+        // the departures board flips: first the chapter's name, then the six routes
+        { ...name(0, '#ride .s-word .plate', 0.62, HALTS[0].board[2] * 0.9), opacity: keys(H, [[6040, 0.94], [6052, 0]]) },
+        { ...name(0, '#ride .s-routes .plate', 0.86, HALTS[0].board[2] * 0.9), opacity: keys(H, [[6046, 0], [6058, 0.94]]) },
+        edge(0, '#ride .s-routes .note', 0.56),
         name(1, '#ride .s-one .head'), edge(1, '#ride .s-one .note'),
         name(2, '#ride .s-two .head'), edge(2, '#ride .s-two .note'),
         name(3, '#ride .s-three .head'), edge(3, '#ride .s-three .note'),

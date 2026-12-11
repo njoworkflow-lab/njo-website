@@ -891,7 +891,7 @@ class PaintedScene {
         const ox = (l.attach.u - 0.5) * pw, oy = (0.5 - l.attach.v) * ph;
         x = parent.position.x + ox * Math.cos(pr) - oy * Math.sin(pr);
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
-        h = ph * (l.size ?? 0.1) * tv('scale', 1);
+        h = ph * ((this.mode === 'narrow' && l.narrowSize) || (l.size ?? 0.1)) * tv('scale', 1);
         const ar = ud.kind === 'type' ? ia : (l.aspect ?? 1);
         if (l.bob) { const sp = l.bobSpeed ?? 0.6; y += Math.sin(time * sp) * l.bob * ph; x += Math.cos(time * sp * 0.63) * l.bob * 0.7 * ph; rot += Math.sin(time * sp * 0.8) * (l.sway ?? 0); }
         const aw = this.mode === 'narrow' && l.attach.narrowWide ? l.attach.narrowWide : l.attach.wide;

@@ -15,10 +15,10 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
     const p = await b.newPage({ viewport: { width: W, height: H } });
     await p.goto('http://127.0.0.1:8765/');
     await p.waitForFunction(() => document.documentElement.classList.contains('is-whole'), null, { timeout: 400000 });
-    const size = async () => p.evaluate((SAY) => SAY.map((c, i) => {
+    const size = async () => p.evaluate((SAY) => { const q = (s) => { const e = document.querySelector('#ride ' + s); const r = e.getBoundingClientRect(); return [r.width, r.height]; }; const a = SAY.map((c, i) => {
       const q = (s) => { const e = document.querySelector('#ride .' + c + ' ' + s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.width, r.height]; };
       return { main: q(i === 0 ? '.plate' : i === 6 ? '.fin' : '.head'), note: q('.note') };
-    }), SAY);
+    }); return { list: a, routes: q('.s-routes .plate'), rnote: q('.s-routes .note') }; }, SAY).then((o) => Object.assign(o.list, { routes: o.routes, rnote: o.rnote }));
     const ru = await size();
     await p.evaluate(() => document.querySelector('[data-lang="en"]').click()); await p.waitForTimeout(600);
     const en = await size();
@@ -42,12 +42,13 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
       const out = css[mode];
       const [kw, kh] = i === 0 ? [mode === 'narrow' ? Math.min(0.9, (W * 0.84) / bw) : 0.9, 0.86] : [mode === 'narrow' && bw > W ? (W / bw) * 0.9 : 0.9, 0.62];
       if (i === 0) {
-        // the departures board in the no-motion version is seen close, without its platform: the platform's line
-        // stands as the last line of the board itself, under the routes
-        const vw = Math.min(bw, W * (mode === 'narrow' ? 0.9 : 2)), py = cy - (bh * 0.07) / H, ny = y1 - (bh * 0.105) / H;
+        // the departures board in the no-motion version: first its name and line, then (next beat) the six routes
+        // with the platform's line as the board's last line
+        const vw = Math.min(bw, W * (mode === 'narrow' ? 0.9 : 2)), ny = y1 - (bh * 0.11) / H, py = cy - (bh * 0.07) / H;
         for (const [lang, sz] of [['', ru], [':lang(en)', en]]) {
-          out.push(rule(lang, main, cx, py, fit(sz[0].main, vw, bh, 0.88, 0.7)));
-          out.push(rule(lang, '.note', cx, ny, fit(sz[0].note, vw, bh, 0.8, 0.075), ' --c: #f3ead9;'));
+          out.push(rule(lang, main, cx, cy, fit(sz[0].main, vw, bh, 0.86, 0.6)));
+          out.push(`  .is-stills${lang} #ride .s-routes .plate { left: ${pct(cx)}vw; top: ${pct(py)}vh; transform: translate(-50%, -50%) scale(${fit(sz.routes, vw, bh, 0.86, 0.66)}); }`);
+          out.push(`  .is-stills${lang} #ride .s-routes .note { left: ${pct(cx)}vw; top: ${pct(ny)}vh; transform: translate(-50%, -50%) scale(${fit(sz.rnote, vw, bh, 0.8, 0.075)}); --c: #f3ead9; }`);
         }
         continue;
       }

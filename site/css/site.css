@@ -233,7 +233,8 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 
 /* CHAPTER VII: the words are the name boards of the halts and the lines painted on the platform edges */
 #promo .b-tail { height: 70vh; }
-#ride .b-word { height: 300vh; }
+#ride .b-word { height: 120vh; }
+#ride .b-routes { height: 180vh; }
 #ride .say { --w: 60vw; --c: #f3ead9; }
 #ride .head, #ride .note, #ride .fin, #ride .plate { width: max-content; white-space: nowrap; margin: 0; }
 #ride .head, #ride .fin { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
@@ -243,75 +244,78 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #ride .plate .eyebrow { display: none; }
 #ride .plate .word { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
 #ride .plate .lead { font-size: 2.1vw; margin: 1.3vw 0 0; max-width: none; text-transform: uppercase; letter-spacing: .08em; }
-#ride .routes { list-style: none; margin: 2.2vw 0 0; padding: 0; display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: .9vw 4vw; text-align: left; font-size: 2.2vw; line-height: 1; }
+/* the six routes: one column, like the lines of a departures board */
+#ride .routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1vw; text-align: left; font-size: 3.4vw; line-height: 1; }
 #ride .routes b { --c: #ef3067; font-weight: 700; margin-right: .6em; }
 #ride .b-visit .eyebrow { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  /* on a narrow screen the departures board keeps its two columns: the board is wide, and so the lines can be large */
   #ride .note { letter-spacing: .035em; }
-  #ride .plate .word { font-size: 5.4vw; }
-  #ride .plate .lead { font-size: 2.5vw; }
-  #ride .routes { font-size: 2.9vw; gap: 1.1vw 3vw; }
+  /* the line under the chapter's name takes two lines on a narrow screen, so that it can be larger */
+  #ride .s-word .lead { white-space: normal; width: 11.5em; margin: 1.2vw auto 0; line-height: 1.2; font-size: 2.7vw; }
 }
 /* ride-stills:begin (written by control-room/tools/ride_words.js; do not edit by hand) */
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
   .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
-  .is-stills #ride .s-word .plate { left: 49.93vw; top: 59.06vh; transform: translate(-50%, -50%) scale(0.6386); }
-  .is-stills #ride .s-word .note { left: 49.93vw; top: 80.05vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
-  .is-stills:lang(en) #ride .s-word .plate { left: 49.93vw; top: 59.06vh; transform: translate(-50%, -50%) scale(0.7789); }
-  .is-stills:lang(en) #ride .s-word .note { left: 49.93vw; top: 80.05vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
+  .is-stills #ride .s-word .plate { left: 49.93vw; top: 62.22vh; transform: translate(-50%, -50%) scale(0.6859); }
+  .is-stills #ride .s-routes .plate { left: 49.93vw; top: 59.06vh; transform: translate(-50%, -50%) scale(0.647); }
+  .is-stills #ride .s-routes .note { left: 49.93vw; top: 79.82vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 49.93vw; top: 62.22vh; transform: translate(-50%, -50%) scale(0.8773); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 49.93vw; top: 59.06vh; transform: translate(-50%, -50%) scale(0.647); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 49.93vw; top: 79.82vh; transform: translate(-50%, -50%) scale(0.52); --c: #f3ead9; }
   .is-stills #ride .s-one .head { left: 72.45vw; top: 20.44vh; transform: translate(-50%, -50%) scale(0.5411); }
   .is-stills:lang(en) #ride .s-one .head { left: 72.45vw; top: 20.44vh; transform: translate(-50%, -50%) scale(0.5411); }
-  .is-stills #ride .s-one .note { left: 72.48vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5634); }
-  .is-stills:lang(en) #ride .s-one .note { left: 72.48vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5889); }
+  .is-stills #ride .s-one .note { left: 72.47vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5634); }
+  .is-stills:lang(en) #ride .s-one .note { left: 72.47vw; top: 91.89vh; transform: translate(-50%, -50%) scale(0.5889); }
   .is-stills #ride .s-two .head { left: 27.39vw; top: 20.79vh; transform: translate(-50%, -50%) scale(0.3728); }
   .is-stills:lang(en) #ride .s-two .head { left: 27.39vw; top: 20.79vh; transform: translate(-50%, -50%) scale(0.4484); }
   .is-stills #ride .s-two .note { left: 27.32vw; top: 91.26vh; transform: translate(-50%, -50%) scale(0.5833); }
   .is-stills:lang(en) #ride .s-two .note { left: 27.32vw; top: 91.26vh; transform: translate(-50%, -50%) scale(0.5105); }
-  .is-stills #ride .s-three .head { left: 72.56vw; top: 21.05vh; transform: translate(-50%, -50%) scale(0.4723); }
-  .is-stills:lang(en) #ride .s-three .head { left: 72.56vw; top: 21.05vh; transform: translate(-50%, -50%) scale(0.3888); }
-  .is-stills #ride .s-three .note { left: 72.52vw; top: 91.15vh; transform: translate(-50%, -50%) scale(0.6702); }
-  .is-stills:lang(en) #ride .s-three .note { left: 72.52vw; top: 91.15vh; transform: translate(-50%, -50%) scale(0.6935); }
-  .is-stills #ride .s-four .head { left: 27.38vw; top: 21.55vh; transform: translate(-50%, -50%) scale(0.4846); }
-  .is-stills:lang(en) #ride .s-four .head { left: 27.38vw; top: 21.55vh; transform: translate(-50%, -50%) scale(0.4846); }
-  .is-stills #ride .s-four .note { left: 27.42vw; top: 92.26vh; transform: translate(-50%, -50%) scale(0.5609); }
-  .is-stills:lang(en) #ride .s-four .note { left: 27.42vw; top: 92.26vh; transform: translate(-50%, -50%) scale(0.5365); }
-  .is-stills #ride .s-five .head { left: 72.66vw; top: 19.28vh; transform: translate(-50%, -50%) scale(0.3977); }
-  .is-stills:lang(en) #ride .s-five .head { left: 72.66vw; top: 19.28vh; transform: translate(-50%, -50%) scale(0.5333); }
-  .is-stills #ride .s-five .note { left: 72.65vw; top: 92.17vh; transform: translate(-50%, -50%) scale(0.5357); }
-  .is-stills:lang(en) #ride .s-five .note { left: 72.65vw; top: 92.17vh; transform: translate(-50%, -50%) scale(0.5683); }
+  .is-stills #ride .s-three .head { left: 72.57vw; top: 21.04vh; transform: translate(-50%, -50%) scale(0.4723); }
+  .is-stills:lang(en) #ride .s-three .head { left: 72.57vw; top: 21.04vh; transform: translate(-50%, -50%) scale(0.3888); }
+  .is-stills #ride .s-three .note { left: 72.52vw; top: 91.14vh; transform: translate(-50%, -50%) scale(0.6702); }
+  .is-stills:lang(en) #ride .s-three .note { left: 72.52vw; top: 91.14vh; transform: translate(-50%, -50%) scale(0.6935); }
+  .is-stills #ride .s-four .head { left: 27.38vw; top: 21.54vh; transform: translate(-50%, -50%) scale(0.4846); }
+  .is-stills:lang(en) #ride .s-four .head { left: 27.38vw; top: 21.54vh; transform: translate(-50%, -50%) scale(0.4846); }
+  .is-stills #ride .s-four .note { left: 27.43vw; top: 92.25vh; transform: translate(-50%, -50%) scale(0.5609); }
+  .is-stills:lang(en) #ride .s-four .note { left: 27.43vw; top: 92.25vh; transform: translate(-50%, -50%) scale(0.5365); }
+  .is-stills #ride .s-five .head { left: 72.66vw; top: 19.27vh; transform: translate(-50%, -50%) scale(0.3977); }
+  .is-stills:lang(en) #ride .s-five .head { left: 72.66vw; top: 19.27vh; transform: translate(-50%, -50%) scale(0.5333); }
+  .is-stills #ride .s-five .note { left: 72.65vw; top: 92.16vh; transform: translate(-50%, -50%) scale(0.5357); }
+  .is-stills:lang(en) #ride .s-five .note { left: 72.65vw; top: 92.16vh; transform: translate(-50%, -50%) scale(0.5683); }
   .is-stills #ride .s-end .fin { left: 27.52vw; top: 24.21vh; transform: translate(-50%, -50%) scale(0.3248); }
   .is-stills:lang(en) #ride .s-end .fin { left: 27.52vw; top: 24.21vh; transform: translate(-50%, -50%) scale(0.4631); }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
   .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
-  .is-stills #ride .s-word .plate { left: 49.84vw; top: 51.92vh; transform: translate(-50%, -50%) scale(0.7984); }
-  .is-stills #ride .s-word .note { left: 49.84vw; top: 63.74vh; transform: translate(-50%, -50%) scale(0.8476); --c: #f3ead9; }
-  .is-stills:lang(en) #ride .s-word .plate { left: 49.84vw; top: 51.92vh; transform: translate(-50%, -50%) scale(0.9786); }
-  .is-stills:lang(en) #ride .s-word .note { left: 49.84vw; top: 63.74vh; transform: translate(-50%, -50%) scale(0.9237); --c: #f3ead9; }
-  .is-stills #ride .s-one .head { left: 50.01vw; top: 29.56vh; transform: translate(-50%, -50%) scale(1.4476); }
-  .is-stills:lang(en) #ride .s-one .head { left: 50.01vw; top: 29.56vh; transform: translate(-50%, -50%) scale(1.4476); }
-  .is-stills #ride .s-one .note { left: 50vw; top: 79.24vh; transform: translate(-50%, -50%) scale(1.266); }
-  .is-stills:lang(en) #ride .s-one .note { left: 50vw; top: 79.24vh; transform: translate(-50%, -50%) scale(1.3332); }
-  .is-stills #ride .s-two .head { left: 50.47vw; top: 29.79vh; transform: translate(-50%, -50%) scale(0.9973); }
-  .is-stills:lang(en) #ride .s-two .head { left: 50.47vw; top: 29.79vh; transform: translate(-50%, -50%) scale(1.1997); }
+  .is-stills #ride .s-word .plate { left: 49.78vw; top: 53.16vh; transform: translate(-50%, -50%) scale(1.1044); }
+  .is-stills #ride .s-routes .plate { left: 49.78vw; top: 51.74vh; transform: translate(-50%, -50%) scale(1.1215); }
+  .is-stills #ride .s-routes .note { left: 49.78vw; top: 61.09vh; transform: translate(-50%, -50%) scale(0.8476); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 49.78vw; top: 53.16vh; transform: translate(-50%, -50%) scale(1.4124); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 49.78vw; top: 51.74vh; transform: translate(-50%, -50%) scale(1.1215); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 49.78vw; top: 61.09vh; transform: translate(-50%, -50%) scale(0.9237); --c: #f3ead9; }
+  .is-stills #ride .s-one .head { left: 49.93vw; top: 29.57vh; transform: translate(-50%, -50%) scale(1.4476); }
+  .is-stills:lang(en) #ride .s-one .head { left: 49.93vw; top: 29.57vh; transform: translate(-50%, -50%) scale(1.4476); }
+  .is-stills #ride .s-one .note { left: 50vw; top: 79.25vh; transform: translate(-50%, -50%) scale(1.266); }
+  .is-stills:lang(en) #ride .s-one .note { left: 50vw; top: 79.25vh; transform: translate(-50%, -50%) scale(1.3332); }
+  .is-stills #ride .s-two .head { left: 50.41vw; top: 29.79vh; transform: translate(-50%, -50%) scale(0.9973); }
+  .is-stills:lang(en) #ride .s-two .head { left: 50.41vw; top: 29.79vh; transform: translate(-50%, -50%) scale(1.1997); }
   .is-stills #ride .s-two .note { left: 50vw; top: 78.79vh; transform: translate(-50%, -50%) scale(1.3117); }
   .is-stills:lang(en) #ride .s-two .note { left: 50vw; top: 78.79vh; transform: translate(-50%, -50%) scale(1.1538); }
-  .is-stills #ride .s-three .head { left: 50.53vw; top: 30.02vh; transform: translate(-50%, -50%) scale(1.2635); }
-  .is-stills:lang(en) #ride .s-three .head { left: 50.53vw; top: 30.02vh; transform: translate(-50%, -50%) scale(1.0401); }
-  .is-stills #ride .s-three .note { left: 50vw; top: 78.76vh; transform: translate(-50%, -50%) scale(1.5148); }
-  .is-stills:lang(en) #ride .s-three .note { left: 50vw; top: 78.76vh; transform: translate(-50%, -50%) scale(1.5731); }
-  .is-stills #ride .s-four .head { left: 50.28vw; top: 30.46vh; transform: translate(-50%, -50%) scale(1.2966); }
-  .is-stills:lang(en) #ride .s-four .head { left: 50.28vw; top: 30.46vh; transform: translate(-50%, -50%) scale(1.2966); }
-  .is-stills #ride .s-four .note { left: 50vw; top: 79.63vh; transform: translate(-50%, -50%) scale(1.2602); }
-  .is-stills:lang(en) #ride .s-four .note { left: 50vw; top: 79.63vh; transform: translate(-50%, -50%) scale(1.2192); }
-  .is-stills #ride .s-five .head { left: 50.29vw; top: 29.01vh; transform: translate(-50%, -50%) scale(1.0639); }
-  .is-stills:lang(en) #ride .s-five .head { left: 50.29vw; top: 29.01vh; transform: translate(-50%, -50%) scale(1.4268); }
-  .is-stills #ride .s-five .note { left: 50vw; top: 79.69vh; transform: translate(-50%, -50%) scale(1.2009); }
-  .is-stills:lang(en) #ride .s-five .note { left: 50vw; top: 79.69vh; transform: translate(-50%, -50%) scale(1.2885); }
-  .is-stills #ride .s-end .fin { left: 50.02vw; top: 32.56vh; transform: translate(-50%, -50%) scale(0.869); }
-  .is-stills:lang(en) #ride .s-end .fin { left: 50.02vw; top: 32.56vh; transform: translate(-50%, -50%) scale(1.239); }
+  .is-stills #ride .s-three .head { left: 50.5vw; top: 30.01vh; transform: translate(-50%, -50%) scale(1.2635); }
+  .is-stills:lang(en) #ride .s-three .head { left: 50.5vw; top: 30.01vh; transform: translate(-50%, -50%) scale(1.0401); }
+  .is-stills #ride .s-three .note { left: 50vw; top: 78.75vh; transform: translate(-50%, -50%) scale(1.5148); }
+  .is-stills:lang(en) #ride .s-three .note { left: 50vw; top: 78.75vh; transform: translate(-50%, -50%) scale(1.5731); }
+  .is-stills #ride .s-four .head { left: 50.3vw; top: 30.44vh; transform: translate(-50%, -50%) scale(1.2966); }
+  .is-stills:lang(en) #ride .s-four .head { left: 50.3vw; top: 30.44vh; transform: translate(-50%, -50%) scale(1.2966); }
+  .is-stills #ride .s-four .note { left: 50vw; top: 79.61vh; transform: translate(-50%, -50%) scale(1.2602); }
+  .is-stills:lang(en) #ride .s-four .note { left: 50vw; top: 79.61vh; transform: translate(-50%, -50%) scale(1.2192); }
+  .is-stills #ride .s-five .head { left: 50.35vw; top: 28.99vh; transform: translate(-50%, -50%) scale(1.0639); }
+  .is-stills:lang(en) #ride .s-five .head { left: 50.35vw; top: 28.99vh; transform: translate(-50%, -50%) scale(1.4268); }
+  .is-stills #ride .s-five .note { left: 50vw; top: 79.67vh; transform: translate(-50%, -50%) scale(1.2009); }
+  .is-stills:lang(en) #ride .s-five .note { left: 50vw; top: 79.67vh; transform: translate(-50%, -50%) scale(1.2885); }
+  .is-stills #ride .s-end .fin { left: 50.1vw; top: 32.54vh; transform: translate(-50%, -50%) scale(0.869); }
+  .is-stills:lang(en) #ride .s-end .fin { left: 50.1vw; top: 32.54vh; transform: translate(-50%, -50%) scale(1.239); }
 }
 /* ride-stills:end */
