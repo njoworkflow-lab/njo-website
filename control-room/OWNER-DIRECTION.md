@@ -8,6 +8,8 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 He opened the moving mockup (`site/lab.html`) and refused all of it. His words: "all your work is refused · the elements sudden appears and bad cuts and no logic at anything and movement is so bad · the girl without a gum and then suddenly a cut with a bubble gum · the man without a phone and then suddenly a phone appears · I wanted a website exactly 100% like the reference · you wasted my time and money and limits · Follow the reference · I want my reference and my talk and be honest · restart what you did after limit and follow what i said and the reference · be logical and smart and artistic · or find for yourself skills".
 
+**CORRECTION a few minutes later, his words:** "I don't want to see one scene when I wake up · its not about flamingo or not, I don't care about the flamingo · I want the work to be done like my talk and references · I gave you everything i can". So: NOT one chapter. He wants to wake up to the WORK DONE: the whole page built the way the reference is built and the way he described, not another sample. The picture recipe is secondary; the reference's structure, motion and interface, and his content, are the job.
+
 **What I did wrong, plainly:**
 - I invented my own motion (things fading or popping into a painting, a camera sliding toward them) instead of copying the reference's. In the reference NOTHING pops in: the modern object is in the painting from the first frame, the picture pushes in slowly, the big word rises, the sheet rises, the painting melts.
 - I cut the pink things out with a rough mask and laid them over the original, so edges and joins showed.
@@ -20,7 +22,7 @@ He opened the moving mockup (`site/lab.html`) and refused all of it. His words: 
 - **Never show him work in progress.** Before he sees anything moving, put our frames beside the reference's frames at the same scroll positions and fix every difference I can name. If it is not at the reference's level, he does not see it.
 - **Pictures:** the edited real masterpiece (the flamingo) is still the only picture recipe he approved; the pink thing is part of the picture from the start.
 - **Use the skills** (look for motion and web skills in `.claude/skills/` and the installed plugins before building) and cheaper helpers for checks.
-- **Spend little.** One chapter, matched to the reference, proven by side-by-side frames. Then stop and show. No long runs.
+- **Build the whole page, chapter after chapter, in the reference's order and rhythm.** Each chapter is proven against the reference by side-by-side frames before the next begins. Helpers on the cheaper model for recording, measuring and checking.
 - `site/lab.html` and its files are REFUSED; do not build on them. Remove them from the pull request in the restart.
 
 ### HIS RULES IN ONE LIST (sent by him from another chat, 11 Dec 2026, 01:53 UTC). Re-read after every compaction and every reset.
