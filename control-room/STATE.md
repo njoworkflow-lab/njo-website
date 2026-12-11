@@ -241,6 +241,13 @@ Everything built after the study (sheets page `site/ref.html`, lab mockup, new-p
 - Hidden wall picture (if the wall has room): a small framed "Fall of Icarus" (the first failed launch).
 - Ends on: the pink button's glow (opens chapter IV).
 - Pink things used so far on the site, never repeat: balloon, laptop, headphones, chess piece, trainers, brush tip; chapter III adds hair dryer, shopping basket, push-button.
-- Master painting jobs (two variants, 4k): `6c8e9079-f780-4a53-bf7b-a6654211745d` (arched doorway right) · `408bc24b-e35a-4831-951e-6ee349f650d5` (barn doors centre-right). Raw files go to `/home/user/njo-inputs/art-raw/ch3/` (not in the repo).
+- Master painting: job `408bc24b-e35a-4831-951e-6ee349f650d5` (barn doors centre-right; chosen). The other variant `6c8e9079-f780-4a53-bf7b-a6654211745d` not used.
+- Layers cut from the master (fetch again with the picture tool's wait call if the container is new): empty barn `a459c6fc-c045-4798-b63e-2497ddb7b980` · brothers `194ad3a9-715d-46ec-8fb2-dc3473fa4203` · lady `f4593d73-8070-4acd-855a-1a416cdd95fe` · launch master `a0f7b724-e960-4b83-9620-86f91dd834a1` · animals `8c72fde6-9a04-42f6-bdb5-e5e30d0af7af` · night yard `4573b07c-850b-45ad-9062-b05c6c697981` · balloon `4ccbea66-79e2-4a13-bc4d-853a6a75571c`. Raw files: `/home/user/njo-inputs/art-raw/ch3/{room,gA,gB,gC,gD,yard,balloon}.png` (not in the repo).
+- Web layers are built by `control-room/tools/build_ch3.py` (doorway cut to see-through, yard widened, figures graded, a soft floor shadow painted under every foot and leg). No-motion pictures: `control-room/tools/make_stills.js`.
+- Page numbers now (vh): chapter II 1430–2130 (its last beat is 70), melt 2130–2300 anchored on the moon, chapter III 2300–3080. `P(y) = (y − 2080) / 985`.
+- A fault caught before showing: on the barn's light boards the stage's cast shadows lay detached and the table floated. Fixed with the painted contact shadows; the cast shadows are kept faint.
+- The refused page's files are removed from the branch (`site/ref.html`, its css, js, art and fonts). Its builders stay in `control-room/tools/` as a record.
 
-Steps: [ ] 1 master chosen and judged · [ ] 2 empty room · [ ] 3 three figure groups + animals on transparent grounds · [ ] 4 scene built on the stage · [ ] 5 melt from the moon, words RU + EN · [ ] 6 stills and phone · [ ] 7 blind check by a cheaper helper · [ ] 8 preview extended and shown.
+Steps: [x] 1 master chosen and judged at full size · [x] 2 empty room · [x] 3 figure groups, animals, balloon, yard · [x] 4 scene built on the stage · [x] 5 melt from the moon, words RU + EN (drafts) · [x] 6 no-motion pictures and phone frames · [ ] 7 blind check by a cheaper helper · [ ] 8 preview extended and shown.
+
+Checked in the test browser (no graphics card, so smoothness is not judged): 1440 × 810 and 390 × 844, Russian and English, moving and no-motion: page 3080 vh, no sideways scroll, no page errors, no failed requests. Frames: `/home/user/njo-inputs/ch3-check/`.
