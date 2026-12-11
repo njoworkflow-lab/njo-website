@@ -302,3 +302,5 @@ The helper said "do not show": the films carried their own black bars and did no
 The test browser plays the open-format copy of each film; the common format (mp4) is for real browsers and could not be played here, so film playback on his own devices is NOT verified.
 - His word while chapter V was being finished: the concept and scene are "very nice"; the films must look thrown by an old projector. Done in the stage: picture layers take `old: 0–1` (in `L_FRAG`: an unsteady gate with an occasional jump, colour faded towards warm grey, lamp flicker at about eighteen pictures a second, dim corners, grain, jumping scratches, a speck of dust, soft edges on the screen). The films use 1, the title card 0.55.
 
+Published: the private proof page (slug `b844979d-35ae-406c-9c01-4bdfe2cda507`, same link) now carries the opening and five chapters with the three test films; version `1796994990-2fa4`.
+Next by the ledger (`control-room/plans/coverage.md`): chapter VI, Promotion (deck catch 05; cases pages 19–22). It must shift again: not a room of groups, not a tall poster, not a hall seen from behind.
