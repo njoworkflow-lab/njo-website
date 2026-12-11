@@ -506,6 +506,17 @@ class PaintedScene {
           done();
         }, done);
       }
+      if (kind === 'image' && l.video) {
+        // a film that plays on a painted screen (silent, looping). Its still picture stands in until the film runs,
+        // and stays if the browser will not play it. The film runs only while its layer is seen.
+        const v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+        v.src = l.video;
+        const vt = new THREE.VideoTexture(v);
+        vt.colorSpace = THREE.NoColorSpace; vt.minFilter = THREE.LinearFilter; vt.magFilter = THREE.LinearFilter; vt.generateMipmaps = false;
+        v.addEventListener('playing', () => { mesh.material.uniforms.map.value = vt; });
+        mesh.userData.film = { v, vt, seen: -1, on: false };
+      }
       if (l.id) this.byId[l.id] = mesh;
       this.scene.add(mesh);
       this.layers.push(mesh);
@@ -852,6 +863,7 @@ class PaintedScene {
         u.uTime.value = time + (l.phase ?? 0); u.uOpacity.value = op;
       } else {
         u.uTime.value = time; u.uOpacity.value = op; u.uShade.value = tv('shade', 1);
+        if (ud.film) { ud.film.seen = time; ud.film.on = op > 0.02; }
       }
     }
 
@@ -884,6 +896,17 @@ class PaintedScene {
       if (Math.abs(nx - cx) < hw && Math.abs(ny - cy) < hh) { m.userData.poke = 1; m.userData.pokeT = 0; return l.id || true; }
     }
     return false;
+  }
+
+  /** Films run only while their scene is being drawn and their layer is seen. */
+  films(time) {
+    for (const m of this.layers) {
+      const f = m.userData.film;
+      if (!f) continue;
+      const want = f.seen === time && f.on;
+      if (want && f.v.paused) { const p = f.v.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (!want && !f.v.paused) f.v.pause();
+    }
   }
 
   dispose() {
@@ -1005,6 +1028,7 @@ export class Stage {
       this.draw(B, this.rtB);
       melt = st.melt;
     }
+    for (const sc of this.scenes.values()) sc.films(time);
     if (st.anchor) {
       // the melt starts from a point on a painted layer (the lantern, say), wherever that layer is on screen
       const m = A.find(st.anchor.layer);

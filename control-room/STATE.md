@@ -281,3 +281,14 @@ The helper said the laptop craft holds the level of the approved chapters but "d
 Left open: a thin strip of night blue between the robe's hem and the step beside her feet (minor); during the travel between stops a plaque with its text can be cut by the screen edge (it is printed on the poster and passes by).
 
 Published: the private proof page (slug `b844979d-35ae-406c-9c01-4bdfe2cda507`, same link) now carries the opening and four chapters; version `1796992394-e27c`.
+
+## CHAPTER V · Продакшн / Production: the first cinema (started 11 Dec 2026 on his word: chapter IV approved, "continue the same and remember our rules"; films: "just as a test… most newly uploaded")
+
+Shift against chapter IV (rule 1): time moves to about 1905, the first cinemas; the manner becomes oil and pastel after Degas's theatre pictures and Sickert's music halls; a crowd seen from behind instead of one muse; the camera travels INTO the picture, over the heads to the screen (depth), not across or down.
+Text (rule 2): silent-film title cards on the cinema screen itself, between the films.
+Content (rule 3): company deck p6 catch 04 "Креатив и медиапродакшн" + cases deck p25 ("10+ лет медиапродакшна: идеи, съёмки, AI и реальный продакшн"; its body gives the three cards: concept and script · location and studio · AI where faster and cheaper without loss of quality). Chapter IV's last plaque now carries K23's handwritten "и это далеко не всё".
+Real films: three 12-second silent test clips cut from his newest uploads (see `site/film/README.md`), played by a new `video` option of image layers in `site/js/stage.js` (a film runs only while its layer is seen; its still stands in otherwise).
+Scene: the projectionist cranks a projector with pink reels (the halo of chapter IV opens into the pink reel); the audience from behind; a lady's enormous hat blocks a gentleman's view (true: early cinemas showed slides asking ladies to remove their hats); a man holds pink popcorn.
+Master (chosen): job `e0b62a02-12c6-4c4b-8b51-2c894adb1871` (raw `/home/user/njo-inputs/art-raw/ch5/m0.png`); other variant `879cfb22-ab58-4422-95a9-7c1db5a679db` not looked at. Layers: empty hall `ee55e8ea-bd65-4e88-a484-a9e0277f7be7` · far row `8bacc9d0-4004-4c0f-81d5-150a5f3f85b6` · near row `c830b4e0-b9ec-4ecd-829e-292c9c37020f` · projector and projectionist `deae8421-8bfa-46ed-bb70-6f91e4088813` · empty title card `6ea69c5b-6392-494d-bbcd-a6277eb11c00`.
+Page plan (vh): chapter IV's last beat 100 (IV ends 3900), melt 3900–4070 anchored on the halo, chapter V 4070–4850; `B(y) = (y − 2950) / 1070`, `F(y) = (y − 3850) / 985`.
+Steps: [x] 1 master · [ ] 2 layers · [ ] 3 scene with a forward road and films · [ ] 4 words as title cards RU + EN · [ ] 5 melt from the halo · [ ] 6 stills, phone · [ ] 7 blind check · [ ] 8 preview.

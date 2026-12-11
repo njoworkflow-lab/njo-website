@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER IV APPROVED; CHAPTER V IS THE CINEMA WITH TEST FILMS (11 Dec 2026)
+
+His words on chapter IV (the night poster, "Brand"): "I'm so proud of you really, we really now have a very nice path. Please continue the same and remember our rules." On the cinema: "Let's add now just as a test from the link of videos, any, some, just to test, and later we can add or remove. Just take most newly uploaded." So: the newest files of his Drive films folder go on the cinema screen as test clips; the choice of films is his to change later; client approvals are still needed before anything is public.
+
 ### APPROVED PATH + THREE RULES FOR EVERY NEXT CHAPTER (11 Dec 2026, after chapter III)
 
 His words on chapter III (the barn, "Product"): "Now we are finally on a right path really. Let's continue." Then three things to remember:
