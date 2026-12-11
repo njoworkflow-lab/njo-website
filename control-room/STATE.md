@@ -185,7 +185,7 @@ Style references in the picture account: study close frames `6a08e820-556d-4130-
 
 Steps:
 - [x] 1. Decisions saved; checklist written; hourly wake-up set.
-- [ ] 2. Batch 1 generated (job ids written under this list).
+- [x] 2. Batch 1 generated, 10 pictures, about 20 credits. Job ids (fetch results with the picture tool's wait call): A1 diagnosis, mannequin and pink stethoscope `901d8edf-2ec4-4cc2-a7f9-e58c5532d399` · A2 diagnosis, pink cash register as the patient `3d01e663-74bf-4317-8241-86a789e39956` · B1 technologies, wide circle `d6122d2d-91e2-425b-8fd7-984326cc7c82` · B2 technologies, close three figures `f93fe147-d937-4e9a-9eed-8fa362d94dc9` · C1 library, paper town rising from the book `08402ee1-c55c-4e8f-b054-04c9a72cc3eb` · C2 library, the page becomes sea `d6bea007-29d3-4a6d-a13a-3734eb86ae80` · D1 share-out, three figures `74e09b1b-21d3-4d34-bf7d-8587b7a48f56` · D2 share-out, two figures `75a1f3b0-8949-4ba9-9f7e-4290b519ac2f` · E rhinoceros woodcut `45e7e9f5-83b0-4601-87ab-852bbb4eeb0c` · F mosaic `042603d1-31ee-4fd7-b60a-d0420ac0392b`. Raw files go to `/home/user/njo-inputs/art-raw/night1/` (outside the repo).
 - [ ] 3. Gate: my look at 100%, blind check by a cheaper helper; failures named.
 - [ ] 4. Failures repainted once; chosen stills saved small in `control-room/plans/stills/night-1/`.
 - [ ] 5. Each chosen still mocked as a screen (chapter word, one line) with `/home/user/njo-pick3/mock/frame.html` (rebuild from STATE notes if the container was replaced).
