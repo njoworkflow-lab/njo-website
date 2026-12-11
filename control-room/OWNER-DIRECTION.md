@@ -4,6 +4,25 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### THE DECISION THAT STANDS (11 Dec 2026, morning): BACK TO THE PLAN THE PROJECT STARTED WITH, 100%. This block wins over everything below.
+
+I restated the original plan to him and he answered: "Yes this is the plan · I want you to follow it exactly 100% · and start generating again". The plan:
+
+1. One deep stage behind the whole page; every chapter a painted place built in layers, so the camera travels through it.
+2. Made piece by piece: the empty place painted first, then each figure alone, then stood on the floor with shadows (how the hall and the study were made).
+3. The scroll plays it: the camera visits each figure in turn; one short line painted beside it, inside the scene; the giant chapter word painted in the scene behind the figures.
+4. The scene is the content: every figure stands for one thing NJO says.
+5. Alive: small living moves and tap reactions.
+6. One story, no slide between: a glowing thing in one painting opens the next (lantern, laptop, moon are built).
+7. NJO's own world, one touch of pink per figure, every modern object used once on the whole site.
+8. Road: words for every stop, scenes in batches, phone, launch.
+
+**What may be injected, only where a scene has room and never blindly (his words):** (1) his own scene ideas (cases as a library with books and the vase; logos by kind of business; technologies as a Frankenstein laboratory; pirates); (2) shifts in time and voyage where the meaning suits; (3) art and events from the research (`control-room/plans/research/`), as a HIDDEN, INDIRECT component: "if I have a scene in a room, one of them can be a sarcastic portrait on the wall, very small, a very indirect thing".
+
+**How he wants me to think:** "be creative, do not be a robot, think like a stylish UI/UX expert and a stylish, creative art director, and follow the original plan."
+
+REFUSED and not to be built on: `site/ref.html` (sheets of cards), `site/lab.html` (already removed), the seven new-painted stills of night 1, the edited masterpieces as hero pictures. The edited masterpieces may live on only as small pictures hanging on a wall inside a scene.
+
 ### HE REFUSED THE PAGE BUILT TO THE REFERENCE TOO (11 Dec 2026, morning). READ FIRST.
 
 His words: "Again bull shit work · you just made some data in some stupid design · I told you a rule: I [want] one solid story line, nothing plain slide · nothing moves and morphs and transitions like the reference · you did a whole study for art from centuries and nothing was used". Then: "Do you remember when you did proof scene 1 and 2 and i told its perfect · I think you had a plan while you were doing them · can you go back to your original plan as you were working from the first moment · first just confirm to me that you can remember it and you understand me · I mean the plan that you started the project with".
