@@ -304,3 +304,14 @@ The test browser plays the open-format copy of each film; the common format (mp4
 
 Published: the private proof page (slug `b844979d-35ae-406c-9c01-4bdfe2cda507`, same link) now carries the opening and five chapters with the three test films; version `1796994990-2fa4`.
 Next by the ledger (`control-room/plans/coverage.md`): chapter VI, Promotion (deck catch 05; cases pages 19–22). It must shift again: not a room of groups, not a tall poster, not a hall seen from behind.
+
+## CHAPTER VI · Продвижение / Promotion (started 11 Dec 2026 on his word: chapter V approved, "please continue, don't forget our rules, don't get lost")
+
+Shift against chapter V (rule 1): time moves to the mid 1920s, the first great age of advertising design; the manner becomes a constructivist photomontage poster (black, cream paper and NJO Pink where such posters used red: black-and-white photo cut-outs on flat wedges, circles and stripes); the cast is one shouting announcer and four cut-out scenes carried on her shout; the motion is new: the poster ASSEMBLES itself as you scroll (wedges, bars and cut-outs slide in on diagonals), then the camera rides along the shout from one cut-out to the next.
+Text (rule 2): constructivist lettering: the words are set on the poster's own tilted black and pink bars, part of the geometry (the stage's painted text gets a `tilt`).
+Content (rule 3): company deck p6 catch 05 "Digital и продвижение: контент, соцсети, реклама, аналитика" as the lead; cases deck p21 «Мы не подрядчик по таргету. Канал — только когда он нужен бизнесу», p20 «Рекомендации, которым верят», p19 «Стенд, у которого подписывают контракты», p22 «События, после которых покупают». Four visits this time, not three.
+Cast and pink things (each new): the announcer shouts into a pink smartphone held like a megaphone · a 1920s traffic policeman directs a stream of pink cursor arrows (трафик) · a footballer with a pink verification badge (collaborations; the deck's own example is a football club) · two delegates with pink lanyards at a slatted kiosk (exhibitions) · a marching crowd carrying pink shopping bags instead of banners (events after which people buy).
+Hidden history, never explained: the manner is that of the poets and artists who ran a real advertising studio in Moscow in 1923–25 and wrote slogans for shops.
+Melt: the cinema's closing card (or the projector's light) opens into the pink circle behind the announcer's head.
+Master design job: `5baca089-ea38-4a2b-873f-cb165c9edd6a` (raw to `/home/user/njo-inputs/art-raw/ch6/`).
+Steps: [ ] 1 master · [ ] 2 parts: paper, announcer, four cut-outs; geometric shapes made by code · [ ] 3 scene that assembles, then a diagonal road · [ ] 4 words on tilted bars RU + EN · [ ] 5 melt · [ ] 6 stills, phone · [ ] 7 blind check · [ ] 8 preview.

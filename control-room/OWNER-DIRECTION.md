@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER V APPROVED (11 Dec 2026)
+
+His words on the cinema with the films and the old-projector look: "I really like bro. We really have now nice paths. Please continue. And don't forget our rules. And please don't get lost, you are on a very nice path." So: chapters III, IV and V are the standard. Continue chapter by chapter exactly this way: content first (the ledger), one master painting cut into layers, a new place, era, manner, cast and direction of travel each time, a new way of setting the words each time, a blind check by a cheaper helper before he sees anything, publish to the same private page.
+
 ### CHAPTER V: HIS FIRST WORD ON THE CINEMA (11 Dec 2026, while it was being finished)
 
 "You are doing a great job. Just on the screen while showing the films, let's make on them an effect of projector and old screens, like they are really in old cinema. But the concept and scene is very nice." So: the films on the cinema screen must look projected in an old cinema (flicker, grain, scratches, dark corners, faded colour, an unsteady picture). The concept and the scene are approved as they are.
