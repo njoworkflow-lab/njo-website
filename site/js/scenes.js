@@ -19,13 +19,15 @@ const PINK = '#EF3067', BLUSH = '#FFE4E8';
 
 // The page in screen heights (the same numbers as in css/site.css):
 // opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2130, melt 2130–2300,
-// chapter III 2300–3000, melt 3000–3170, chapter IV 3170–3900, melt 3900–4070, chapter V 4070–4850.
+// chapter III 2300–3000, melt 3000–3170, chapter IV 3170–3900, melt 3900–4070, chapter V 4070–4770,
+// melt 4770–4940, chapter VI 4940–5850.
 const O = (y) => y / 580;                 // the opening runs to the end of the first melt
 const C = (y) => (y - 410) / 970;         // chapter I runs from the start of the first melt to the end of the second
 const S = (y) => (y - 1210) / 1040;       // chapter II runs from the start of the second melt to the end of the third
 const P = (y) => (y - 2080) / 1040;       // chapter III runs from the start of the third melt to the end of the fourth
 const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of the fourth melt to the end of the fifth
-const F = (y) => (y - 3850) / 985;        // chapter V runs from the start of the fifth melt
+const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of the fifth melt to the end of the sixth
+const G = (y) => (y - 4720) / 1115;       // chapter VI runs from the start of the sixth melt
 const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
 
 // a figure that stands on the floor: placed by its feet
@@ -331,7 +333,7 @@ export const SCENES = [
     // (the poster's halo opens into one); a lady's enormous hat blocks a gentleman's view; a man holds pink popcorn.
     id: 'film',
     frame: 'design',
-    stills: [[-1, 'film-1'], [F(4270), 'film-2'], [F(4400), 'film-3'], [F(4530), 'film-4'], [F(4660), 'film-5']],
+    stills: [[-1, 'film-1'], [F(4270), 'film-2'], [F(4400), 'film-3'], [F(4530), 'film-4']],
     textAlpha: 0.95,
     // the picture has a dark quarter added above and below for narrow screens; wide screens never go there
     ext: { side: 1, top: 1.5, bottom: 1.5 },
@@ -348,7 +350,7 @@ export const SCENES = [
     },
     route: [[F(3850), 'open', null, { zoom: 0.9 }], [F(4020), 'open', 'linear'], [F(4135), 'hall'], [F(4255), 'hall', 'linear', { zoom: 0.97 }],
       [F(4305), 'one'], [F(4425), 'one', 'linear', { push: 0.25 }], [F(4460), 'two'], [F(4555), 'two', 'linear', { push: 0.2 }],
-      [F(4590), 'three'], [F(4690), 'three', 'linear', { push: 0.15 }], [F(4730), 'end'], [F(4835), 'end', 'linear', { zoom: 0.97 }]],
+      [F(4590), 'three'], [F(4690), 'three', 'linear', { push: 0.15 }], [F(4740), 'end'], [F(4890), 'end', 'linear', { zoom: 0.94 }]],
     layers: [
       { id: 'hall', src: A + 'film-hall.webp', depth: 10, fit: 'cover', over: 1 },
       // the films: each runs only while it is on the screen
@@ -357,15 +359,14 @@ export const SCENES = [
       { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, old: 1, size: 0.2645, x: -0.1557, y: 0.3898, shade: 1,
         opacity: keys(F, [[4485, 0], [4492, 1], [4578, 1], [4585, 0]]) },
       { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, old: 1, size: 0.2645, x: -0.1557, y: 0.3898, shade: 1,
-        opacity: keys(F, [[4615, 0], [4622, 1], [4715, 1], [4722, 0]]) },
+        opacity: keys(F, [[4615, 0], [4622, 1]]) },
       // the title card: on the screen whenever a line is to be read, lifted when a film runs
       { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, old: 0.55, size: 0.2645, x: -0.1557, y: 0.3898,
-        opacity: keys(F, [[4368, 1], [4388, 0], [4428, 0], [4442, 1], [4498, 1], [4515, 0], [4558, 0], [4572, 1], [4628, 1], [4645, 0], [4696, 0], [4712, 1]]) },
+        opacity: keys(F, [[4368, 1], [4388, 0], [4428, 0], [4442, 1], [4498, 1], [4515, 0], [4558, 0], [4572, 1], [4628, 1], [4645, 0]]) },
       { kind: 'type', block: true, el: '#film .s-word', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4095, 0], [4135, 0.95], [4262, 0.95], [4292, 0]]) },
       { kind: 'type', block: true, el: '#film .s-one', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4298, 0], [4316, 0.95], [4356, 0.95], [4372, 0]]) },
       { kind: 'type', block: true, el: '#film .s-two', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4438, 0], [4452, 0.95], [4486, 0.95], [4500, 0]]) },
       { kind: 'type', block: true, el: '#film .s-three', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4568, 0], [4582, 0.95], [4616, 0.95], [4630, 0]]) },
-      { kind: 'type', block: true, el: '#film .s-end', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4708, 0], [4726, 0.95]]) },
       // the light of the projection: it flickers on the screen, and its cone crosses the hall
       { kind: 'glow', depth: 9.9, x: -0.1557, y: 0.39, size: 0.75, color: 0xfff0d6, flicker: 0.6, opacity: 0.1 },
       { src: A + 'film-beam.webp', depth: 9.9, fit: 'cover', over: 1, alpha: true, add: true, opacity: keys(F, [[4255, 0.5], [4330, 0.2], [4460, 0]]) },
@@ -376,6 +377,69 @@ export const SCENES = [
       { id: 'proj', src: A + 'film-proj.webp', depth: 3.2, fit: 'sprite', alpha: true, size: 0.944, x: 0.747, y: 0.088, poke: { rot: 0.004, reach: 0.6 } },
       { kind: 'glow', attach: { to: 'proj', u: 0.46, v: 0.36 }, size: 0.16, color: 0xffc46a, flicker: 0.6, opacity: 0.5 },
       { kind: 'motes', depth: 5, count: 80, color: 0xfff1d0, opacity: 0.5, dot: 0.7 },
+    ],
+  },
+  {
+    // The mid 1920s: the first great age of advertising design. A constructivist photomontage in black, cream and
+    // NJO Pink (where such posters used red). It does not hold still: the poster ASSEMBLES itself as you scroll, and
+    // for each tool it is composed anew: the cut-out that speaks comes forward, the others slide off, and a printed
+    // bar brings the words. The announcer films it all with a pink phone; the clicks fly out of it as pink cursors.
+    id: 'promo',
+    frame: 'design',
+    stills: [[-1, 'promo-1'], [G(5140), 'promo-2'], [G(5270), 'promo-3'], [G(5400), 'promo-4'], [G(5530), 'promo-5'], [G(5660), 'promo-6']],
+    textAlpha: 0.97,
+    // the sheet of paper goes on above and below the poster, for narrow screens
+    ext: { side: 1, top: 1.9, bottom: 1.9 },
+    stops: {
+      // the pink circle, where the cinema's screen was
+      open: { at: [-0.69, 0.06], depth: 10, box: [0.62, 0.62], slide: 1, rise: 1 },
+      // on a wide screen the camera never moves: the poster itself is composed anew for each tool.
+      // On a narrow screen it looks at the part that matters, with the bare paper above for the words.
+      poster: { at: [0, 0], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [-0.5, 0.4], box: [0.69, 0.5] } },
+      tool: { at: [0, 0], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [0.5, 0.4], box: [0.69, 0.5] } },
+    },
+    route: [[G(4720), 'open', null, { zoom: 0.9 }], [G(4890), 'open', 'linear'], [G(4965), 'poster'], [G(5150), 'poster', 'linear'], [G(5195), 'tool'], [G(5700), 'tool', 'linear'], [G(5745), 'poster'], [G(5835), 'poster', 'linear', { zoom: 0.975 }]],
+    layers: [
+      { id: 'sheet', src: A + 'promo-ground.webp', depth: 10, fit: 'cover', over: 1 },
+      // clicks: a stream of pink cursors flies out along the shout
+      { src: A + 'promo-cursors.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.085, x: 0.3, y: 0.3, rot: 0.1, drift: { speed: 0.07, span: 2.8 }, opacity: keys(G, [[5000, 0], [5030, 1]]) },
+      // the four cut-outs: together on the title, then each in its turn
+      { id: 'crowd', src: A + 'promo-crowd.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.27,
+        x: keys(G, [[5185, 0.1], [5555, 0.4]]), y: keys(G, [[5035, -1.7], [5075, -0.66, 'out'], [5150, -0.66], [5185, -1.8, 'in'], [5555, -1.8], [5592, -0.45, 'out'], [5680, -0.45], [5712, -1.8, 'in']]),
+        scale: keys(G, [[5185, 1], [5555, 1.556]]), poke: { rot: 0.006, reach: 0.6 } },
+      { id: 'stand', src: A + 'promo-stand.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.4,
+        x: keys(G, [[5015, 1.9], [5055, 0.64, 'out'], [5150, 0.64], [5185, 1.9, 'in'], [5425, 1.9], [5462, 0.5, 'out'], [5550, 0.5], [5582, 1.9, 'in']]),
+        y: keys(G, [[5015, -1.3], [5055, -0.54, 'out'], [5150, -0.54], [5185, -1.0], [5425, -0.6], [5462, -0.25, 'out'], [5550, -0.25], [5582, -0.8]]),
+        scale: keys(G, [[5185, 1], [5425, 1.65]]), rot: keys(G, [[5015, 0.12], [5055, 0, 'out']]), poke: { rot: 0.006, reach: 0.6 } },
+      { id: 'player', src: A + 'promo-player.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.46,
+        x: keys(G, [[4995, 1.8], [5035, 0.42, 'out'], [5150, 0.42], [5185, 1.9, 'in'], [5295, 1.9], [5332, 0.52, 'out'], [5420, 0.52], [5452, 1.9, 'in']]),
+        y: keys(G, [[4995, 0.4], [5035, 0.04, 'out'], [5150, 0.04], [5185, 0.3], [5295, 0.5], [5332, 0.22, 'out'], [5420, 0.22], [5452, 0.6]]),
+        scale: keys(G, [[5185, 1], [5295, 1.435]]), rot: keys(G, [[4995, -0.15], [5035, 0, 'out'], [5295, -0.12], [5332, 0, 'out']]),
+        float: { y: 0.004, rot: 0.006, speed: 0.6 }, poke: { rot: 0.02, reach: 0.8 } },
+      { id: 'traffic', src: A + 'promo-traffic.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.32,
+        x: keys(G, [[4975, 1.6], [5015, 0.38, 'out'], [5150, 0.38], [5192, 0.5], [5290, 0.5], [5322, 1.9, 'in']]),
+        y: keys(G, [[4975, 1.4], [5015, 0.66, 'out'], [5150, 0.66], [5192, -0.2], [5290, -0.2], [5322, 0.5]]),
+        scale: keys(G, [[5150, 1], [5192, 1.875]]), rot: keys(G, [[4975, 0.14], [5015, 0, 'out']]), poke: { rot: 0.01, reach: 0.7 } },
+      // she films everything
+      { id: 'voice', src: A + 'promo-voice.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.7, y: -0.22,
+        x: keys(G, [[4890, -2], [4962, -0.483, 'out']]), float: { rot: 0.002, speed: 0.5 }, poke: { rot: 0.006, reach: 0.5 } },
+      // the heading: a black bar, the word on it; a pink bar with the lead under it. Both leave when the tools begin
+      { src: A + 'promo-bar-title.webp', depth: 10, fit: 'sprite', size: 0.12, x: -0.52, only: 'wide', y: keys(G, [[4950, 1.5], [4990, 0.77, 'out'], [5150, 0.77], [5186, 1.5, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .word', depth: 10, at: [-0.52, 0.77], wide: 0.36, opacity: keys(G, [[4988, 0], [5010, 0.97], [5140, 0.97], [5154, 0]]) },
+      { src: A + 'promo-bar-lead.webp', depth: 10, fit: 'sprite', size: 0.07, y: 0.6, rot: 0.1, only: 'wide', x: keys(G, [[5010, 1.9], [5042, -0.24, 'out'], [5150, -0.24], [5180, 1.9, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .lead', depth: 10, at: [-0.24, 0.6], wide: 0.27, tilt: 0.1, opacity: keys(G, [[5038, 0], [5052, 0.97], [5140, 0.97], [5152, 0]]) },
+      // one printed bar for each tool; its words come once it has landed
+      { src: A + 'promo-bar-k.webp', depth: 10, fit: 'sprite', size: 0.3, y: 0.58, rot: 0.06, only: 'wide', x: keys(G, [[5180, 1.9], [5206, 0.5, 'out'], [5285, 0.5], [5306, 1.9, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .s-one', depth: 10, at: [0.5, 0.58], wide: 0.24, tilt: 0.06, opacity: keys(G, [[5202, 0], [5216, 0.97], [5278, 0.97], [5288, 0]]) },
+      { src: A + 'promo-bar-p.webp', depth: 10, fit: 'sprite', size: 0.24, x: 0.42, rot: -0.05, only: 'wide', y: keys(G, [[5312, -1.7], [5336, -0.68, 'out'], [5415, -0.68], [5436, -1.7, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .s-two', depth: 10, at: [0.42, -0.68], wide: 0.19, tilt: -0.05, opacity: keys(G, [[5332, 0], [5346, 0.97], [5408, 0.97], [5418, 0]]) },
+      { src: A + 'promo-bar-k.webp', depth: 10, fit: 'sprite', size: 0.26, y: 0.6, rot: -0.05, only: 'wide', x: keys(G, [[5442, 1.9], [5466, 0.5, 'out'], [5545, 0.5], [5566, 1.9, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .s-three', depth: 10, at: [0.5, 0.6], wide: 0.21, tilt: -0.05, opacity: keys(G, [[5462, 0], [5476, 0.97], [5538, 0.97], [5548, 0]]) },
+      { src: A + 'promo-bar-p.webp', depth: 10, fit: 'sprite', size: 0.26, x: 0.45, rot: 0.06, only: 'wide', y: keys(G, [[5572, 1.7], [5596, 0.5, 'out'], [5675, 0.5], [5696, 1.7, 'in']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .s-four', depth: 10, at: [0.45, 0.5], wide: 0.21, tilt: 0.06, opacity: keys(G, [[5592, 0], [5606, 0.97], [5668, 0.97], [5678, 0]]) },
+      // the closing words on a last bar
+      { src: A + 'promo-bar-k.webp', depth: 10, fit: 'sprite', size: 0.36, y: 0.02, rot: 0.05, only: 'wide', x: keys(G, [[5705, 1.9], [5738, 0.45, 'out']]) },
+      { kind: 'type', block: true, only: 'wide', el: '#promo .s-end', depth: 10, at: [0.45, 0.02], wide: 0.27, tilt: 0.05, opacity: keys(G, [[5734, 0], [5752, 0.97]]) },
     ],
   },
 ];

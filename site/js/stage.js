@@ -771,6 +771,8 @@ class PaintedScene {
       };
       const parent = l.attach ? this.find(l.attach.to) : null;
       const u = mesh.material.uniforms;
+      // a picture may belong to wide screens or to narrow ones only (a printed bar whose words stand elsewhere on a phone)
+      if (ud.kind !== 'type' && l.only) { mesh.visible = l.only === this.mode; if (!mesh.visible) continue; }
       if (ud.kind === 'floor') { u.uShade.value = track(l.shade ?? 1, pc); u.uOpacity.value = track(l.opacity ?? 1, pc); continue; }
       const depth = parent ? parent.userData.depth : (l.foot != null && d.room ? this.floorDepth(l.foot) : l.depth);
       ud.depth = depth;

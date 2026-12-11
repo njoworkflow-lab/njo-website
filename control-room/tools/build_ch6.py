@@ -1,6 +1,7 @@
 """Chapter VI (Promotion) web parts from the raw poster parts.
-Raw files: /home/user/njo-inputs/art-raw/ch6/{ground,w3,cop,player,crowd,stand,cursors}.png (job ids in control-room/STATE.md).
-w3 is the announcer repainted after the owner faulted her grip on the phone; woman.png (the first cut-out) is NOT used.
+Raw files: /home/user/njo-inputs/art-raw/ch6/{ground,f1,cop,player,crowd,stand,cursors}.png (job ids in control-room/STATE.md).
+f1 is the announcer FILMING with the phone in both hands (the owner's word: "like she is shooting something really",
+with a normal human grip); woman.png (first cut-out) and w1-w3 (shouting repaints) are NOT used.
 Run: python3 -I control-room/tools/build_ch6.py
 """
 import numpy as np
@@ -30,6 +31,31 @@ def cutout(name, out, height=None, width=None, trim=True, q=88):
           'y', round(1 - cy / H * 2, 4), 'size', round((bb[3] - bb[1]) / H, 4))
 
 
+def tall(g):
+    """A narrow screen shows more height than the poster has: the sheet of paper continues above and below it
+    (45% of the poster's height at each end), made from the poster's own bare paper."""
+    W, H = g.size
+    pad = H * 45 // 100
+    patch = g.crop((int(W * 0.34), int(H * 0.03), int(W * 0.46), int(H * 0.13)))     # bare paper, top middle
+    pw, ph = patch.size
+    strip = Image.new('RGB', (W, pad))
+    for i, x in enumerate(range(0, W, pw)):
+        for j, y in enumerate(range(0, pad, ph)):
+            t = patch
+            if i % 2: t = t.transpose(Image.FLIP_LEFT_RIGHT)
+            if j % 2: t = t.transpose(Image.FLIP_TOP_BOTTOM)
+            strip.paste(t, (x, y))
+    out = Image.new('RGB', (W, H + 2 * pad))
+    out.paste(strip, (0, 0)); out.paste(strip.transpose(Image.FLIP_TOP_BOTTOM), (0, H + pad)); out.paste(g, (0, pad))
+    # the poster lies on the sheet: a thin soft shadow along its upper and lower edge
+    a = np.asarray(out).astype(float)
+    for y0, sgn in ((pad, -1), (H + pad, 1)):
+        for d in range(1, 26):
+            y = y0 + sgn * d - (1 if sgn < 0 else 0)
+            a[y] *= 1 - 0.16 * (1 - d / 26) ** 2
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))
+
+
 def bar(name, rgb, w, h):
     """A printed bar for words to stand on: flat ink with the grain of the press."""
     rng = np.random.default_rng(7)
@@ -42,9 +68,9 @@ def bar(name, rgb, w, h):
 
 if __name__ == '__main__':
     g = Image.open(RAW + 'ground.png').convert('RGB')
-    g.resize((3200, 1800), Image.LANCZOS).save(OUT + 'promo-ground.webp', 'WEBP', quality=84, method=6)
-    print('promo-ground.webp (3200, 1800)')
-    cutout('w3', 'promo-voice.webp', height=1900)
+    tall(g.resize((3200, 1800), Image.LANCZOS)).save(OUT + 'promo-ground.webp', 'WEBP', quality=84, method=6)
+    print('promo-ground.webp (3200, 3420): the poster is the middle; plain paper above and below for narrow screens')
+    cutout('f1', 'promo-voice.webp', height=1700)
     cutout('cop', 'promo-traffic.webp', height=1000)
     cutout('player', 'promo-player.webp', height=1300)
     cutout('crowd', 'promo-crowd.webp', width=2400)
