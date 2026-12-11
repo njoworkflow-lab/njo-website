@@ -254,3 +254,5 @@ The blind check (a cheaper helper, frames only) said "do not show" and was right
 Not done, on purpose: the small hidden "Fall of Icarus" on the wall (no natural place found; the sheep, duck and rooster already carry the hidden history). Left open: the dimmed brothers are cut by the left edge in the launch frame (they are nearly black there).
 
 Checked in the test browser (no graphics card, so smoothness is not judged): 1440 × 810 and 390 × 844, Russian and English, moving and no-motion: page 3080 vh, no sideways scroll, no page errors, no failed requests. Frames: `/home/user/njo-inputs/ch3-check/`.
+
+Published: the private proof page (slug `b844979d-35ae-406c-9c01-4bdfe2cda507`, same link as before) now carries the opening and three chapters; version `1796983896-94a5`. Credits spent on chapter III: nine pictures (two masters at 4k, the empty barn at 4k, six layers at 2k); balance not re-read.
