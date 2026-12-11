@@ -4,6 +4,19 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### HIS RULES IN ONE LIST (sent by him from another chat, 11 Dec 2026, 01:53 UTC). Re-read after every compaction and every reset.
+
+1. **Reference stays Shopify Editions Winter '26, as close as possible:** its motion, transitions, morphing, chapter list, small buttons, rising sheets. Do not change the site's technique.
+2. **Approved recipe:** the real masterpiece EDITED, not repainted; one absurd modern object in NJO Pink; figures deadly serious; dark sarcasm tied to a real business pain. Odd, edgy, hidden meaning, no cliché, no school-book history, no Egyptian weighing scene.
+3. **100% of all PDFs and the media-production library,** woven into the compositions with a reading logic. Never pasted text, never pictures just following each other. One connecting story through all stops.
+4. **Text:** never on a shade; below full opacity with a light pink tint; exact alignment; no handwritten font; no side comments; fonts close to the reference.
+5. **Craft:** smooth glitch-free scroll, one sun, correct shadows and perspective, consistent time of day, nothing cheap. Check every image at full size before showing it.
+6. **Show a moving website mockup, not stills.** Save everything to the repo and the pull request.
+7. **The strongest model only for design work, not for helpers.** Watch his usage limit.
+8. **After every limit reset (5:20 AM Cairo time = 03:20 UTC) continue alone,** without waiting for him. He wants a good surprise in the morning.
+
+**One conflict to settle with him, do not guess:** rule 1 names the chapter list, small buttons and rising sheets. He approved them on the mix plan, then saw them built with deck text on the sheets and rejected that as "chaos… forced… copied the content from the PDFs". Until he answers, do NOT rebuild sheets with pasted deck text. Reading it together with rule 3: the frame of the reference may return, but the content on any sheet must be designed, not pasted. Ask him in one word when he is awake.
+
 ### APPROVED: THE FLAMINGO (11 Dec 2026, about 02:00 UTC). THIS IS THE LOOK AND THE HUMOUR. This block wins.
 
 He saw Repin's Barge Haulers towing a giant pink inflatable flamingo and wrote: "this one is fuckin nice really · continue the same way of odd and sarcasm with all things and mood board that i have approved before · be odd and wired and creative and sarcastic bro · feel free and edgy · and think high".
