@@ -411,3 +411,12 @@ Steps: [ ] 1 master · [ ] 2 parts (table without turntable, turntable with cour
 - The three formats as 19th-century ships: one task = a small rowing-and-sailing boat (pink sticky-note sail); turnkey project = a steam yacht (pink key fob); long partnership = a great paddle steamer (pink swim ring as its lifebuoy).
 - His clarification (see OWNER-DIRECTION): the food-boats as a whole world. Pictures (19th-century Romantic marine oil): reveal, the Victorian table with the jelly sea and the four food-ships on its tray `8f06af36-94d8-4c47-8acd-99c7198795b6` · the jelly sea at sunset, panorama `ec361931-0bea-46b2-87e3-99ea3f649359` · canapé sailboat `67647eee-0844-4264-9ae1-ed91f9be7ae3` · melon yacht `ee6d633a-de25-4fb0-895d-ff1c21616ccb` · cake liner `ece2b0de-aabe-4546-ba81-73993c82eb60` · pink spoon gondola `bb152e44-a122-4147-900c-e16ef58ddbb1` · jelly sea tile `2c6b38ca-212c-4a90-9ed9-2da73e54c376` · dessert pick with a blank flag `a6f9d58c-599a-4ef5-b056-4356e78d97c4`. The real-ship pictures `192579f3…` and `b700d61e…` are set aside.
 - The spoon gondola is the fourth stop: the free demonstration ("a tasting"), before the reveal.
+
+### Chapter VIII built and published (11 Dec 2026), awaiting his word
+- On the private page, version `1797032789-1357`. Commit f8c5d32 holds the build.
+- The walk on the jelly sea past four food-ships, each with a waving flag that carries its words: sailboat canapé (one task), melon yacht (turnkey), cake liner (long partnership), spoon gondola (free demonstration). The camera then rises: the Victorian dinner table with the dessert on its silver tray.
+- Three resting views at the end: the whole table (8010), the menu (8072), the bill (8150). The menu and bill words are drawn in the page's own perspective (stage `attach.page`, a projective map; stills use matrix3d from `control-room/tools/feast_words.js`).
+- Living layers: sun rays, gulls, flickering candles, rippling jelly that rocks the tray, a nodding rose, flags waving, ships bobbing.
+- His requests answered: animated layers; menu text in the menu's angle and distortion; centring and alignment checked on laptop and phone (flags centred within 2 px; bill slightly right of centre, limited by the picture's edge).
+- Open: no blind check; no real phone or smoothness test; the EN menu in stills uses the RU sheet shape.
+- Side effects: chapter VII's last line now fades in stills; the eyebrow square now sits by centred words (chapter V too).
