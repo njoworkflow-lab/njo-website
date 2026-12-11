@@ -456,7 +456,7 @@ export const SCENES = [
   // depth (the owner's word): the plain runs under the camera (ride), the halts come out of the distance and pass,
   // the camera only leans toward the halt beside it. Everything stands in the world from the first frame, small and far.
   (() => {
-    const Z0 = 8.5, LEG = 40, X = 4.3, EYE = 1.7;         // a halt is beside us when it is this far ahead; the halts are this far apart; this far from the middle of the way
+    const Z0 = 8.5, LEG = 30, X = 4.3, EYE = 1.7;         // a halt is beside us when it is this far ahead; the halts are this far apart; this far from the middle of the way
     // measured by control-room/tools/build_ch7.py: height in metres, how deep the foot sinks, the name board (u, v, w, h), the platform edge (v, h)
     const HALTS = [
       { h: 4.951, sink: 0.0069, board: [0.5, 0.3325, 0.5245, 0.2406], edge: [0.9398, 0.1388] },
@@ -467,7 +467,7 @@ export const SCENES = [
       { h: 5.136, sink: 0.007, board: [0.5002, 0.1482, 0.6037, 0.1173], edge: [0.9469, 0.1197] },
       { h: 4.871, sink: 0.007, board: [0.4998, 0.16, 0.6769, 0.1375], edge: [0.9223, 0.1895] },
     ];
-    const LEAVE = [6200, 6340, 6470, 6600, 6730, 6860], ARRIVE = [6275, 6405, 6535, 6665, 6795, 6925];
+    const LEAVE = [6200, 6330, 6460, 6590, 6720, 6850], ARRIVE = [6295, 6425, 6555, 6685, 6815, 6945];   // the walk between halts is longer than the stroll beside them
     // the walk never stops: beside each halt it slows to a stroll, between halts it walks on
     const ride = [[H(5720), -1.5]];
     LEAVE.forEach((y, i) => { ride.push([H(y), LEG * i + 0.5, 'linear'], [H(ARRIVE[i]), LEG * (i + 1) - 1, 'inOut']); });
@@ -480,7 +480,7 @@ export const SCENES = [
       // on a narrow screen it keeps the halt beside it in the middle of the screen
       const n = mode === 'narrow', off = n ? 1.5 : 0;
       let tx = 0;
-      for (let i = 0; i < 7; i++) { const d = Z0 + LEG * i - r - off; tx += side(i) * (n ? X / Math.max(d, 4) : 0.3) * sm(30, 15, d) * sm(1.2, 6, d); }
+      for (let i = 0; i < 7; i++) { const d = Z0 + LEG * i - r - off; tx += side(i) * (n ? X / Math.max(d, 4) : 0.3) * sm(24, 13, d) * sm(1.2, 6, d); }
       return { tan: n ? 0.5 : T, tx, ty: n ? 0.12 : 0.05, z: -off };
     };
     // what moves inside a halt's own picture: the diver's suitcase and the gentleman's detector swing from their hands; the octopus's arms undulate
@@ -496,7 +496,7 @@ export const SCENES = [
     const edge = (i, el, nw = 0.62) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.92, narrowWide: nw }, size: HALTS[i].edge[1] * 1.25, narrowSize: HALTS[i].edge[1] * 1.6, opacity: 0.96 });
     const poles = [], bits = [];
     // telegraph poles: along each leg they stand on the side of the halt that is coming, so none stands behind the halt we have stopped at
-    for (let i = 0; i < 9; i++) for (const d of [10, 20, 30]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
+    for (let i = 0; i < 9; i++) for (const d of [8, 16, 24]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
       run: { s: Z0 + LEG * i + d, x: side(i + 1) * 10.5, h: 7.6 }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.25 } });
     // our own engine is never seen: only its steam, pink, rolling up past us each time we move off (a film shot on black)
     const sy = [[H(5720), -1]], so = [[H(5720), 0]];

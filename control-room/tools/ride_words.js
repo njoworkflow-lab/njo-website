@@ -6,7 +6,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const HALTS = eval(fs.readFileSync('site/js/scenes.js', 'utf8').match(/const HALTS = (\[[\s\S]*?\n    \]);/)[1]);
-const AT = [6060, 6307, 6437, 6567, 6697, 6827, 6990];
+const AT = [6060, 6312, 6442, 6572, 6702, 6832, 6990];
 const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end'];
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
