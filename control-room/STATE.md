@@ -391,3 +391,5 @@ Done:
 - **Pace** 0.6 (was 0.5).
 - **Scroll test** `control-room/tools/scrolltest.js` imitates slow wheel turns, a small nudge, a hard flick, a trackpad swipe, the arrow key and scrolling back: all six came to rest on a resting point, the picture's speed stayed within its limit and always caught up.
 - **Dropped frames, the cause:** every picture of every chapter went to the graphics card at full size at the start: about 790 MB. Now: pictures capped at 2048 px (1600 on phones); only the first two chapters go to the card at load; the card holds only the chapter on screen and its neighbours, the rest are let go and loaded back ahead of time, one picture a frame (`keepNear` in `site/js/stage.js`); the drawing never exceeds about 2.4 million pixels a frame; a slow device is detected sooner and drawn softer.
+
+Published (scroll with rules, fewer dropped frames): version `1797027279-2d10`, same link. WAITING FOR HIS WORD.
