@@ -4,6 +4,14 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### HE REFUSED THE PAGE BUILT TO THE REFERENCE TOO (11 Dec 2026, morning). READ FIRST.
+
+His words: "Again bull shit work · you just made some data in some stupid design · I told you a rule: I [want] one solid story line, nothing plain slide · nothing moves and morphs and transitions like the reference · you did a whole study for art from centuries and nothing was used". Then: "Do you remember when you did proof scene 1 and 2 and i told its perfect · I think you had a plan while you were doing them · can you go back to your original plan as you were working from the first moment · first just confirm to me that you can remember it and you understand me · I mean the plan that you started the project with".
+
+- **`site/ref.html` (sheets of cards, flat pictures with words over them) is REFUSED.** Sheets are "plain slides". Never again.
+- **What he wants is the way scenes 1 and 2 were made:** painted scenes built in layers on a deep stage, a camera that travels, things that move and morph, the text inside the scene, one continuous story with no slide between. That was the plan the project started with.
+- **Do not build anything until he confirms the restated original plan.**
+
 ### AFTER THE RESTART (11 Dec 2026, about 04:30 UTC): the page built to the reference is with him. Not yet judged by him.
 
 `site/ref.html`, written by `control-room/tools/build_ref.py`; private page https://claude.ai/artifact/Xtr1CRY3eqS395fT73utaz. It follows `control-room/plans/reference-motion.md` (measured) and `reference-parts.md`: fixed frame, hero picture with the modern thing in it from the first frame, word and serif line as page text at scroll speed, sheet beside the left column, melt while the sheet leaves. Do not show him anything else until he has answered. If he refuses it, ask nothing: read his words, find which measured row is off, fix that.
