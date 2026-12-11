@@ -41,7 +41,7 @@ const SH = 0.07;
 const standS = (id, file, x, foot, size, more) => stand(id, file, x, foot - 2 * SH * size, size * (1 + SH), more);
 const HALL = [870, 1000, 1130], STUDY = [1670, 1800, 1930], PRODUCT = [2540, 2670, 2800];
 // chapter III: the two groups already visited step back into the dark at the end, so the launch stands alone
-const spotP = (n) => { const k = spot(P, PRODUCT, n, 1, 0.26, true); if (n !== 2) k[k.length - 1][1] = 0.26; return k; };
+const spotP = (n) => { const k = spot(P, PRODUCT, n, 1, 0.2, true); if (n !== 2) k[k.length - 1][1] = 0.2; return k; };
 // the camera's road through a chapter: a slow opening on the title card, then stop after stop, pushing in a little at each
 const road = (f, from, title, visits, names, last) => {
   const r = [[f(from), 'title', null, { zoom: 0.92 }], [f(title - 20), 'title', 'out'], [f(visits[0] - 75), 'title', 'linear', { zoom: 0.96 }]];
@@ -220,18 +220,18 @@ export const SCENES = [
     ext: { side: 1, top: 1.33, bottom: 1.33 },
     stops: {
       // the balloon in the doorway, in the part of the screen where the moon was
-      open: { at: [0.388, 0.27], depth: 11.5, box: [0.26, 0.34], rect: [0.5, 0.04, 0.96, 0.56], narrow: { at: [0.388, 0.2], box: [0.36, 0.54], rect: [0.05, 0.1, 0.95, 0.62] } },
+      open: { at: [0.388, 0.27], depth: 11.5, box: [0.26, 0.34], rect: [0.5, 0.04, 0.96, 0.56], narrow: { at: [0.388, 0.2], box: [0.46, 0.5], rect: [0, 0.45, 1, 1.09] } },
       // the dark wall above the shelves holds the title; on a narrow screen, the balloon in its doorway
-      title: { at: [0, 0.07], depth: 10, box: [1.6, 0.97], narrow: { at: [0.388, 0.2], box: [0.38, 0.5], rect: [0, 0.36, 1, 1] } },
-      make: { at: [-0.664, -0.338], foot: -0.905, box: [0.52, 0.62], rect: [0, 0.03, 0.55, 1],
+      title: { at: [0, -0.02], depth: 10, box: [1.6, 0.97], narrow: { at: [0.388, 0.2], box: [0.46, 0.5], rect: [0, 0.45, 1, 1.09] } },
+      make: { at: [-0.664, -0.33], foot: -0.905, box: [0.52, 0.69], rect: [0, 0.03, 0.55, 1],
         narrow: { rect: [0, 0.38, 1, 1] } },
-      range: { at: [-0.06, -0.321], foot: -0.829, box: [0.5, 0.56], rect: [0.4, 0.05, 1, 1], dolly: 0.12,
+      range: { at: [-0.06, -0.31], foot: -0.829, box: [0.5, 0.63], rect: [0.4, 0.05, 1, 1], dolly: 0.12,
         narrow: { rect: [0, 0.4, 1, 1], dolly: 0.06 } },
       // the launch master, his passengers and, behind them, what they are about to send up
       launch: { at: [0.56, -0.13], foot: -0.82, box: [0.66, 0.87], rect: [0.4, 0.01, 1, 1],
         narrow: { at: [0.7, -0.3], box: [0.46, 0.6], rect: [0, 0.38, 1, 1] } },
-      // the hand over the button
-      end: { at: [0.66, -0.5], foot: -0.82, box: [0.46, 0.45], rect: [0.46, 0.04, 1, 0.99], dolly: 0.1, narrow: { at: [0.73, -0.45], box: [0.42, 0.62], rect: [0, 0.42, 1, 1] } },
+      // the chapter closes on the whole barn again: everything waits in the dark, only the button glows
+      end: { at: [0, -0.02], depth: 10, box: [1.6, 0.97], narrow: { at: [0.8, -0.45], box: [0.42, 0.62], rect: [0, 0.36, 1, 1] } },
     },
     route: [[P(2080), 'open', null, { zoom: 0.9 }], [P(2250), 'open', 'linear'], [P(2365), 'title'], [P(2465), 'title', 'linear', { zoom: 0.97 }],
       [P(2515), 'make'], [P(2595), 'make', 'linear', { push: 0.1 }], [P(2645), 'range'], [P(2725), 'range', 'linear', { push: 0.1 }],
@@ -243,10 +243,12 @@ export const SCENES = [
         float: { y: 0.004, x: 0.002, rot: 0.006, speed: 0.35 } },
       { kind: 'glow', attach: { to: 'balloon', u: 0.498, v: 0.833 }, size: 0.5, color: 0xffb45a, flicker: 0.4, opacity: 0.7 },
       { kind: 'glow', attach: { to: 'balloon', u: 0.5, v: 0.36 }, size: 0.9, color: 0xffd9a0, flicker: 0.08, opacity: 0.22 },
-      { kind: 'floor', src: A + 'product-room.webp', over: 1 },
-      { id: 'barn', src: A + 'product-room.webp', depth: 10, fit: 'cover', over: 1, alpha: true, cut: -0.447 },
+      { kind: 'floor', src: A + 'product-room.webp', over: 1, shade: 0.64 },
+      { id: 'barn', src: A + 'product-room.webp', depth: 10, fit: 'cover', over: 1, alpha: true, cut: -0.447, shade: 0.64 },
+      // the balloon's light spills in through the doorway, over the door leaves and the boards
+      { kind: 'glow', depth: 9.8, x: 0.388, y: -0.12, size: 1.25, color: 0xffa64d, flicker: 0.1, opacity: 0.2 },
       // the chapter's title is written on the wall
-      { kind: 'type', block: true, only: 'wide', el: '#product .s-word', depth: 9.9, at: [-0.5, 0.7], wide: 0.31, face: 'title', opacity: keys(P, [[2322, 0], [2368, 0.92], [2440, 0.92], [2470, 0]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#product .s-word', depth: 9.9, at: [-0.5, 0.52], wide: 0.3, face: 'title', opacity: keys(P, [[2322, 0], [2368, 0.92], [2440, 0.92], [2470, 0]]) },
       standS('launch', 'product-launch.webp', 0.68, -0.802, 0.536, { shade: spotP(2),
         shadow: { dir: [0.35, 0.5], len: 0.3, strength: 0.34, soft: 1 }, mirror: { opacity: 0.12, fade: 0.3 },
         poke: { rot: 0.006, reach: 0.8 } }),
@@ -255,16 +257,16 @@ export const SCENES = [
       standS('range', 'product-range.webp', -0.06, -0.829, 0.508, { shade: spotP(1),
         shadow: { dir: [-0.2, 0.5], len: 0.3, strength: 0.34, soft: 1 }, mirror: { opacity: 0.12, fade: 0.3 },
         poke: { rot: 0.006, reach: 0.8 } }),
-      { kind: 'glow', attach: { to: 'range', u: 0.704, v: 0.296 }, size: 0.46, color: 0xffb45a, flicker: 0.35, opacity: keys(P, [[2610, 0.25], [2645, 0.7], [2725, 0.7], [2770, 0.25]]) },
+      { kind: 'glow', attach: { to: 'range', u: 0.704, v: 0.296 }, size: 0.46, color: 0xffb45a, flicker: 0.35, opacity: keys(P, [[2610, 0.2], [2645, 0.7], [2725, 0.7], [2770, 0.12]]) },
       { kind: 'glow', attach: { to: 'range', u: 0.23, v: 0.479 }, size: 0.16, color: 0xff3f7a, flicker: 0.12, opacity: keys(P, [[2610, 0], [2645, 0.32], [2725, 0.32], [2770, 0]]) },
       // the first passengers: touch them and they shift in their basket
-      standS('crew', 'product-crew.webp', 0.76, -0.833, 0.211, { shade: spotP(2),
+      standS('crew', 'product-crew.webp', 0.81, -0.86, 0.19, { shade: spotP(2),
         shadow: { dir: [0.3, 0.4], len: 0.3, strength: 0.34, soft: 1 }, mirror: { opacity: 0.1, fade: 0.3 },
         breath: { y: 0.012, speed: 1.1 }, poke: { rot: 0.02, squash: 0.08, reach: 1.1 } }),
       standS('make', 'product-make.webp', -0.664, -0.905, 0.567, { shade: spotP(0),
         shadow: { dir: [-0.4, 0.5], len: 0.3, strength: 0.34, soft: 1 }, mirror: { opacity: 0.12, fade: 0.3 },
         poke: { rot: 0.006, reach: 0.8 } }),
-      { kind: 'glow', attach: { to: 'make', u: 0.205, v: 0.32 }, size: 0.46, color: 0xffb45a, flicker: 0.35, opacity: keys(P, [[2480, 0.3], [2515, 0.75], [2595, 0.75], [2640, 0.25]]) },
+      { kind: 'glow', attach: { to: 'make', u: 0.205, v: 0.32 }, size: 0.46, color: 0xffb45a, flicker: 0.35, opacity: keys(P, [[2480, 0.2], [2515, 0.75], [2595, 0.75], [2640, 0.12]]) },
       { kind: 'glow', attach: { to: 'make', u: 0.663, v: 0.184 }, size: 0.14, color: 0xff3f7a, flicker: 0.12, opacity: keys(P, [[2480, 0], [2515, 0.32], [2595, 0.32], [2640, 0]]) },
       { kind: 'motes', depth: 4, count: 60, color: 0xffd9a0, opacity: 0.45, dot: 0.7 },
     ],

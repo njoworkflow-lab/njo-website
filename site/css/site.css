@@ -107,12 +107,14 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #strategy .s-three { --top: 30vh; --left: 13vw; --w: 28vw; }
 #strategy .b-last { height: 70vh; }
 /* chapter III: the same grammar as chapter II, in a barn */
-#product .s-word { --top: 20vh; --left: 24vw; --w: 60vw; }
-#product .s-word .lead { margin-top: 1.6vw; max-width: 46vw; }
-#product .s-one { --top: 30vh; --left: 60vw; --w: 28vw; }
-#product .s-two { --top: 30vh; --left: 5vw; --w: 30vw; }
-#product .s-three { --top: 30vh; --left: 7vw; --w: 28vw; }
 .s-end { --top: 16vh; --left: 8vw; --w: 30vw; }
+#product .s-word { --top: 9vh; --left: 4vw; --w: 39vw; }
+#product .s-word .lead { margin-top: 2.6vw; max-width: none; }
+#product .head { line-height: 1.06; }
+#product .s-one { --top: 5vh; --left: 56vw; --w: 30vw; }
+#product .s-two { --top: 24vh; --left: 5vw; --w: 30vw; }
+#product .s-three { --top: 26vh; --left: 6vw; --w: 28vw; }
+#product .s-end { --top: 9vh; --left: 4vw; --w: 27vw; }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   /* sizes follow the width of the screen, but never grow past what its height can hold */
@@ -125,6 +127,8 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .scene .s-cap { --top: 12vh; }
   #approach .s-word .lead { position: static; width: auto; text-align: left; margin-top: 14px; }
   #strategy .s-word .lead, #product .s-word .lead { margin-top: 14px; max-width: none; }
+  /* the closing words stand on the door's dark wood, clear of the balloon */
+  #product .s-end { --left: 24vw; --w: calc(76vw - 20px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
