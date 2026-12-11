@@ -102,7 +102,7 @@ def feat(bg, inner, title, text, cls=''):
 def tiles(n, items):
     out = [f'<div class="tiles t{n}">']
     for bg, inner, title, text in items:
-        out.append(f'<div class="tile"><div class="pic" style="{bg}">{inner}</div>{T("h4", *title)}{T("p", *text)}</div>')
+        out.append(f'<div class="tile"><div class="pic" style="{bg}">{inner}</div>{T("h4", *title)}{T("p", *text) if text[0] else ""}</div>')
     return ''.join(out) + '</div>'
 def glass(inner, cls=''): return f'<div class="glass {cls}">{inner}</div>'
 def num(big, ru, en): return glass(f'<b class="g-num">{big}</b>' + T('span', ru, en, 'g-lab'))
@@ -126,6 +126,10 @@ SH['approach'] = sheet(
     + tiles(3, [(tex('sand'), num('$7&nbsp;млн', 'рекламных бюджетов', 'in advertising budgets'), ('Бюджеты', 'Budgets'), ('Каждый доллар отчитывается продажами.', 'Every dollar answers in sales.')),
                 (tex('blue'), num('$5,25&nbsp;млрд', 'продаж клиентов*', 'in client sales*'), ('Продажи клиентов', 'Client sales'), ('Совокупный объём за&nbsp;годы работы.', 'The total over the years.')),
                 (tex('moss'), num('50+', 'компаний с&nbsp;нами более 7&nbsp;лет', 'companies with us for over 7 years'), ('Лояльность', 'Loyalty'), ('Мы&nbsp;не&nbsp;держим клиентов на&nbsp;крючке&nbsp;— они остаются сами.', 'We don’t keep clients on a hook. They stay.'))])
+    + tiles(4, [(tex('night'), glass('<b class="g-num">01</b>'), ('Создать продукт, который полюбят миллионы', 'Create a product millions will love'), ('', '')),
+                (tex('grass'), glass('<b class="g-num">02</b>'), ('Превратить локальный бренд в&nbsp;международный', 'Turn a local brand into an international one'), ('', '')),
+                (tex('stone'), glass('<b class="g-num">03</b>'), ('Найти новый путь на&nbsp;конкурентном рынке', 'Find a new path in a competitive market'), ('', '')),
+                (tex('robe'), glass('<b class="g-num">04</b>'), ('Переосмыслить привычный бизнес', 'Rethink a familiar business'), ('', ''))])
     + band(dense([(('Запустить новое', 'Launch something new'), ('Продукт, бренд или направление&nbsp;— от&nbsp;гипотезы до&nbsp;рынка.', 'A product, a brand or a business line, from hypothesis to market.')),
              (('Переосмыслить существующее', 'Rethink what exists'), ('Позиционирование, продукт, упаковка или образ.', 'Positioning, product, packaging or image.')),
              (('Стать заметнее', 'Become visible'), ('Идеи и&nbsp;кампании, которые выделяют среди конкурентов.', 'Ideas and campaigns that set you apart.')),
@@ -211,6 +215,9 @@ SH['cases'] = sheet(
                 (tex('blue'), num('15', 'стран экспорта, $30&nbsp;млн', 'export countries, $30M'), ('Palma', 'Palma'), ('Локальная марка стала экспортной.', 'A local label became an export one.')),
                 (tex('night'), num('30+', 'студий работают по&nbsp;нашей модели', 'studios run on our model'), ('i-motion', 'i-motion'), ('NJO&nbsp;— официальный маркетинговый партнёр бренда. Вместе 10&nbsp;лет.', 'NJO is the brand’s official marketing partner. Ten years together.')),
                 (tex('robe'), num('10+', 'собственных магазинов за&nbsp;4&nbsp;года', 'own stores in four years'), ('Bubblzz', 'Bubblzz'), ('Из&nbsp;молодого бренда&nbsp;— в&nbsp;сеть.', 'From a young brand to a chain.'))])
+    + '<div class="rs-block">' + T('h3', 'Нам доверяют бренды и&nbsp;корпорации. <em>700+ проектов в&nbsp;30+ отраслях</em>', 'Brands and corporations trust us. <em>700+ projects in 30+ industries</em>', 'rs-head sm')
+    + '<ul class="sectors">' + ''.join(T('li', r, e) for r, e in [('FMCG: продукты и&nbsp;напитки', 'FMCG: food and drinks'), ('Косметика и&nbsp;уход', 'Cosmetics and care'), ('Корма для животных', 'Pet food'), ('Бытовая и&nbsp;автохимия', 'Household and car chemicals'), ('Медицина', 'Medicine'), ('Образование', 'Education'), ('Fashion', 'Fashion'), ('Спорт', 'Sport'), ('Логистика', 'Logistics'), ('Недвижимость', 'Real estate'), ('IT-продукты', 'IT products'), ('Промышленность', 'Industry')])
+    + T('li', '+ ваш логотип', '+ your logo', 'yours') + '</ul></div>'
     + band(dense([(('Caterpillar', 'Caterpillar'), ('Одна дилерская модель на&nbsp;три страны Залива.', 'One dealer model for three Gulf countries.')),
              (('Sien Group', 'Sien Group'), ('$50&nbsp;млн экспортных продаж: Африка и&nbsp;страны Залива.', '$50M in export sales: Africa and the Gulf.')),
              (('Bausch + Lomb', 'Bausch + Lomb'), ('×15–20 по&nbsp;всему маркетингу, ×50–60 в&nbsp;digital.', '×15–20 across all marketing, ×50–60 in digital.')),
@@ -257,6 +264,8 @@ SH['start'] = sheet(
                 (tex('wave'), glass(T('b', 'Лайнер', 'A liner', 'g-word')), ('Долгосрочное партнёрство', 'A long partnership'), ('Продолжение вашей команды или целое направление.', 'An extension of your team or a whole direction.'))])
     + feat(tex('tea'), glass('<div class="g-menu">' + T('i', 'Меню дегустации', 'Tasting menu') + '<div>' + T('b', 'Драфт стратегии', 'A strategy draft') + '<u>0&nbsp;₽</u></div><div>' + T('b', 'Демо медиапродакшна', 'A media production demo') + '<u>0&nbsp;₽</u></div></div>', 'wide'),
            ('Не&nbsp;верьте нам на&nbsp;слово', 'Don’t take our word for it'), ('После знакомства с&nbsp;бизнесом команда NJO готовит бесплатную персональную демонстрацию подхода&nbsp;— ещё до&nbsp;договора.', 'After getting to know the business, the NJO team prepares a free personal demonstration of the approach, before any contract.'))
+    + feat(pic('watch'), '', ('Проекты ведут люди, которые сами отвечали за&nbsp;выручку', 'Projects are led by people who answered for revenue themselves'),
+           ('Директор по&nbsp;маркетингу в&nbsp;5&nbsp;корпорациях, консультант 150+ компаний в&nbsp;15+ странах и&nbsp;55+ стартапов. MBA, University of Cambridge.', 'Marketing director in 5 corporations, consultant to 150+ companies in 15+ countries and 55+ startups. MBA, University of Cambridge.'), 'photo')
     + band('<div class="contact" id="contact">' + T('h3', 'У&nbsp;каждого бизнеса есть следующая большая история. <em>Давайте начнём с&nbsp;вашей</em>', 'Every business has a next big story. <em>Let’s start with yours</em>', 'rs-head')
     + '<p class="links"><a href="https://t.me/njo_manager">Telegram · @njo_manager</a><a href="https://wa.me/79278828327">WhatsApp · +7&nbsp;927&nbsp;882&nbsp;83&nbsp;27</a><a href="https://njobusinesssolutions.com">njobusinesssolutions.com</a></p>'
     + note('Почтовый голубь на&nbsp;месте. Но&nbsp;Telegram быстрее.', 'The carrier pigeon is at its post. But Telegram is faster.') + '</div>'))

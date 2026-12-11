@@ -188,3 +188,12 @@
 .scene .title .fit, .scene .fin .fit { font-family: var(--grot); text-transform: none; letter-spacing: -.035em; font-weight: 700; }
 /* the sheet follows the line closely, as measured: about a tenth of the window under it */
 .hero { height: auto; padding-bottom: 9vh; } .fin-hero { height: 190vh; padding-bottom: 0; }
+
+/* four across; a smaller heading inside a sheet; the wall of sectors; a card that is only a picture */
+.t4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .t4 .tile .pic { aspect-ratio: 1 / 1; } .t4 .g-num { font-size: 4.4vw; } .t4 .tile h4 { padding-bottom: 1.6vw; }
+.rs-head.sm { font-size: 2.9vw; margin: 0 2.2vw; max-width: 20em; }
+.sectors { list-style: none; margin: 2.2vw 2.2vw 0; padding: 0; display: flex; flex-wrap: wrap; gap: .7vw; }
+.sectors li { font: 600 max(14px, 1.15vw)/1 var(--grot); letter-spacing: -.01em; padding: 1.05vw 1.5vw; border: 1px solid rgba(20,17,15,.28); border-radius: 99px; }
+.sectors .yours { border: 1.5px dashed var(--pink); color: var(--pink); }
+.feat.photo { background-position: center 30%; } .feat.photo::after { background: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .t4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t4 .g-num { font-size: 12vw; } .rs-head.sm { font-size: 7vw; margin: 0 10px; } .sectors { margin: 20px 10px 0; gap: 8px; } .sectors li { padding: 12px 16px; } }
