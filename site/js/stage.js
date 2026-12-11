@@ -707,9 +707,24 @@ class PaintedScene {
     this.placeType();
   }
 
+  /** The route as it is played: every crossing from one stop to the next borrows from the still holds around it
+   *  (flow, default 0.38 of each hold), so that the camera keeps moving and never jumps between two still views. */
+  flowRoute() {
+    if (this._flow) return this._flow;
+    const r = this.def.route, f = this.def.flow ?? 0.38, t = r.map((k) => k[0]);
+    const same = (a, b) => r[a] && r[b] && r[a][1] === r[b][1];   // a hold: the same stop (a slow push-in included)
+    for (let i = 1; i < r.length; i++) {
+      if (same(i - 1, i)) continue;                                          // not a crossing
+      if (i >= 2 && same(i - 2, i - 1)) t[i - 1] = r[i - 1][0] - f * (r[i - 1][0] - r[i - 2][0]);   // start earlier, inside the hold before
+      if (i + 1 < r.length && same(i, i + 1)) t[i] = r[i][0] + f * (r[i + 1][0] - r[i][0]);        // arrive later, inside the hold after
+    }
+    this._flow = r.map((k, i) => [t[i], k[1], k[2], k[3]]);
+    return this._flow;
+  }
+
   /** The camera at progress p along the route: from stop to stop. */
   routeAt(p) {
-    const route = this.def.route, S = this.solved;
+    const route = this.flowRoute(), S = this.solved;
     const pose = (key) => {
       const s = S[key[1]], x = key[3];
       if (!x) return s;

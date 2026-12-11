@@ -30,6 +30,12 @@ const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of th
 const G = (y) => (y - 4720) / 1220;       // chapter VI runs from the start of the sixth melt to the end of the seventh
 const H = (y) => (y - 5720) / 1305;       // chapter VII runs from the start of the seventh melt
 const T = Math.tan((20 * Math.PI) / 180);   // half the height of the view at distance 1 (the stage's resting lens)
+// a slide that starts earlier, inside the still stretch before it (a share f of it), so that it is never a jump
+const early = (list, f = 0.32) => list.map((k, i) => {
+  const n = list[i + 1], p = list[i - 1];
+  if (n && p && n[1] !== k[1] && p[1] === k[1]) return [k[0] - f * (k[0] - p[0]), ...k.slice(1)];
+  return k;
+});
 const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
 
 // a figure that stands on the floor: placed by its feet
@@ -408,18 +414,18 @@ export const SCENES = [
       // the four cut-outs: together on the title, then each in its turn. They come and go sideways only,
       // so that on a narrow screen nothing crosses the bare paper above and below the poster
       { id: 'crowd', src: A + 'promo-crowd.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.27,
-        x: keys(G, [[5035, 2.1], [5075, 0.1, 'out'], [5150, 0.1], [5185, 2.3, 'in'], [5555, 2.6], [5592, 0.4, 'out'], [5680, 0.4], [5712, 2.6, 'in']]),
+        x: keys(G, early([[5035, 2.1], [5075, 0.1, 'out'], [5150, 0.1], [5185, 2.3, 'in'], [5555, 2.6], [5592, 0.4, 'out'], [5680, 0.4], [5712, 2.6, 'in']])),
         y: keys(G, [[5185, -0.66], [5555, -0.5]]), scale: keys(G, [[5185, 1], [5555, 1.556]]), poke: { rot: 0.006, reach: 0.6 } },
       { id: 'stand', src: A + 'promo-stand.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.4,
-        x: keys(G, [[5015, 1.9], [5055, 0.64, 'out'], [5150, 0.64], [5185, 1.9, 'in'], [5425, 2.1], [5462, 0.5, 'out'], [5550, 0.5], [5582, 2.1, 'in']]),
+        x: keys(G, early([[5015, 1.9], [5055, 0.64, 'out'], [5150, 0.64], [5185, 1.9, 'in'], [5425, 2.1], [5462, 0.5, 'out'], [5550, 0.5], [5582, 2.1, 'in']])),
         y: keys(G, [[5185, -0.54], [5425, -0.25]]), scale: keys(G, [[5185, 1], [5425, 1.65]]), rot: keys(G, [[5015, 0.1], [5055, 0, 'out']]), poke: { rot: 0.006, reach: 0.6 } },
       { id: 'player', src: A + 'promo-player.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.46,
-        x: keys(G, [[4995, 1.8], [5035, 0.42, 'out'], [5150, 0.42], [5185, 1.9, 'in'], [5295, 2.1], [5332, 0.52, 'out'], [5420, 0.52], [5452, 2.1, 'in']]),
+        x: keys(G, early([[4995, 1.8], [5035, 0.42, 'out'], [5150, 0.42], [5185, 1.9, 'in'], [5295, 2.1], [5332, 0.52, 'out'], [5420, 0.52], [5452, 2.1, 'in']])),
         y: keys(G, [[5185, 0.04], [5295, 0.14]]), scale: keys(G, [[5185, 1], [5295, 1.435]]),
         rot: keys(G, [[4995, -0.15], [5035, 0, 'out'], [5295, -0.12], [5332, 0, 'out']]),
         float: { y: 0.004, rot: 0.006, speed: 0.6 }, poke: { rot: 0.02, reach: 0.8 } },
       { id: 'traffic', src: A + 'promo-traffic.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.32,
-        x: keys(G, [[4975, 1.8], [5015, 0.38, 'out'], [5150, 0.38], [5192, 0.5], [5290, 0.5], [5322, 2.1, 'in']]),
+        x: keys(G, early([[4975, 1.8], [5015, 0.38, 'out'], [5150, 0.38], [5192, 0.5], [5290, 0.5], [5322, 2.1, 'in']])),
         y: keys(G, [[5150, 0.66], [5192, -0.33]]), scale: keys(G, [[5150, 1], [5192, 1.875]]), rot: keys(G, [[4975, 0.12], [5015, 0, 'out']]), poke: { rot: 0.01, reach: 0.7 } },
       // she films everything
       { id: 'voice', src: A + 'promo-voice.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.7, y: -0.22,
