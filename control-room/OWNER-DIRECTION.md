@@ -4,6 +4,16 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### HIS VERDICT ON `voyage.html` (11 Dec 2026, later). Read with the block below; where they differ, this one wins.
+
+The spine stays (eras and styles, deck as the script). The thirteen-stop plan itself is NOT good enough. His words: "its a history book not something creative or something with intresting story · we are just stating the history · still so fast · the humanity has way much intresting events and not something cliche like that · we miss the art and creative and funny and odd part · there is not connection between them at all · lets add a layer through the whole website like LSD trip of halusinations · think more higher and creative and odd and not be like a lazy thinkers · not make the meaning very obvoiuse for everyone".
+
+- **Allowed by him:** one deck page may be broken into several stops; what matters is that everything in the PDFs is covered.
+- **Wanted:** many more stops, moving slowly; odd, funny, little-known true moments, not school-book ones; one story that connects every stop; a hallucination layer over the whole site; the meaning hidden, not stated.
+- **Why the approved scenes work (my reading):** they are jokes, not history: a fish rows a boat, statues wear trainers.
+- **PROPOSED by me, not yet answered:** the pink balloon of the opening escapes and the captain follows it through every painting; each era catches it and misreads it, and what it does with it is secretly one NJO service. Stops come from strange true moments (first brand = fish sauce in Pompeii; a chess "machine" of 1770 with a man inside; the first balloon passengers were a sheep, a duck and a rooster; a newspaper's bat-people on the Moon, 1835; monks' margin drawings of knights fighting snails; a tulip bulb priced like a house). About 25 to 30 short stops. Trip layer: the paintings never stay still, stronger further in, calm where text is read. Every fact checked against a source before use.
+- **He also said the session eats his limit.** Fix agreed on my side: one stop = one session; cheaper helpers; fewer screenshots. First line for a new session: "Work in njoworkflow-lab/njo-website on branch claude/proof-scene. Read control-room/OWNER-DIRECTION.md and control-room/STATE.md first, then continue."
+
 ### APPROVED APPROACH (owner, 11 Dec 2026): "this is a good plan… save this approach". This block wins over anything below it.
 
 1. **Every chapter is a different era and a different art style**, merged into each other, moving forward through time like a voyage. The voyage is never announced; a careful visitor finds it. The captain is hidden in every stop.
