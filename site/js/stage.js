@@ -685,6 +685,8 @@ class PaintedScene {
         // face: the stop from which the words are seen square on
         const q = new THREE.Quaternion(), f = l.face && this.solved[l.face];
         if (f) { const o = this._probe; o.rotation.set(f.pitch, -f.yaw, 0); q.copy(o.quaternion); }
+        // tilt: the words lean, as on a poster set on the diagonal (an angle, anticlockwise)
+        if (l.tilt) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), l.tilt));
         ud.hung = { pos: new THREE.Vector3(l.at[0] * this.DA * T0 * d, l.at[1] * T0 * d, -d), quat: q, h: w / ud.imgAspect };
         continue;
       }

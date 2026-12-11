@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VI: HIS WORD ON THE MASTER (11 Dec 2026)
+
+He saw the constructivist poster while it was being cut into parts and sent a close-up of the announcer: "Just the way of holding phone is not good and looks like bad AI glitch." Nothing else was faulted. So: the announcer's hand and phone are repainted with a natural grip and checked at full size; every hand that holds a thing is checked this way from now on, in every chapter, before he sees it.
+
 ### CHAPTER V APPROVED (11 Dec 2026)
 
 His words on the cinema with the films and the old-projector look: "I really like bro. We really have now nice paths. Please continue. And don't forget our rules. And please don't get lost, you are on a very nice path." So: chapters III, IV and V are the standard. Continue chapter by chapter exactly this way: content first (the ledger), one master painting cut into layers, a new place, era, manner, cast and direction of travel each time, a new way of setting the words each time, a blind check by a cheaper helper before he sees anything, publish to the same private page.
