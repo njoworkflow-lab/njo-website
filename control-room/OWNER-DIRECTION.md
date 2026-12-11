@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### AFTER THE RESTART (11 Dec 2026, about 04:30 UTC): the page built to the reference is with him. Not yet judged by him.
+
+`site/ref.html`, written by `control-room/tools/build_ref.py`; private page https://claude.ai/artifact/Xtr1CRY3eqS395fT73utaz. It follows `control-room/plans/reference-motion.md` (measured) and `reference-parts.md`: fixed frame, hero picture with the modern thing in it from the first frame, word and serif line as page text at scroll speed, sheet beside the left column, melt while the sheet leaves. Do not show him anything else until he has answered. If he refuses it, ask nothing: read his words, find which measured row is off, fix that.
+
 ### ALL WORK OF THE NIGHT IS REFUSED (11 Dec 2026, about 02:00 UTC). READ THIS FIRST. It wins over everything below except his list of rules.
 
 He opened the moving mockup (`site/lab.html`) and refused all of it. His words: "all your work is refused · the elements sudden appears and bad cuts and no logic at anything and movement is so bad · the girl without a gum and then suddenly a cut with a bubble gum · the man without a phone and then suddenly a phone appears · I wanted a website exactly 100% like the reference · you wasted my time and money and limits · Follow the reference · I want my reference and my talk and be honest · restart what you did after limit and follow what i said and the reference · be logical and smart and artistic · or find for yourself skills".
