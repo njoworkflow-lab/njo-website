@@ -25,6 +25,7 @@ const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.inn
 // the scroll that the scenes and their texts follow (the "story scroll") leaves the sheets out, so the
 // numbers of js/scenes.js stay true whatever the length of a sheet.
 let sheets = [];
+const tail = (el, vh) => Math.min(el.offsetHeight * 0.5, vh * 0.9); // the part of a sheet during which the story already moves on
 const rawTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 // a place on the page -> its place in the story
 const lay = (p) => { let q = p; for (const s of sheets) q -= clamp(p - s.top, 0, s.h); return q; };
@@ -35,11 +36,11 @@ function chrome(y) {
   const vh = viewH();
   let bar = false, name = false, list = false, covered = false;
   for (const s of sheets) {
-    const a = s.top - y, b = a + s.h;
+    const a = s.top - y, b = a + s.full;
     if (a < 34 && b > 34) bar = true;
     if (a < 90 && b > 90) name = true;
     if (a < vh * 0.8 && b > vh * 0.8) list = true;
-    if (a <= 0 && b >= vh) covered = true;
+    if (narrow() && a <= 0 && b >= vh) covered = true; // on a wide screen the picture stays in sight beside the sheet
   }
   root.classList.toggle('bar-on-sheet', bar);
   root.classList.toggle('name-on-sheet', name);
@@ -51,7 +52,8 @@ function chrome(y) {
 let map = { scenes: [], melts: [], says: [] };
 function measure() {
   const vh = viewH();
-  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el); return { el, top: t, h: el.offsetHeight, hold: t - vh * 0.5 }; });
+  for (const m of document.querySelectorAll('.melt')) { const sec = m.previousElementSibling; const sh = sec && sec.querySelector ? [...sec.querySelectorAll('[data-sheet]')].pop() : null; m.style.marginTop = sh ? -tail(sh, vh) + 'px' : ''; }
+  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el), full = el.offsetHeight; return { el, top: t, full, h: full - tail(el, vh), hold: t - vh * 0.5 }; });
   const top = (el) => lay(rawTop(el));
   const melts = [...document.querySelectorAll('.melt')].map((el) => {
     const t = top(el), h = el.offsetHeight;

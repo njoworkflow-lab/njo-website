@@ -24,6 +24,7 @@ PICS = {
  'geo': ('wanderer-clean', (0.5, 0.52), True), 'russia': ('bogatyrs-clean', (0.5, 0.36), True),
  'usha': ('astronomer-clean', (0.48, 0.5), False), 'start': ('wave-clean', (0.5, 0.5), True),
 }
+PU = {'product': 0.74, 'brand': 0.36, 'media': 0.56, 'promo': 0.57, 'diagnosis': 0.62, 'geo': 0.6, 'russia': 0.38, 'usha': 0.4, 'start': 0.6}
 EXTRA = {'bears': 'bears-clean', 'scream': 'scream-clean', 'watch': 'nightwatch-clean'}
 # painted textures for the cards: (picture, box as shares l, t, r, b)
 TEX = {'sand': ('haulers-clean', (.1, .72, .7, .98)), 'sky': ('haulers-clean', (.05, .02, .6, .3)), 'dark': ('anatomy-clean', (.55, .0, 1, .4)),
@@ -68,13 +69,13 @@ for sid in PICS:  # small copies of the heroes for cards
 
 # ---------- scene sheets for the stage ----------
 def hero_scene(sid):
-    ia, (u, v), light = info[sid]; over = 1.1
+    ia, (u, v), light = info[sid]; over = 1.1; pu = PU.get(sid, u)
     a = 16 / 9
     if a > ia: ys = max(-(a * over / ia - 1), min(a * over / ia - 1, (v - 0.5) * 2 * a * over / ia)); xs = 0
     else: ys = 0; xs = max(-(over * ia / a - 1), min(over * ia / a - 1, (0.5 - u) * 2 * over * ia / a))
     ap = 0.46
     if ap > ia: yp = max(-(ap * over / ia - 1), min(ap * over / ia - 1, (v - 0.5) * 2 * ap * over / ia)); xp = 0
-    else: yp = 0; xp = max(-(over * ia / ap - 1), min(over * ia / ap - 1, (0.5 - u) * 2 * over * ia / ap))
+    else: yp = 0; xp = max(-(over * ia / ap - 1), min(over * ia / ap - 1, (0.5 - pu) * 2 * over * ia / ap))
     return {'id': sid, 'stills': [[0, 'ref-' + sid]], 'textAlpha': 0.92,
             'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0]], 'z': [[0, 0.25], [1, -0.75]]},
             'layers': [{'id': 'pic', 'src': f'art/ref/{sid}.webp', 'depth': 10, 'fit': 'cover', 'over': over, 'x': round(xs, 4), 'y': round(ys, 4),
@@ -255,7 +256,7 @@ SH['start'] = sheet(
                 (tex('wave'), glass(T('b', 'Лайнер', 'A liner', 'g-word')), ('Долгосрочное партнёрство', 'A long partnership'), ('Продолжение вашей команды или целое направление.', 'An extension of your team or a whole direction.'))])
     + feat(tex('tea'), glass('<div class="g-menu">' + T('i', 'Меню дегустации', 'Tasting menu') + '<div>' + T('b', 'Драфт стратегии', 'A strategy draft') + '<u>0&nbsp;₽</u></div><div>' + T('b', 'Демо медиапродакшна', 'A media production demo') + '<u>0&nbsp;₽</u></div></div>', 'wide'),
            ('Не&nbsp;верьте нам на&nbsp;слово', 'Don’t take our word for it'), ('После знакомства с&nbsp;бизнесом команда NJO готовит бесплатную персональную демонстрацию подхода&nbsp;— ещё до&nbsp;договора.', 'After getting to know the business, the NJO team prepares a free personal demonstration of the approach, before any contract.'))
-    + '<div class="rs-block contact">' + T('h3', 'У&nbsp;каждого бизнеса есть следующая большая история. <em>Давайте начнём с&nbsp;вашей</em>', 'Every business has a next big story. <em>Let’s start with yours</em>', 'rs-head')
+    + '<div class="rs-block contact" id="contact">' + T('h3', 'У&nbsp;каждого бизнеса есть следующая большая история. <em>Давайте начнём с&nbsp;вашей</em>', 'Every business has a next big story. <em>Let’s start with yours</em>', 'rs-head')
     + '<p class="links"><a href="https://t.me/njo_manager">Telegram · @njo_manager</a><a href="https://wa.me/79278828327">WhatsApp · +7&nbsp;927&nbsp;882&nbsp;83&nbsp;27</a><a href="https://njobusinesssolutions.com">njobusinesssolutions.com</a></p>'
     + note('Почтовый голубь на&nbsp;месте. Но&nbsp;Telegram быстрее.', 'The carrier pigeon is at its post. But Telegram is faster.') + '</div>')
 
@@ -298,6 +299,7 @@ body.append('  <div class="melt" data-from="start" data-to="onward" data-center=
             '    <div class="hero fin-hero">' + T('h2', 'Продолжение следует', 'To be continued', 'hword') + T('p', 'New Journey Onward. У&nbsp;каждого пути есть капитан.', 'New Journey Onward. Every journey has a captain.', 'hline') + '</div>\n  </section>\n</main>\n'
             '<script type="module" src="js/ref.js"></script>\n</body>\n</html>\n')
 page = head_html + '\n'.join(nav) + '\n' + ''.join(body)
+page = page.replace('<div class="lang" role="group"', '<a class="pill cta" href="#contact" data-en="Discuss a project">Обсудить проект</a>\n  <div class="lang" role="group"')
 page = page.replace('href="css/site.css"', 'href="css/ref.css"').replace('<title>NJO Business Solutions: proof scene</title>', '<title>NJO Business Solutions</title>')
 page = re.sub(r'<meta name="claude:search"[^>]*>', '<meta name="description" content="NJO Business Solutions: business, creative and technology in one team.">', page)
 open(SITE + 'ref.html', 'w', encoding='utf-8').write(page)
@@ -306,6 +308,18 @@ js = open(BASE + 'main.js', encoding='utf-8').read().replace("import { SCENES } 
 js = js.replace("marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';",
                 "marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';\n  root.dataset.tone = (el && el.dataset.tone) || 'dark';")
 assert "root.dataset.tone" in js
+# As in the reference, the picture hands over to the next one WHILE the sheet is still leaving: the story starts to move
+# again when the last part of a sheet (its "tail") is still on screen, and the melt that follows is pulled up over that tail.
+a1 = "sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el); return { el, top: t, h: el.offsetHeight, hold: t - vh * 0.5 }; });"
+b1 = ("for (const m of document.querySelectorAll('.melt')) { const sec = m.previousElementSibling; const sh = sec && sec.querySelector ? [...sec.querySelectorAll('[data-sheet]')].pop() : null; m.style.marginTop = sh ? -tail(sh, vh) + 'px' : ''; }\n"
+      "  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el), full = el.offsetHeight; return { el, top: t, full, h: full - tail(el, vh), hold: t - vh * 0.5 }; });")
+assert a1 in js; js = js.replace(a1, b1)
+a2 = "let sheets = [];"
+assert a2 in js; js = js.replace(a2, "let sheets = [];\nconst tail = (el, vh) => Math.min(el.offsetHeight * 0.5, vh * 0.9); // the part of a sheet during which the story already moves on", 1)
+a3 = "const a = s.top - y, b = a + s.h;"
+assert a3 in js; js = js.replace(a3, "const a = s.top - y, b = a + s.full;")
+a4 = "if (a <= 0 && b >= vh) covered = true;"
+assert a4 in js; js = js.replace(a4, "if (narrow() && a <= 0 && b >= vh) covered = true; // on a wide screen the picture stays in sight beside the sheet")
 open(SITE + 'js/ref.js', 'w', encoding='utf-8').write(js)
 css = open(BASE + 'site.css', encoding='utf-8').read() + '\n' + open(ROOT + 'control-room/tools/ref-extra.css', encoding='utf-8').read()
 open(SITE + 'css/ref.css', 'w', encoding='utf-8').write(css)
