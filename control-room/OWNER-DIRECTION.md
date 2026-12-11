@@ -4,6 +4,14 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### APPROVED PATH + THREE RULES FOR EVERY NEXT CHAPTER (11 Dec 2026, after chapter III)
+
+His words on chapter III (the barn, "Product"): "Now we are finally on a right path really. Let's continue." Then three things to remember:
+
+1. **No template.** "Not just continue always within the same story and people and setup; continue shifting, but in a logical manner, and not make the same every chapter, to not turn the website to be like a cheap template." So: the next chapter must NOT be another room with three groups standing in a row and a camera going left to right. Change the place, the era, the art manner, the number of figures, the direction of travel, what is alive. Each shift needs a reason (time moves on, the content asks for it).
+2. **Text composition is found anew in every chapter.** "About text composition, let's not work as a template; in every chapter we find how we gonna work the text." Not always word-on-the-wall plus a line beside each group.
+3. **Coverage.** "We always be sure that we are covering everything from our PDFs." Keep the ledger `control-room/plans/coverage.md` true after every chapter: every page of `sources/` → where it lives on the site → status.
+
 ### THE DECISION THAT STANDS (11 Dec 2026, morning): BACK TO THE PLAN THE PROJECT STARTED WITH, 100%. This block wins over everything below.
 
 I restated the original plan to him and he answered: "Yes this is the plan · I want you to follow it exactly 100% · and start generating again". The plan:
