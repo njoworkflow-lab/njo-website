@@ -168,3 +168,26 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - He rejected the thirteen-stop history plan and the balloon chase, and told me to research myself. Three studies ran on the cheaper model: the reference's idea, 122 famous works of art, 115 strange true moments (both committed under `control-room/plans/research/`).
 - New plan `control-room/plans/masterpieces.html`: 41 stops, each a famous picture re-staged as a joke about one deck page. Shown to him as a private page with the originals' thumbnails. Waiting for: yes or corrections; keep or replace the Egyptian scene.
 - No pictures generated. Credits 582.37. `site/` unchanged.
+
+## Night run (ordered by the owner, 11 Dec 2026, about 01:00 UTC). Resume at the first unchecked step.
+
+Goal for the morning: one private page with finished-quality stills of new stops, each beside the deck lines it carries, each shown as a screen with its chapter word. Honest notes on what failed.
+
+Scenes of batch 1 (two variants each unless noted):
+- A. **The diagnosis** (Rembrandt's Anatomy Lesson re-staged; cases deck p26–27, eleven symptoms). Patient = a shop mannequin. Pink: a thread in the forceps.
+- B. **Technologies** (Wright of Derby's Air Pump fused with the Frankenstein laboratory; deck p3 technology, p19–20 seed). Candle and lightning. Pink: the liquid in the glass.
+- C. **The library of cases** (his idea: books, one book opens, the white vase; deck p10–18). Pink: the ribbon marker is NOT allowed (he disliked ribbons); pink = the glow from the open book's pages.
+- D. **The share-out** (his pirates idea carrying deck p4, NJO in numbers): a quartermaster counts into a ledger by lantern. Pink: a pocket calculator.
+- E. **Dürer's rhinoceros** as a woodcut with a pink extra horn (service 1, why research), one variant.
+- F. **The Pompeii mosaic**: the fish-sauce jars and our fish captain (deck p2, four tasks), one variant.
+
+Style references in the picture account: study close frames `6a08e820-556d-4130-9eeb-3f8ad88c1165` and `fe5cdf1c-8feb-450b-ae78-898fe74081a1`; hall `7e7bae98-0a17-42b6-b8af-d1a4fbc0e7f6`.
+
+Steps:
+- [x] 1. Decisions saved; checklist written; hourly wake-up set.
+- [ ] 2. Batch 1 generated (job ids written under this list).
+- [ ] 3. Gate: my look at 100%, blind check by a cheaper helper; failures named.
+- [ ] 4. Failures repainted once; chosen stills saved small in `control-room/plans/stills/night-1/`.
+- [ ] 5. Each chosen still mocked as a screen (chapter word, one line) with `/home/user/njo-pick3/mock/frame.html` (rebuild from STATE notes if the container was replaced).
+- [ ] 6. Morning page published privately; link written here; PR 2 body updated.
+- [ ] 7. Report to the owner in his format; delete the hourly wake-up.

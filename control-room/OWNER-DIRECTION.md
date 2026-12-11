@@ -4,6 +4,17 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### HE ACCEPTED THE MASTERPIECES PLAN AS THE BASE, AND ORDERED A NIGHT RUN (11 Dec 2026, about 01:00 UTC). This block wins.
+
+His words: "thats nice bro but of course we gonna take them as a base and add ods and fusions and halusinations and our elemenets but without number 3 because its so obvoiuse and very cliche we can use Egyptian thing from pharaohs but it must be very indirect" · "enough letter and start to see" · "start work and save everything with your PRs… continue directly after reset… like auto continue… send me more solid scenes in the morning · lets check something big to judge" · "generating of AI must not look cheap at all please im begging you and we must really cover the content and really care about composition so much and think high… advanced and artistic… and be honest".
+
+- **Base = `control-room/plans/masterpieces.html`.** On top of it: odd inserts, fusions of two ideas in one picture, hallucination, NJO's own elements.
+- **Stop 3 (the Egyptian weighing scene) is OUT.** Anything pharaonic only very indirectly.
+- **His earlier ideas go IN:** cases = a library, books, one book opens, with the white vase · client logos grouped by kind of business · technologies = a Frankenstein theme · pirates as a fusion or an odd insert in some scenes.
+- **He cannot see yet how 100% of the content sits in the pictures.** Show it: every still comes with the exact deck lines it carries.
+- **No more plans in words. Pictures.** Every picture through the `njo-art-judge` gate (my 100% look, a blind check by a cheaper helper, perspective, light) before he sees it. Nothing with a named defect is shown. Say honestly what failed.
+- **Night run checklist is in `control-room/STATE.md` ("Night run").** A scheduled task wakes this session every hour so the work resumes after his limit resets (he said 5:20, his local time). Delete that task when the morning page is delivered.
+
 ### THE MASTERPIECES PLAN (shown to him 11 Dec 2026; waits for his yes). Plan file: `control-room/plans/masterpieces.html`.
 
 - **Idea:** the reference's own recipe, widened. Every stop re-stages ONE picture the whole world knows as a joke about ONE piece of the deck, with one thing in NJO Pink, one hidden true story, and a way out by going INTO a thing. Faces stay serious; the text stays plain; the picture makes the joke.
