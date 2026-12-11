@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VIII: THE FOOD-BOATS AS A WHOLE WORLD (11 Dec 2026, night)
+
+He sent back three of my pictures (the turntable with the canapé sailboat, the melon yacht, the cake liner and the pink spoon; the empty table with the cloche; the first top-down table) and wrote: "I meant that sarcastic style of elements, but in a whole world." So: the witty food-boats are the heart; they become life-size and sail a whole world: a sea of jelly with whipped-cream waves under a Romantic sunset, painted in the 19th-century manner he asked for; only boats, no houses; dessert picks carry the words; at the end the world is revealed on a silver tray at a 19th-century dinner table (menu, bill at 0 ₽).
+
 ### CHAPTER VIII: ONLY BOATS, 19TH-CENTURY STYLE (11 Dec 2026, night)
 
 On seeing the marina parts (villas, hill, lighthouse) he wrote: "Do not make houses or something like that. It must be all within the same mood of boats. And the style must be from an era of the 19th century." So: the world we sail into is sea, sky and ships only (no houses, no land with buildings, no lighthouse); the manner is 19th-century Romantic marine oil painting; the reveal stays (the sea world served on a silver tray at a 19th-century dinner table). Note: this goes back in time from chapter VII's 1936, on his word.
