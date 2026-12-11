@@ -20,6 +20,24 @@ def place(name, scale, ox, oy, bb):
     print(f'  {name}: x {round((cx / W - 0.5) * 2, 4)}, y {round(TALL - cy / H * 2 * TALL, 4)}, size {round(h / H * TALL, 4)}')
 
 
+def ledge(g):
+    """The empty ground lost the upper stone step the vase stands on in the master (the vase hovered over leaves).
+    Put it back: a band of the picture's own step stone under the vase's foot, behind the plaque's gold crest."""
+    a = np.asarray(g).copy()
+    x0, x1, y0, y1 = 70, 1010, 2826, 2890
+    stone = g.crop((760, 3008, 1700, 3066)).resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    st = (np.asarray(stone).astype(float) * 0.9)
+    st[:3] = st[:3] * 0.45          # the drawn line along its top edge
+    st[3:8] = np.clip(st[3:8] * 1.12, 0, 255)   # the lit top
+    st[-3:] = st[-3:] * 0.5
+    reg = a[y0:y1, x0:x1].astype(int)
+    gold = (reg[..., 0] - reg[..., 2] > 80) & (reg[..., 0] > 140)
+    gold = np.asarray(Image.fromarray((gold * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5))) > 0
+    reg = np.where(gold[..., None], reg, st).astype('uint8')
+    a[y0:y1, x0:x1] = reg
+    return Image.fromarray(a)
+
+
 def cutout(name, out, height, scale, ox, oy):
     im = Image.open(RAW + name + '.png').convert('RGBA')
     bb = im.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox()
@@ -36,6 +54,7 @@ def cutout(name, out, height, scale, ox, oy):
 
 if __name__ == '__main__':
     g = Image.open(RAW + 'ground.png').convert('RGB')
+    g = ledge(g)
     g.save(OUT + 'brand-ground.webp', 'WEBP', quality=80, method=6)
     print('brand-ground.webp', g.size, 'tall', round(TALL, 4))
     cutout('muse', 'brand-muse.webp', 2400, 0.905, 91, 170)
@@ -43,3 +62,5 @@ if __name__ == '__main__':
     hb = Image.open(RAW + 'halo.png').getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox()
     s = 994 / (hb[2] - hb[0])
     cutout('halo', 'brand-halo.webp', 1100, s, 1277 - s * (hb[0] + hb[2]) / 2, 707 - s * (hb[1] + hb[3]) / 2)
+    hw = Image.open(OUT + 'brand-halo.webp')   # it turns with the scroll, so it must be a true circle
+    hw.resize((1100, 1100), Image.LANCZOS).save(OUT + 'brand-halo.webp', 'WEBP', quality=86, method=6)

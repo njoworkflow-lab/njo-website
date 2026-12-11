@@ -284,29 +284,31 @@ export const SCENES = [
     stills: [[-1, 'brand-1'], [B(3370), 'brand-2'], [B(3500), 'brand-3'], [B(3630), 'brand-4'], [B(3760), 'brand-5']],
     textAlpha: 0.92,
     // the picture ends at 2.22; the allowance is wider because this camera slides instead of turning
-    ext: { side: 1, top: 3, bottom: 3 },
+    ext: { side: 1, top: 3.8, bottom: 3.8 },
     stops: {
+      // on a narrow screen the poster hangs on a dark wall: the top stops share one height, so the wall above the
+      // poster always holds the words; the peacock's stop keeps the wall below it
       // the halo, where the barn's button was
-      open: { at: [0, 1.24], depth: 10, box: [0.8, 0.8], slide: 1, rise: 1, narrow: { at: [0, 1.3], box: [0.5, 0.5] } },
+      open: { at: [0, 1.24], depth: 10, box: [0.8, 0.8], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
       // the head of the poster
-      title: { at: [0, 1.25], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [-0.05, 1.89], box: [0.56, 0.5] } },
-      name: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [0.02, 1.714], box: [0.56, 0.5] } },
-      identity: { at: [-0.26, 0.84], depth: 10, box: [0.8, 0.78], slide: 1, rise: 1, narrow: { at: [-0.42, 1.714], box: [0.56, 0.5] } },
-      pack: { at: [0.06, -1.27], depth: 10, box: [1.4, 0.93], slide: 1, rise: 1, narrow: { at: [0.66, -1.59], box: [0.56, 0.5] } },
-      end: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [-0.05, 1.89], box: [0.56, 0.5] } },
+      title: { at: [0, 1.25], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
+      name: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
+      identity: { at: [-0.27, 0.85], depth: 10, box: [0.8, 0.73], slide: 1, rise: 1, narrow: { at: [-0.42, 1.88], box: [0.66, 0.5] } },
+      pack: { at: [0.06, -1.27], depth: 10, box: [1.4, 0.93], slide: 1, rise: 1, narrow: { at: [0.63, -1.77], box: [0.66, 0.5] } },
+      end: { at: [0.33, 1.06], depth: 10, box: [1.05, 0.62], slide: 1, rise: 1, narrow: { at: [0.08, 1.88], box: [0.66, 0.5] } },
     },
     route: [[B(2950), 'open', null, { zoom: 0.9 }], [B(3120), 'open', 'linear'], [B(3235), 'title'], [B(3335), 'title', 'linear', { zoom: 0.97 }],
-      [B(3385), 'name'], [B(3465), 'name', 'linear', { zoom: 0.95 }], [B(3515), 'identity'], [B(3595), 'identity', 'linear', { zoom: 0.95 }],
-      [B(3645), 'pack'], [B(3740), 'pack', 'linear', { zoom: 0.95 }], [B(3830), 'end'], [B(3935), 'end', 'linear', { zoom: 0.96 }]],
+      [B(3385), 'name'], [B(3465), 'name', 'linear', { zoom: 0.95 }], [B(3515), 'identity'], [B(3610), 'identity', 'linear', { zoom: 0.95 }],
+      [B(3655), 'pack'], [B(3745), 'pack', 'linear', { zoom: 0.95 }], [B(3795), 'end'], [B(3935), 'end', 'linear', { zoom: 0.96 }]],
     layers: [
       { id: 'ground', src: A + 'brand-ground.webp', depth: 10, fit: 'cover', over: 1 },
       // the chapter word is set in the poster's title band; the lines stand in its plaques, one after another
-      { kind: 'type', block: true, only: 'wide', el: '#brand .word', depth: 10, at: [0.03, 2.072], wide: 0.36, opacity: keys(B, [[3150, 0], [3235, 0.92]]) },
-      { kind: 'type', block: true, only: 'wide', el: '#brand .lead', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3190, 0], [3240, 0.95], [3345, 0.95], [3380, 0]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#brand .word', depth: 10, at: [0.03, 2.072], wide: 0.36, opacity: keys(B, [[3225, 0], [3265, 0.92]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#brand .lead', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3240, 0], [3275, 0.95], [3345, 0.95], [3380, 0]]) },
       { kind: 'type', block: true, only: 'wide', el: '#brand .s-one', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3385, 0], [3420, 0.95], [3485, 0.95], [3515, 0]]) },
       { kind: 'type', block: true, only: 'wide', el: '#brand .s-two', depth: 10, at: [-0.7, 0.3], wide: 0.18, opacity: keys(B, [[3470, 0], [3525, 0.95]]) },
-      { kind: 'type', block: true, only: 'wide', el: '#brand .s-three', depth: 10, at: [-0.675, -1.95], wide: 0.19, opacity: keys(B, [[3600, 0], [3655, 0.95]]) },
-      { kind: 'type', block: true, only: 'wide', el: '#brand .s-end', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3760, 0], [3830, 0.95]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#brand .s-three', depth: 10, at: [-0.675, -1.95], wide: 0.19, opacity: keys(B, [[3615, 0], [3662, 0.95]]) },
+      { kind: 'type', block: true, only: 'wide', el: '#brand .s-end', depth: 10, at: [0.685, 1.35], wide: 0.2, opacity: keys(B, [[3795, 0], [3835, 0.95]]) },
       // the halo turns as you scroll
       { id: 'halo', src: A + 'brand-halo.webp', depth: 10.7, fit: 'sprite', alpha: true, size: 0.7, x: -0.002, y: 1.16, rot: keys(B, [[2950, -0.5], [3935, 0.9]]) },
       { kind: 'glow', attach: { to: 'halo', u: 0.5, v: 0.5 }, size: 1.45, color: 0xff9e8a, flicker: 0.05, opacity: 0.2 },

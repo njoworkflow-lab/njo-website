@@ -119,6 +119,11 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #brand .s-word { --top: 8vh; --left: 6vw; --w: 30vw; }
 #brand .s-word .lead { margin-top: 2vw; max-width: none; }
 #brand .head { line-height: 1.06; }
+/* the camera leaves a stop before its words do, so these two beats are cut short and a silent stretch follows */
+#brand .b-two { height: 85vh; }
+#brand .g-two { height: 45vh; }
+#brand .b-three { height: 75vh; }
+#brand .g-three { height: 55vh; }
 #brand .s-one { --top: 16vh; --left: 68vw; --w: 20vw; }
 #brand .s-two { --top: 52vh; --left: 5vw; --w: 20vw; }
 #brand .s-three { --top: 58vh; --left: 5vw; --w: 20vw; }
@@ -127,7 +132,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   /* on the stage the words are printed on the poster: the word in its title band, the lines in its plaques */
   .is-live #brand .s-word .eyebrow { display: none; }
   .is-live #brand .word { letter-spacing: .9em; }
-  .is-live #brand .s-word .lead { width: 20vw; font-size: 1.55vw; line-height: 1.2; }
+  .is-live #brand .s-word .lead { width: 21vw; font-size: 1.95vw; line-height: 1.16; text-wrap: balance; }
   .is-live #brand .b-visit { --head: 2.25vw; --gap: .8vw; }
 }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
@@ -135,12 +140,14 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .is-stills #brand .s-word { --top: 1.2vh; --left: 40vw; --w: 20vw; }
   .is-stills #brand .s-word .eyebrow { display: none; }
   .is-stills #brand .word { letter-spacing: .5em; }
-  .is-stills #brand .s-word .lead { position: absolute; top: 40vh; left: 38.5vw; width: 17vw; margin: 0; font-size: 1.45vw; line-height: 1.2; }
+  .is-stills #brand .s-word .lead { position: absolute; top: 39vh; left: 38.5vw; width: 17vw; margin: 0; font-size: 1.65vw; line-height: 1.16; }
   .is-stills #brand .b-visit { --head: 1.75vw; --gap: .7vw; }
   .is-stills #brand .s-one { --top: 13vh; --left: 67vw; --w: 26vw; --head: 2.9vw; --gap: 1vw; }
   .is-stills #brand .s-end { --top: 15vh; --left: 67.5vw; --w: 24vw; }
-  .is-stills #brand .s-two { --top: 88vh; --left: 2.4vw; --w: 16vw; }
-  .is-stills #brand .s-three { --top: 90vh; --left: 1.8vw; --w: 16vw; }
+  /* these two keep an ordinary place in the scroll, so their timing matches their picture; the lines themselves are set lower, in the plaque */
+  .is-stills #brand .s-two { --top: 13vh; --left: 2.4vw; --w: 16vw; }
+  .is-stills #brand .s-three { --top: 13vh; --left: 1.8vw; --w: 16vw; }
+  .is-stills #brand .s-two p, .is-stills #brand .s-three p { position: relative; top: 73vh; }
 }
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -158,7 +165,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   #brand .s-word .lead { margin-top: 14px; }
   /* chapter IV on a narrow screen: the poster hangs on a dark wall and the words stand on the wall, above it or below */
   #brand .s-word { --w: 60vw; }
-  #brand .s-three { --top: 78vh; }
+  #brand .s-three p { position: relative; top: 62vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }

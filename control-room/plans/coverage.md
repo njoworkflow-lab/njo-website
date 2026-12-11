@@ -12,7 +12,7 @@ Decks: C = company deck (21 pages) · K = cases deck (31 pages) · M = myths dec
 | I · Approach · hall of three statues | C3, M3 (we join what others separate; one team, three worlds) | BUILT |
 | II · Strategy · the night study | C6 catch 01; K24 (six studies before the first layout; first the numbers, then the budget); K18 ("one number in the report: revenue") | BUILT |
 | III · Product · the barn, 1783 | C6 catch 02 and the page's headline (from "what if?" to "we did it!"), M6 | BUILT |
-| IV · Brand · a night poster of the 1890s, one muse, the camera travels down | C6 catch 03 (naming, identity, packaging) and its joke "we will pack anything, even this"; K23 ("design that sells, not design your assistant likes"; research before every layout) | NEXT |
+| IV · Brand · a night poster of the 1890s, one muse, the camera travels down | C6 catch 03 (naming, identity, packaging) and its joke "we will pack anything, even this"; K23 ("design that sells, not design your assistant likes"; research before every layout is carried by chapter II) | BUILT |
 | V · Media production · the first cinema (owner's idea), NJO's films on the screen | C6 catch 04; K25 (10+ years of media production) | PLANNED · OPEN: the films |
 | VI · Promotion | C6 catch 05; K19 exhibitions, K20 collaborations, K21 traffic, K22 events | PLANNED |
 | VII · How we work | C7 five steps (the octopus), C8 three formats, C9 free demonstration, C5 business tasks, C19 what the business gets; M5, M7, M8, M9, M18 | PLANNED |
