@@ -259,21 +259,28 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 /* CHAPTER VIII: the words are printed on the menu's pages and on the receipt */
 #feast .b-word { height: calc(200vh * var(--pace)); }
-#feast .b-last { height: calc(240vh * var(--pace)); }
+#feast .b-table { height: calc(100vh * var(--pace)); } #feast .b-menu { height: calc(80vh * var(--pace)); } #feast .b-last { height: calc(60vh * var(--pace)); }
 #feast .say { --w: 60vw; --c: #3b2b22; --mark: #ef3067; }
-#feast .page, #feast .receipt { width: 26vw; margin: 0; text-align: center; }
-#feast .page .small { font-size: 1.2vw; opacity: .9; }
-#feast .page .eyebrow { justify-content: center; font-size: 1.15vw; letter-spacing: .18em; margin: 0 0 1.6vw; }
-#feast .page .word { font: 700 5.2vw/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
-#feast .page .head { font: 700 3.1vw/1.02 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
-#feast .page .lead { font: 500 1.75vw/1.22 var(--display); text-transform: uppercase; margin: 1.8vw 0 0; max-width: none; }
-#feast .page .note { font: 400 1.45vw/1.35 var(--text, 'Manrope'), sans-serif; margin: 1.6vw 0 0; text-transform: none; }
-#feast .receipt .eyebrow { justify-content: center; font-size: 1.05vw; letter-spacing: .1em; margin: 0 0 1.4vw; text-transform: uppercase; }
-#feast .receipt .line { display: flex; justify-content: space-between; gap: 1vw; font: 500 1.5vw/1.5 var(--display); text-transform: uppercase; margin: 0; border-bottom: .12vw dotted #8a7a6e; }
-#feast .receipt .line b { color: var(--mark); --c: #ef3067; }
-#feast .receipt .total { margin-top: 1vw; font-weight: 700; border: 0; }
-#feast .receipt .small { font: 400 1vw/1.3 var(--text, 'Manrope'), sans-serif; margin: 1.2vw 0 0; }
-#feast .fin { width: 22vw; text-align: center; font: 700 3vw/1 var(--display); text-transform: uppercase; margin: 0; }
+/* the words are laid out in their own unit: on a phone they are laid out large, so that they paint sharp */
+#feast { --u: 1vw; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { #feast { --u: 3vw; } }
+#feast .page { width: calc(26 * var(--u)); margin: 0; text-align: center; }
+#feast .receipt { width: calc(19 * var(--u)); margin: 0; text-align: center; }
+#feast .page .small { font-size: calc(1.6 * var(--u)); }
+#feast .page .eyebrow { justify-content: center; font-size: calc(1.15 * var(--u)); letter-spacing: .18em; margin: 0 0 calc(1.6 * var(--u)); }
+#feast .page .word { font: 700 calc(5.2 * var(--u))/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+#feast .page .head { font: 700 calc(3.1 * var(--u))/1.02 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+#feast .page .lead { font: 500 calc(1.75 * var(--u))/1.22 var(--display); text-transform: uppercase; margin: calc(1.8 * var(--u)) 0 0; max-width: none; }
+#feast .page .note { font: 500 calc(1.9 * var(--u))/1.3 var(--text, 'Manrope'), sans-serif; margin: calc(1.4 * var(--u)) 0 0; text-transform: none; }
+#feast .receipt .eyebrow { justify-content: center; font-size: calc(1.05 * var(--u)); letter-spacing: .1em; margin: 0 0 calc(1.4 * var(--u)); text-transform: uppercase; }
+#feast .receipt .line { display: flex; justify-content: space-between; gap: calc(1 * var(--u)); font: 500 calc(1.5 * var(--u))/1.5 var(--display); text-transform: uppercase; margin: 0; }
+#feast .receipt .line b, #feast .bill .line b { --c: #ef3067; }
+#feast .receipt .total { margin-top: calc(1 * var(--u)); font-weight: 700; border: 0; }
+#feast .receipt .small { font: 400 calc(1 * var(--u))/1.3 var(--text, 'Manrope'), sans-serif; margin: calc(1.2 * var(--u)) 0 0; }
+#feast .receipt .chef { margin: calc(1.6 * var(--u)) 0 0; }
+#feast .bill { width: calc(18 * var(--u)); text-align: center; }
+#feast .bill .line { justify-content: center; gap: calc(1.2 * var(--u)); font-size: calc(2.2 * var(--u)); }
+#feast .fin { text-align: center; font: 700 calc(2.4 * var(--u))/1.05 var(--display); text-transform: uppercase; margin: calc(1.2 * var(--u)) 0 0; }
 /* ride-stills:begin (written by control-room/tools/ride_words.js; do not edit by hand) */
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
@@ -342,3 +349,41 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .is-stills:lang(en) #ride .s-end .fin { left: 12.92vw; top: 55.65vh; transform: translate(-50%, -50%) scale(0.2715); }
 }
 /* ride-stills:end */
+/* feast-stills:begin (written by control-room/tools/feast_words.js; do not edit by hand) */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .is-stills #feast .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #feast .page, .is-stills #feast .receipt, .is-stills #feast .bill { position: absolute; margin: 0; }
+  .is-stills #feast .s-word .page { left: 61.85vw; top: 19.4vh; transform: translate(-50%, -50%) scale(0.5735); }
+  .is-stills:lang(en) #feast .s-word .page { left: 61.85vw; top: 19.4vh; transform: translate(-50%, -50%) scale(0.5735); }
+  .is-stills #feast .s-one .page { left: 45.54vw; top: 29.84vh; transform: translate(-50%, -50%) scale(0.379); }
+  .is-stills:lang(en) #feast .s-one .page { left: 45.54vw; top: 29.84vh; transform: translate(-50%, -50%) scale(0.379); }
+  .is-stills #feast .s-two .page { left: 59.17vw; top: 29.64vh; transform: translate(-50%, -50%) scale(0.507); }
+  .is-stills:lang(en) #feast .s-two .page { left: 59.17vw; top: 29.64vh; transform: translate(-50%, -50%) scale(0.507); }
+  .is-stills #feast .s-three .page { left: 45.52vw; top: 28.01vh; transform: translate(-50%, -50%) scale(0.3493); }
+  .is-stills:lang(en) #feast .s-three .page { left: 45.52vw; top: 28.01vh; transform: translate(-50%, -50%) scale(0.3493); }
+  .is-stills #feast .s-four .page { left: 59.1vw; top: 29.67vh; transform: translate(-50%, -50%) scale(0.3543); }
+  .is-stills:lang(en) #feast .s-four .page { left: 59.1vw; top: 29.67vh; transform: translate(-50%, -50%) scale(0.3543); }
+  .is-stills #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(34.31vw, 33.68vh) matrix3d(0.78218, -0.160939, 0, -0.000008, 0.4537, 0.803099, 0, -0.000276, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(34.48vw, 34.2vh) matrix3d(0.78347, -0.161159, 0, -0.000008, 0.543963, 0.962874, 0, -0.000331, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(52.13vw, 38.08vh) matrix3d(0.742028, 0.160295, 0, -0.000188, -0.242515, 0.823851, 0, -0.000109, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(52.02vw, 38.73vh) matrix3d(0.742282, 0.161533, 0, -0.000188, -0.30091, 1.022225, 0, -0.000136, 0, 0, 1, 0, 0, 0, 0, 1); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .is-stills #feast .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #feast .page, .is-stills #feast .receipt, .is-stills #feast .bill { position: absolute; margin: 0; }
+  .is-stills #feast .s-word .page { left: 49.98vw; top: 28.17vh; transform: translate(-50%, -50%) scale(0.8087); }
+  .is-stills:lang(en) #feast .s-word .page { left: 49.98vw; top: 28.17vh; transform: translate(-50%, -50%) scale(0.8087); }
+  .is-stills #feast .s-one .page { left: 48.97vw; top: 38.14vh; transform: translate(-50%, -50%) scale(0.5267); }
+  .is-stills:lang(en) #feast .s-one .page { left: 48.97vw; top: 38.14vh; transform: translate(-50%, -50%) scale(0.5267); }
+  .is-stills #feast .s-two .page { left: 49.13vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.6923); }
+  .is-stills:lang(en) #feast .s-two .page { left: 49.13vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.6923); }
+  .is-stills #feast .s-three .page { left: 49.53vw; top: 36.43vh; transform: translate(-50%, -50%) scale(0.4879); }
+  .is-stills:lang(en) #feast .s-three .page { left: 49.53vw; top: 36.43vh; transform: translate(-50%, -50%) scale(0.4879); }
+  .is-stills #feast .s-four .page { left: 49.25vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.4937); }
+  .is-stills:lang(en) #feast .s-four .page { left: 49.25vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.4937); }
+  .is-stills #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(38.86vw, 61.34vh) matrix3d(0.474078, -0.097506, 0, -0.000011, 0.276659, 0.487464, 0, -0.000357, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(39.25vw, 61.65vh) matrix3d(0.475017, -0.097667, 0, -0.000011, 0.328088, 0.57808, 0, -0.000423, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(48.55vw, 57.98vh) matrix3d(0.421452, 0.091711, 0, -0.000234, -0.136373, 0.465457, 0, -0.000136, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(48.33vw, 58.33vh) matrix3d(0.421612, 0.092482, 0, -0.000235, -0.165462, 0.564743, 0, -0.000165, 0, 0, 1, 0, 0, 0, 0, 1); }
+}
+/* feast-stills:end */

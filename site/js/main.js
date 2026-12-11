@@ -1,7 +1,7 @@
 // Ties the page to the stage: reads where the visitor has scrolled, works out which
 // scene is on, how far through it, and how far a melt between two scenes has gone.
 // One smoothed scroll value drives everything that is seen: the paintings, the camera and the texts.
-import { SCENES } from './scenes.js?v=18';
+import { SCENES } from './scenes.js?v=22';
 import Lenis from '../vendor/lenis.mjs';
 
 const root = document.documentElement;
@@ -48,12 +48,14 @@ function measure() {
   const says = [...document.querySelectorAll('.beat .say')].map((el) => {
     const beat = el.parentElement, sceneEl = el.closest('[data-scene]');
     const stick = parseFloat(getComputedStyle(el).top) || 0;
-    return { el, scene: sceneEl ? sceneEl.dataset.scene : null, t0: top(beat) - stick, travel: Math.max(1, beat.offsetHeight - el.offsetHeight), last: beat.classList.contains('b-last'), o: -1 };
+    // a beat may name its own resting place, in the page's designed screens (when the picture, not the words, decides it)
+    const own = beat.dataset.rest ? (+beat.dataset.rest / 100) * vh * k : null;
+    return { el, scene: sceneEl ? sceneEl.dataset.scene : null, t0: top(beat) - stick, travel: Math.max(1, beat.offsetHeight - el.offsetHeight), last: beat.classList.contains('b-last'), own, o: -1 };
   });
   // resting points: where each text block is fully in (and the start and the very end of the page). When the visitor
   // stops scrolling, the page settles on one of them, never halfway through a crossing or a passage.
   const end = document.documentElement.scrollHeight - vh;
-  const rest = [0, ...says.map((q) => q.t0 + q.travel * (q.last ? 0.55 : 0.42)), end]
+  const rest = [0, ...says.map((q) => q.own ?? q.t0 + q.travel * (q.last ? 0.55 : 0.42)), end]
     .filter((v) => v >= 0 && v <= end).sort((a, b) => a - b)
     .filter((v, i, a) => i === 0 || v - a[i - 1] > vh * 0.12);
   map = { scenes, melts, says, rest };
@@ -85,7 +87,9 @@ function texts(y) {
     const dy = reduce ? 0 : (1 - enter) * 0.03 * vh;
     const i = (count[q.scene] = (count[q.scene] ?? -1) + 1);
     if (stage && q.scene) { const s = stage.scenes.get(q.scene); s && s.textState(i, o, dy); }
-    const r = Math.round(o * 200) / 200;
+    // without the stage (the still pictures), a chapter's last words leave as the passage to the next chapter begins
+    const ol = !stage && q.last ? o * (1 - smooth(1, 1.5, t)) : o;
+    const r = Math.round(ol * 200) / 200;
     if (r === q.o) continue;
     q.o = r;
     q.el.style.opacity = r;
@@ -190,7 +194,7 @@ function runStills() {
 // ---------- the live stage ----------
 async function runStage() {
   let Stage;
-  try { ({ Stage } = await import('./stage.js?v=18')); } catch (e) { return runStills(); }
+  try { ({ Stage } = await import('./stage.js?v=22')); } catch (e) { return runStills(); }
   try {
     stage = new Stage(canvas, SCENES, { maxDpr: 1.5, maxTex: coarse ? 1600 : 2048, mode: narrow() ? 'narrow' : 'wide' });
   } catch (e) { stage = null; return runStills(); }

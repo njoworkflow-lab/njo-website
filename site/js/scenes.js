@@ -550,53 +550,69 @@ export const SCENES = [
     };
   })(),
 
-  // CHAPTER VIII · FORMATS AND THE FREE DEMONSTRATION (the owner's idea): a joyful seaside world of the early 1950s,
-  // in the manner of a magazine gouache. We sail into its marina past the three formats, three ships, each with its
-  // words on a flag pick; then the world is pulled back and turns out to be a dessert served on a silver tray: the
-  // menu says "don't take our word for it", and the bill costs nothing.
+  // CHAPTER VIII · FORMATS AND THE FREE DEMONSTRATION (the owner's idea): a sea of jelly with whipped-cream waves under
+  // a Romantic sunset, painted as a marine oil of about 1855. We sail it past the formats, ships made of food (a canapé,
+  // a melon yacht, a cake liner) and the tasting, a pink spoon gondola, each with its words on a dessert pick; then the
+  // world is pulled back and turns out to be a dessert on a silver tray at a Victorian table: the tasting menu, the bill: 0.
   (() => {
-    const Z0 = 8.5, LEG = 30, EYE = 1.7;
-    // the flags (words) and the ships beside them: side, metres aside, the picture, its height in metres, how deep its foot sinks
+    const Z0 = 8.5, LEG = 28, EYE = 1.7, FX = 3.4;
     const STOPS = [
-      { side: 1, flag: 9.5 },
-      { side: -1, flag: 7, ship: { src: 'sail', x: -8.5, ahead: 5, h: 6, sink: 0.11 } },
-      { side: 1, flag: 7, ship: { src: 'yacht', x: 11, ahead: 7, h: 7.5, sink: 0.11 } },
-      { side: -1, flag: 7.5, ship: { src: 'liner', x: -23, ahead: 16, h: 24, sink: 0.2 } },
+      { side: 1, flag: 6.2 },
+      { side: -1, flag: 5.4, ship: { src: 'sail', x: -7.6, ahead: 4, h: 5 } },
+      { side: 1, flag: 5.4, ship: { src: 'yacht', x: 9.5, ahead: 6, h: 6.5 } },
+      { side: -1, flag: 5.6, ship: { src: 'liner', x: -19, ahead: 13, h: 15 } },
+      { side: 1, flag: 5.4, ship: { src: 'spoon', x: 8, ahead: 5, h: 3.6 } },
     ];
-    const FX = 3.4;                                       // the flags stand this far from the middle of the way
-    const LEAVE = [7400, 7520, 7650, 7790], ARRIVE = [7470, 7600, 7730, 7850];
+    const LEAVE = [7400, 7520, 7650, 7780, 7900], ARRIVE = [7460, 7590, 7720, 7850, 7960];
     const ride = [[J(7000), -1.5]];
-    LEAVE.forEach((y, i) => { ride.push([J(y), LEG * i + 0.5, 'linear'], [J(ARRIVE[i]), i < 3 ? LEG * (i + 1) - 1 : LEG * 3 + 12, 'inOut']); });
-    ride.push([J(8160), LEG * 3 + 13, 'linear']);
+    LEAVE.forEach((y, i) => { ride.push([J(y), LEG * i + 0.5, 'linear'], [J(ARRIVE[i]), i < 4 ? LEG * (i + 1) - 1 : LEG * 4 + 10, 'inOut']); });
+    ride.push([J(8170), LEG * 4 + 11, 'linear']);
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const walk = (r, mode) => {
       const n = mode === 'narrow', off = n ? 1.5 : 0;
       let tx = 0;
-      STOPS.forEach((st, i) => { const d = Z0 + LEG * i - r - off; tx += st.side * (n ? (FX + 0.8) / Math.max(d, 4) : 0.3) * sm(24, 13, d) * sm(1.2, 6, d); });
-      // after the last flag the view settles straight ahead, aimed as on a wide screen, ready for the tray
-      const end = sm(LEG * 3 + 2, LEG * 3 + 9, r);
-      return { tan: n ? 0.5 : T, tx, ty: n ? 0.12 + (0.0687 - 0.12) * end : 0.05, z: -off };
+      // on a phone the view leans onto the words of the flag beside it: the cloth hangs to the right of its pole,
+      // so the aim is the pole plus a little, on either side of the course
+      STOPS.forEach((st, i) => { const d = Z0 + LEG * i - r - off; tx += (n ? (st.side * FX + 0.3) / Math.max(d, 4) : st.side * 0.3) * sm(22, 12, d) * sm(1.2, 6, d); });
+      const end = sm(LEG * 4 + 2, LEG * 4 + 8, r);         // after the last pick the view settles straight ahead, ready for the tray
+      return { tan: n ? 0.5 : T, tx, ty: n ? 0.12 + (0.0687 - 0.12) * end : 0.05, z: -off * (1 - end) };
     };
     const layers = [];
-    // flags with their words, ships at their berths
     STOPS.forEach((st, i) => {
       const s = Z0 + LEG * i;
-      if (st.ship) { const sh = st.ship; layers.push({ id: 'ship' + i, src: A + 'feast-' + sh.src + '.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: s + sh.ahead, x: sh.x, h: sh.h, sink: sh.sink }, bob: 0.004, bobSpeed: 0.9 + i * 0.2 }); }
-      layers.push({ id: 'flag' + i, src: A + 'feast-flag.webp', depth: 10, fit: 'sprite', alpha: true, run: { s, x: st.side * FX, h: st.flag, sink: 0.05 },
-        warp: [{ wave: true, box: [0.14, 0.0, 1.0, 0.42], amp: 0.006, freq: 9, speed: 2.2, feather: 0.05 }] });
+      // each flag is pushed before its ship: the list is reversed below, so the flag is drawn over the ship behind it
+      layers.push({ id: 'flag' + i, src: A + 'feast-flag.webp', depth: 10, fit: 'sprite', alpha: true, run: { s, x: st.side * FX, h: st.flag, sink: 0.12 },
+        warp: [{ wave: true, box: [0.29, 0.08, 1.0, 0.41], amp: 0.005, freq: 10, speed: 2.1, feather: 0.04 }] });
+      if (st.ship) { const sh = st.ship; layers.push({ id: 'ship' + i, src: A + 'feast-' + sh.src + '.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: s + sh.ahead, x: sh.x, h: sh.h, sink: 0.1 }, bob: 0.006, bobSpeed: 0.8 + i * 0.17, float: { rot: 0.012, speed: 0.6 + i * 0.1 } }); }
     });
-    const flagText = (i, el) => ({ kind: 'type', block: true, el, attach: { to: 'flag' + i, u: 0.52, v: 0.205, wide: 0.62, narrowWide: 0.62 }, size: 0.2, opacity: 0.94 });
-    // the reveal: the whole table, pulled back from the tray; then the menu, then the bill
-    const R0 = 7850, R1 = 7930;
+    const flagText = (i, el) => ({ kind: 'type', block: true, el, attach: { to: 'flag' + i, u: 0.565, v: 0.245, wide: 0.5, narrowWide: 0.62 }, size: 0.2, narrowSize: 0.26, opacity: 0.94 });
+    // the reveal: pulled back from the tray to the whole table; then the menu, then the bill
+    const R0 = 7930, R1 = 8000, C = 0.137;                // C: the view's own slight upward aim, made good
     const S = (v) => keys(J, v);
     const reveal = { id: 'reveal', src: A + 'feast-reveal.webp', depth: 1.2, fit: 'sprite', alpha: true,
-      size: S([[R0, 2.5], [R1, 1, 'out'], [7965, 1], [8005, 1.7], [8045, 1.7], [8085, 2.4], [8160, 2.45, 'linear']]),
-      x: S([[R0, 0.265], [R1, 0, 'out'], [7965, 0], [8005, 0.986], [8045, 0.986], [8085, -2.064], [8160, -2.09, 'linear']]),
-      y: S([[R0, 0.3 + 0.137], [R1, 0.137, 'out'], [7965, 0.137], [8005, -0.867 + 0.137], [8045, -0.867 + 0.137], [8085, 1.114 + 0.137], [8160, 1.13 + 0.137, 'linear']]),
-      opacity: S([[R0, 0], [R0 + 22, 1]]) };
+      // the picture always covers the whole view: it is never moved further than its own edge allows
+      size: S([[R0, 3.4], [R1, 1, 'inOut'], [8020, 1], [8055, 2.6], [8090, 2.6], [8125, 2.7], [8170, 2.75, 'linear']]),
+      x: S([[R0, -0.07], [R1, 0, 'inOut'], [8020, 0], [8055, 1.56], [8090, 1.56], [8125, -1.66], [8170, -1.71, 'linear']]),
+      y: S([[R0, -0.1 + C], [R1, C, 'inOut'], [8020, C], [8055, 1.25], [8090, 1.25], [8125, 1.05], [8170, 1.07, 'linear']]),
+      // on a phone the view is the middle of the wide view: the menu, then the bill, are each brought to its middle
+      phone: {
+        size: S([[R0, 3.4], [R1, 1, 'inOut'], [8020, 1], [8055, 1.3], [8090, 1.3], [8125, 1.3], [8170, 1.34, 'linear']]),
+        x: S([[R0, -0.07], [R1, 0, 'inOut'], [8020, 0], [8055, 0.86], [8090, 0.86], [8125, -0.84], [8170, -0.868, 'linear']]),
+        y: S([[R0, -0.1 + C], [R1, C, 'inOut'], [8020, C], [8055, 0.3], [8090, 0.3], [8125, 0.3], [8170, 0.34, 'linear']]),
+      },
+      opacity: S([[R0, 0], [R0 + 10, 1]]),
+      // the jelly sea on the tray ripples (and rocks the boats on it); the rose nods in its vase
+      warp: [{ wave: true, box: [0.27, 0.32, 0.75, 0.66], amp: 0.0028, freq: 12, speed: 1.3, feather: 0.06 },
+        { swing: [0.875, 0.29], box: [0.81, 0.11, 0.935, 0.295], angle: 0.025, speed: 0.7, feather: 0.02 }] };
+    // the candles flicker, the sun outside the window glows; each light comes in with the table
+    const lit = (u, v, size, color, flicker, o) => ({ kind: 'glow', attach: { to: 'reveal', u, v }, size, color, flicker, opacity: S([[R0, 0], [R0 + 10, o]]) });
+    const lights = [lit(0.12, 0.072, 0.045, 0xffc06a, 0.45, 0.85), lit(0.152, 0.048, 0.045, 0xffc06a, 0.5, 0.85), lit(0.205, 0.028, 0.045, 0xffc06a, 0.4, 0.85),
+      lit(0.254, 0.048, 0.045, 0xffc06a, 0.55, 0.85), lit(0.19, 0.1, 0.3, 0xffb45a, 0.25, 0.35), lit(0.705, 0.115, 0.16, 0xffd9a0, 0.06, 0.5)];
     return {
       id: 'feast',
       frame: 'design',
+      // the no-motion version: the title, the four boats, the whole table, the menu, the bill
+      stills: [[-1, 'feast-1'], [J(7430), 'feast-2'], [J(7560), 'feast-3'], [J(7690), 'feast-4'], [J(7815), 'feast-5'], [J(7945), 'feast-6'], [J(8030), 'feast-7'], [J(8110), 'feast-8']],
       textAlpha: 0.95,
       room: { horizon: 0, base: -EYE / (T * 10), depth: 10 },
       ext: { side: 1.66, top: 2.4, bottom: 3 },
@@ -604,14 +620,26 @@ export const SCENES = [
       ride,
       walk,
       layers: [
-        { id: 'world', src: A + 'feast-world.webp', depth: 10, fit: 'sprite', size: 1.3, x: 0, y: 2 * (0.815 - 0.5) * 1.3, scale: S([[7000, 1], [7850, 1.12, 'linear']]) },
-        { id: 'sea', kind: 'ground', src: A + 'feast-sea.webp', tile: 9, haze: 0x8fd3cf, fog: [20, 260] },
+        { id: 'world', src: A + 'feast-world.webp', depth: 10, fit: 'sprite', size: 1.3, x: 0, y: 2 * (0.745 - 0.5) * 1.3, scale: S([[7000, 1], [7930, 1.1, 'linear']]) },
+        { id: 'sea', kind: 'ground', src: A + 'feast-sea.webp', tile: 8, haze: 0x6fbfae, fog: [20, 220] },
+        // the low sun breathes its rays over the sea; gulls cross the sky now and then
+        { kind: 'rays', attach: { to: 'world', u: 0.135, v: 0.66 }, size: 1.4, color: 0xffb26a, opacity: 0.45 },
+        { kind: 'glow', attach: { to: 'world', u: 0.135, v: 0.66 }, size: 0.42, color: 0xffd9a0, flicker: 0.06, opacity: 0.55 },
+        { src: A + 'opening-gulls.webp', depth: 8.8, fit: 'sprite', alpha: true, size: 0.11, y: 0.62, shade: 0.9, drift: { speed: 0.04, phase: 0.3, span: 3.2 },
+          float: { y: 0.012, rot: 0.02, speed: 0.7 } },
+        { src: A + 'opening-gulls.webp', depth: 13, fit: 'sprite', alpha: true, size: 0.05, shade: 0.75, y: 0.7, drift: { speed: -0.026, phase: 1.7, span: 2.6 },
+          float: { y: 0.006, speed: 0.6 } },
         ...layers.reverse(),
-        flagText(0, '#feast .s-word .page'), flagText(1, '#feast .s-one .page'), flagText(2, '#feast .s-two .page'), flagText(3, '#feast .s-three .page'),
+        flagText(0, '#feast .s-word .page'), flagText(1, '#feast .s-one .page'), flagText(2, '#feast .s-two .page'),
+        flagText(3, '#feast .s-three .page'), flagText(4, '#feast .s-four .page'),
         reveal,
-        { kind: 'type', block: true, el: '#feast .s-four .page', attach: { to: 'reveal', u: 0.21, v: 0.245, wide: 0.12 }, size: 0.28, opacity: S([[7985, 0], [8000, 0.95], [8050, 0.95], [8065, 0]]) },
-        { kind: 'type', block: true, el: '#feast .s-end .receipt', attach: { to: 'reveal', u: 0.928, v: 0.69, wide: 0.075 }, size: 0.15, opacity: S([[8075, 0], [8092, 0.95]]) },
-        { kind: 'type', block: true, el: '#feast .s-end .fin', attach: { to: 'reveal', u: 0.928, v: 0.8, wide: 0.07 }, size: 0.05, opacity: S([[8095, 0], [8115, 0.95]]) },
+        ...lights,
+        { kind: 'type', block: true, el: '#feast .s-menu .receipt', attach: { to: 'reveal', u: 0.19, v: 0.69, wide: 0.075, narrowWide: 0.16,
+          // printed on the menu's right page: its corners in the picture (spine top, outer top, outer foot, spine foot)
+          page: { quad: [[0.109, 0.5984], [0.1953, 0.5666], [0.2946, 0.8241], [0.1888, 0.8617]], ratio: 1.45, across: 0.76, at: 0.45 } }, size: 0.19, narrowSize: 0.36, opacity: S([[8040, 0], [8058, 0.95], [8095, 0.95], [8110, 0]]) },
+        { kind: 'type', block: true, el: '#feast .s-end .bill', attach: { to: 'reveal', u: 0.845, v: 0.665, wide: 0.105,
+          // printed on the front face of the tent card, above the pink card that leans on it
+          page: { quad: [[0.7936, 0.5897], [0.9059, 0.6302], [0.8864, 0.7731], [0.7718, 0.7141]], ratio: 0.62, across: 0.8, at: 0.36, tall: 0.56 } }, size: 0.14, opacity: S([[8115, 0], [8132, 0.95]]) },
       ],
     };
   })(),

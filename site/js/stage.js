@@ -429,6 +429,34 @@ function letteringCanvas(el, px, l = {}) {
 }
 
 /** A whole text block of the page drawn into a picture, word by word, exactly where the page has laid each word out. */
+/** The projective map that takes the unit square (s across, t down) to the four corners q (top left, top right,
+ *  bottom right, bottom left), as a function. */
+function homography(q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+  return (s, t) => { const w = g * s + h * t + 1; return [(a * s + b * t + x0) / w, (d * s + e * t + y0) / w]; };
+}
+
+/** A block of words laid on a page of its picture. page: { quad: the page's corners in the picture (0-1, top left,
+ *  top right, bottom right, bottom left), ratio: the page's true length over its width, across: the share of the
+ *  width the words may take, at: the words' middle down the page (0-1) }. The sheet's corners are worked out in the
+ *  page's own flat measure, then carried through the page's perspective. */
+function pageSheet(mesh, page, ia) {
+  const H = homography(page.quad), R = page.ratio ?? 1.45;
+  let sw = page.across ?? 0.78, th = sw / (ia * R);
+  const tmax = page.tall ?? 0.7; if (th > tmax) { sw *= tmax / th; th = tmax; }
+  const s0 = (page.s ?? 0.5) - sw / 2, t0 = (page.at ?? 0.42) - th / 2, n = 16;
+  const geo = new THREE.PlaneGeometry(1, 1, n, n), pa = geo.attributes.position;
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
+    const [u, v] = H(s0 + (sw * i) / n, t0 + (th * j) / n);
+    pa.setXYZ(j * (n + 1) + i, u - 0.5, 0.5 - v, 0);
+  }
+  pa.needsUpdate = true;
+  mesh.geometry.dispose(); mesh.geometry = geo;
+}
+
 function blockCanvas(say, dpr) {
   const own = say.getBoundingClientRect();
   // a line may be placed away from its block (a caption at the foot of the screen): the picture covers all of it
@@ -485,7 +513,13 @@ function blockCanvas(say, dpr) {
     const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), er = e.getBoundingClientRect();
     if (!er.width) continue;
     g.fillStyle = cs.getPropertyValue('--mark').trim() || '#EF3067';
-    g.fillRect(er.left, er.top + (er.height - fs * 0.8) / 2, fs * 0.8, fs * 0.8);
+    // a centred line: the square stands just before its words, not at the edge of the line's box
+    let x = er.left;
+    if (cs.justifyContent === 'center') {
+      const tn = [...e.childNodes].find((n) => n.nodeType === 3 && n.data.trim());
+      if (tn) { const rg = document.createRange(); rg.selectNodeContents(tn); const rr = rg.getClientRects()[0]; if (rr) x = rr.left - (parseFloat(cs.columnGap) || fs * 0.9) - fs * 0.8; }
+    }
+    g.fillRect(x, er.top + (er.height - fs * 0.8) / 2, fs * 0.8, fs * 0.8);
     any = true;
   }
   return { canvas: c, pad, rect: sr, any };
@@ -884,6 +918,8 @@ class PaintedScene {
       const ud = mesh.userData, l = ud.def, lp = ud.over;
       // a value of the layer at this moment; in an upright window it moves towards the layer's upright value
       const tv = (key, dflt) => {
+        // a chapter framed by design has no gradual upright placing; a layer may still name its own values for phones
+        if (design && l.phone && this.mode === 'narrow' && l.phone[key] != null) return track(l.phone[key], pc);
         const v = track(l[key] ?? dflt, pc);
         return n > 0 && lp && lp[key] != null ? mix(v, track(lp[key], pc), n) : v;
       };
@@ -938,6 +974,7 @@ class PaintedScene {
         // a detail fixed to a point of another picture: a flame on a lantern, an eyelid on an eye
         const pw = parent.userData.w, ph = parent.userData.h, pr = parent.rotation.z;
         const ox = (l.attach.u - 0.5) * pw, oy = (0.5 - l.attach.v) * ph;
+        if (l.attach.page) ud.pageAt = { pw, ph, pr, px: parent.position.x, py: parent.position.y };
         x = parent.position.x + ox * Math.cos(pr) - oy * Math.sin(pr);
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
         h = ph * ((this.mode === 'narrow' && l.narrowSize) || (l.size ?? 0.1)) * tv('scale', 1);
@@ -1010,6 +1047,12 @@ class PaintedScene {
       const lift = l.foot != null ? (h - (viewH * tv('size', 0.5))) * 0.5 : 0;
       mesh.position.set(x, y + lift, -depth);
       mesh.rotation.z = rot;
+      if (ud.pageAt) {
+        // words printed on a page of the picture: the sheet is bent through the page's own perspective
+        const g = ud.pageAt;
+        if (ud.pageIa !== ia) { ud.pageIa = ia; pageSheet(mesh, l.attach.page, ia); }
+        mesh.scale.set(g.pw, g.ph, 1); mesh.position.set(g.px, g.py, -depth); mesh.rotation.z = g.pr;
+      }
 
       const op = tv('opacity', 1) * (ud.timeOp ?? 1) * (ud.fog ?? 1) * (ud.riseOp ?? 1);
       if (ud.shadow) {

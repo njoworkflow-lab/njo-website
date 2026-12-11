@@ -9,7 +9,7 @@
 <meta name="claude:search" content="A proof scene for a company website: painted scenes that move in depth as you scroll, joined by a light burst that melts one painting into engraved lines and into the next. The visitor travels from a sunset sea where a fish captain rows a small boat under a pink balloon, into a hall with three marble statues for business, creative and technology, and on into a candle-lit study at night where a researcher, two chess-playing merchants and an old astronomer are at work. Giant condensed capital lettering is painted inside the pictures, behind the figures. Old-master oil painting look with one loud pink, in Russian and English. A scroll story, parallax landing page, animated chapter page.">
 <link rel="preload" href="fonts/oswald-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/site.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=22">
 </head>
 <body>
 <a class="skip" href="#approach" data-en="Skip to the text">К тексту</a>
@@ -312,7 +312,7 @@
   <div class="melt" data-from="ride" data-to="feast" data-center="0.62,0.3" data-anchor="st6,0.5,0.16" aria-hidden="true"></div>
 
   <section class="scene chapter" id="feast" data-scene="feast" data-label="VIII · Форматы" data-label-en="VIII · Formats">
-    <div class="beat b-word">
+    <div class="beat b-word" data-rest="7380">
       <div class="say s-word">
         <div class="page">
           <p class="eyebrow" data-en="Chapter VIII · menu">Глава VIII · меню</p>
@@ -321,7 +321,7 @@
         </div>
       </div>
     </div>
-    <div class="beat b-visit">
+    <div class="beat b-visit" data-rest="7490">
       <div class="say s-one">
         <div class="page">
           <p class="eyebrow" data-en="First course">Первое блюдо</p>
@@ -331,7 +331,7 @@
         </div>
       </div>
     </div>
-    <div class="beat b-visit">
+    <div class="beat b-visit" data-rest="7620">
       <div class="say s-two">
         <div class="page">
           <p class="eyebrow" data-en="Main course">Основное блюдо</p>
@@ -340,7 +340,7 @@
         </div>
       </div>
     </div>
-    <div class="beat b-visit">
+    <div class="beat b-visit" data-rest="7750">
       <div class="say s-three">
         <div class="page">
           <p class="eyebrow" data-en="Chef's signature">Фирменное блюдо</p>
@@ -350,31 +350,42 @@
         </div>
       </div>
     </div>
-    <div class="beat b-visit">
+    <div class="beat b-visit" data-rest="7875">
       <div class="say s-four">
         <div class="page">
           <p class="eyebrow" data-en="Tasting">Дегустация</p>
           <p class="head" data-en="Don't take our word for it">Не&nbsp;верьте нам на&nbsp;слово</p>
-          <p class="note" data-en="After getting to know your business, the NJO team prepares a free, personal demonstration of its approach. You see how we think and work with your product before any contract.">После знакомства с&nbsp;бизнесом команда NJO готовит бесплатную персональную демонстрацию подхода. Вы&nbsp;увидите, как мы мыслим и&nbsp;работаем с&nbsp;вашим продуктом,&nbsp;— ещё до&nbsp;договора.</p>
+          <p class="note" data-en="A free, personal demonstration of our approach on your product, after we get to know your business and before any contract.">Бесплатная персональная демонстрация подхода на&nbsp;вашем продукте&nbsp;— после знакомства с&nbsp;бизнесом и&nbsp;ещё до&nbsp;договора.</p>
         </div>
       </div>
     </div>
-    <div class="beat b-last">
-      <div class="say s-end">
+    <!-- the whole table, then the menu, then the bill: each is a place the scroll can rest on -->
+    <div class="beat b-table" data-rest="8010">
+      <div class="say s-table"></div>
+    </div>
+    <div class="beat b-menu" data-rest="8072">
+      <div class="say s-menu">
         <div class="receipt">
-          <p class="eyebrow" data-en="Chef recommends: try before the contract">Шеф рекомендует: попробовать до&nbsp;договора</p>
+          <p class="eyebrow" data-en="Tasting menu">Меню дегустации</p>
           <p class="line"><span data-en="Strategy draft">Драфт стратегии</span> <b>0&nbsp;₽</b></p>
           <p class="line"><span data-en="Media production demo">Демо медиапродакшна</span> <b>0&nbsp;₽</b></p>
-          <p class="line total"><span data-en="Total">Итого</span> <b>0&nbsp;₽</b></p>
+          <p class="eyebrow chef" data-en="Chef recommends: try before the contract">Шеф рекомендует: попробовать до&nbsp;договора</p>
           <p class="small" data-en="The demo is prepared in an agreed scope, after a first talk about your task">Демо готовится в&nbsp;согласованном объёме по&nbsp;итогам предварительного обсуждения задачи</p>
         </div>
-        <h2 class="fin"><span data-en="To be">Продолжение</span> <span class="pk" data-en="continued">следует</span></h2>
+      </div>
+    </div>
+    <div class="beat b-last" data-rest="8150">
+      <div class="say s-end">
+        <div class="bill">
+          <p class="line total"><span data-en="Total">Итого</span> <b>0&nbsp;₽</b></p>
+          <h2 class="fin"><span data-en="To be">Продолжение</span> <span class="pk" data-en="continued">следует</span></h2>
+        </div>
       </div>
     </div>
   </section>
   <!-- room after the last chapter: the page's last screen can be scrolled through to its very end -->
   <div class="page-end" aria-hidden="true"></div>
 </main>
-<script type="module" src="js/main.js?v=18"></script>
+<script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>
