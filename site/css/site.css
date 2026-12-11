@@ -114,7 +114,34 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 #product .s-one { --top: 5vh; --left: 56vw; --w: 30vw; }
 #product .s-two { --top: 24vh; --left: 5vw; --w: 30vw; }
 #product .s-three { --top: 26vh; --left: 6vw; --w: 28vw; }
-#product .s-end { --top: 9vh; --left: 4vw; --w: 27vw; }
+#product .b-last { height: 70vh; }
+/* chapter IV: a poster. The words sit in its own gold plaques; these places serve the no-motion version */
+#brand .s-word { --top: 8vh; --left: 6vw; --w: 30vw; }
+#brand .s-word .lead { margin-top: 2vw; max-width: none; }
+#brand .head { line-height: 1.06; }
+#brand .s-one { --top: 16vh; --left: 68vw; --w: 20vw; }
+#brand .s-two { --top: 52vh; --left: 5vw; --w: 20vw; }
+#brand .s-three { --top: 58vh; --left: 5vw; --w: 20vw; }
+#brand .s-end { --top: 16vh; --left: 68vw; --w: 20vw; }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* on the stage the words are printed on the poster: the word in its title band, the lines in its plaques */
+  .is-live #brand .s-word .eyebrow { display: none; }
+  .is-live #brand .word { letter-spacing: .9em; }
+  .is-live #brand .s-word .lead { width: 20vw; font-size: 1.55vw; line-height: 1.2; }
+  .is-live #brand .b-visit { --head: 2.25vw; --gap: .8vw; }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* without motion the same words are set over the still pictures, in the same plaques */
+  .is-stills #brand .s-word { --top: 1.2vh; --left: 40vw; --w: 20vw; }
+  .is-stills #brand .s-word .eyebrow { display: none; }
+  .is-stills #brand .word { letter-spacing: .5em; }
+  .is-stills #brand .s-word .lead { position: absolute; top: 40vh; left: 38.5vw; width: 17vw; margin: 0; font-size: 1.45vw; line-height: 1.2; }
+  .is-stills #brand .b-visit { --head: 1.75vw; --gap: .7vw; }
+  .is-stills #brand .s-one { --top: 13vh; --left: 67vw; --w: 26vw; --head: 2.9vw; --gap: 1vw; }
+  .is-stills #brand .s-end { --top: 15vh; --left: 67.5vw; --w: 24vw; }
+  .is-stills #brand .s-two { --top: 88vh; --left: 2.4vw; --w: 16vw; }
+  .is-stills #brand .s-three { --top: 90vh; --left: 1.8vw; --w: 16vw; }
+}
 
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   /* sizes follow the width of the screen, but never grow past what its height can hold */
@@ -122,13 +149,16 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .bar { gap: 14px; padding: 12px 16px; font-size: 12px; }
   .bar .marker { display: none; }
   .bar .logo img { width: 34px; }
-  .scene .say, #approach .say, #strategy .say, #product .say { --top: 11vh; --left: 20px; --w: min(100vw - 40px, 46vh); }
+  .scene .say, #approach .say, #strategy .say, #product .say, #brand .say { --top: 11vh; --left: 20px; --w: min(100vw - 40px, 46vh); }
   .scene .s-title { --top: 12vh; --left: max(7vw, 50vw - 26vh); --w: min(86vw, 52vh); }
   .scene .s-cap { --top: 12vh; }
   #approach .s-word .lead { position: static; width: auto; text-align: left; margin-top: 14px; }
   #strategy .s-word .lead, #product .s-word .lead { margin-top: 14px; max-width: none; }
   /* the closing words stand on the door's dark wood, clear of the balloon */
-  #product .s-end { --left: 24vw; --w: calc(76vw - 20px); }
+  #brand .s-word .lead { margin-top: 14px; }
+  /* chapter IV on a narrow screen: the poster hangs on a dark wall and the words stand on the wall, above it or below */
+  #brand .s-word { --w: 60vw; }
+  #brand .s-three { --top: 78vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
