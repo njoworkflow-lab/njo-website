@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### SCROLL ACCEPTED FOR NOW; CONTINUE THE CHAPTERS (11 Dec 2026, late)
+
+His words: "It's not perfect but it's acceptable for now. Let's continue our flow of chapters, and then we can judge all and fix later. But please do not get lost, and remember our rules and ideas, and let's try not to repeat, and be creative and joyful." So: next chapters now; a full review of everything at the end. New word: JOYFUL.
+
 ### CHAPTER VII REFUSED AS EXECUTED (11 Dec 2026, evening). Read before touching the ride.
 
 His words, with two of my test frames (one with the platform line cut "ЕЩЁ ЛУЧ…"): "No brother, it has a lot of mistakes and a lot of glitches everywhere, even from the old parts, and a lot of glitch and text positioning, and it's not good at all. The concept is nice but execution has a lot of mistakes. And the transition is wrong: we supposed to walk in depth like attached, not switching between images at all. And not drone or steam nothing. Something wrong bro. It's like uncompleted work."
