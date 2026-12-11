@@ -413,6 +413,15 @@ function blockCanvas(say, dpr) {
   // a line may be placed away from its block (a caption at the foot of the screen): the picture covers all of it
   let L = own.left, T = own.top, R = own.right, B = own.bottom;
   for (const e of say.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue; L = Math.min(L, r.left); T = Math.min(T, r.top); R = Math.max(R, r.right); B = Math.max(B, r.bottom); }
+  // and the words themselves, which may run past the box of their own line
+  {
+    const rg = document.createRange(), tw = document.createTreeWalker(say, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      if (!n.data.trim()) continue;
+      rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) { if (!r.width || !r.height) continue; L = Math.min(L, r.left); T = Math.min(T, r.top); R = Math.max(R, r.right); B = Math.max(B, r.bottom); }
+    }
+  }
   const sr = { left: L, top: T, width: R - L, height: B - T, rise: T - own.top };
   const pad = 30;
   const c = document.createElement('canvas');
