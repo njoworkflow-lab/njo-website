@@ -143,22 +143,22 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   .is-live #promo .s-word .eyebrow { display: none; }
   /* the painted words take their colour from --c: black on the pink bars and on the lead's bar */
-  .is-live #promo .s-word .lead { white-space: nowrap; width: max-content; --c: #1c0d06; }
+  .is-live #promo .s-word .lead { white-space: nowrap; width: max-content; }
   .is-live #promo .b-visit { --head: 2.3vw; --gap: .8vw; }
   .is-live #promo .b-visit .say { --w: 21vw; }
-  .is-live #promo .s-one { --head: 2vw; }
-  .is-live #promo .s-two, .is-live #promo .s-four, .is-stills #promo .s-two, .is-stills #promo .s-four { --c: #1c0d06; --mark: #1c0d06; }
+  .is-live #promo .s-one { --head: 1.9vw; }
+  .is-live #promo .s-four, .is-stills #promo .s-four { --c: #1c0d06; --mark: #1c0d06; }
   /* without motion the same words are set over the still pictures, on the same bars */
-  .is-stills #promo .s-word { --top: 2.6vh; --left: 5vw; --w: 30vw; }
+  .is-stills #promo .s-word { --top: 12vh; --left: 5vw; --w: 27vw; }
   .is-stills #promo .s-word .eyebrow { display: none; }
-  .is-stills #promo .s-word .lead { position: absolute; top: 13.4vh; left: 14.5vw; margin: 0; white-space: nowrap; font-size: 1.45vw; --c: #1c0d06; transform: rotate(-5.7deg); }
+  .is-stills #promo .s-word .lead { margin-top: .5vw; white-space: nowrap; font-size: 1.35vw; }
   .is-stills #promo .b-visit { --head: 2.1vw; --gap: .7vw; }
-  .is-stills #promo .s-one { --top: 7vh; --left: 67vw; --w: 21vw; }
+  .is-stills #promo .s-one { --top: 13vh; --left: 62.5vw; --w: 21vw; --head: 1.9vw; }
   /* an ordinary place in the scroll, so its timing matches its picture; the lines themselves are set lower, on the bar */
   .is-stills #promo .s-two { --top: 12vh; --left: 63vw; --w: 21vw; }
   .is-stills #promo .s-two p { position: relative; top: 68vh; }
-  .is-stills #promo .s-three { --top: 10vh; --left: 67vw; --w: 21vw; }
-  .is-stills #promo .s-four { --top: 17vh; --left: 64.5vw; --w: 21vw; }
+  .is-stills #promo .s-three { --top: 12vh; --left: 67vw; --w: 21vw; }
+  .is-stills #promo .s-four { --top: 19vh; --left: 64.5vw; --w: 21vw; }
   .is-stills #promo .s-end { --top: 40vh; --left: 63.5vw; --w: 22vw; }
 }
 /* the closing words on the card: both lines one size (the page's fitting would make a short English line huge) */
@@ -214,6 +214,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   #promo .say { --c: #1c0d06; }
   #promo .s-word { --w: 86vw; }
   #promo .b-visit { --head: min(6.2vw, 3.5vh); }
+  #promo .s-end { --w: 70vw; }
   /* chapter V without motion on a narrow screen: the card fills the width, the line stands in its middle */
   #film .fin .fit { font-size: 14vw !important; }
   .is-stills #film .say { --left: 10vw; --w: 80vw; }

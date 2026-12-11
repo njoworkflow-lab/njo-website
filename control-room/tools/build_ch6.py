@@ -56,6 +56,28 @@ def tall(g):
     return Image.fromarray(a.clip(0, 255).astype('uint8'))
 
 
+def slant(name):
+    """The policeman's photograph ended in dead-straight edges under the belt and at the left sleeve, which read as
+    a pasted rectangle. Cut them again on the slant, with the slight wander of scissors."""
+    im = Image.open(OUT + name).convert('RGBA')
+    a = np.asarray(im).copy()
+    H, W = a.shape[:2]
+    rng = np.random.default_rng(3)
+    xs = np.arange(W)
+    wob = np.cumsum(rng.normal(0, 0.5, W)); wob -= np.linspace(wob[0], wob[-1], W)
+    line = H * 0.985 - xs * 0.075 + wob * 1.5           # the lower cut rises to the right
+    yy = np.arange(H)[:, None]
+    keep = yy < line[None, :]
+    ys = np.arange(H)
+    wob2 = np.cumsum(rng.normal(0, 0.5, H)); wob2 -= np.linspace(wob2[0], wob2[-1], H)
+    left = W * 0.012 + (H - ys) * 0.03 + wob2 * 1.5      # the left cut leans
+    keep &= np.arange(W)[None, :] > left[:, None]
+    m = np.asarray(Image.fromarray((keep * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8))).astype(float) / 255
+    a[..., 3] = (a[..., 3] * m).astype('uint8')
+    Image.fromarray(a).save(OUT + name, 'WEBP', quality=88, method=6)
+    print(name, 'cut again on the slant')
+
+
 def bar(name, rgb, w, h):
     """A printed bar for words to stand on: flat ink with the grain of the press."""
     rng = np.random.default_rng(7)
@@ -72,12 +94,12 @@ if __name__ == '__main__':
     print('promo-ground.webp (3200, 3420): the poster is the middle; plain paper above and below for narrow screens')
     cutout('f1', 'promo-voice.webp', height=1700)
     cutout('cop', 'promo-traffic.webp', height=1000)
+    slant('promo-traffic.webp')
     cutout('player', 'promo-player.webp', height=1300)
     cutout('crowd', 'promo-crowd.webp', width=2400)
     cutout('stand', 'promo-stand.webp', height=1300)
     cutout('cursors', 'promo-cursors.webp', width=1100)
     INK, PINK = (26, 21, 18), (239, 48, 103)
-    bar('promo-bar-title.webp', INK, 1600, 240)
-    bar('promo-bar-lead.webp', PINK, 1200, 150)
+    bar('promo-bar-head.webp', INK, 1600, 400)
     bar('promo-bar-k.webp', INK, 900, 520)
     bar('promo-bar-p.webp', PINK, 900, 520)
