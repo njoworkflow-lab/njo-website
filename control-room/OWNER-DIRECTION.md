@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VIII: HIS IDEA REPLACES MINE (11 Dec 2026, night)
+
+He saw that my flat table seen from above would not match the chapter before it, and proposed: "Maybe we make a real mansion with that style of ships that you did, and fuse them with a concept of a world, sea and marina that is held on a tray, and we move into this world. Like switching the idea from a flat image to a whole mini city and world that we move through, and at the end it reveals that it's a tray." So chapter VIII is: a joyful 1950s seaside marina world (villas on the hill, a lighthouse, the three ships of the formats at their berths); we travel INTO it in depth and past the ships; at the end the camera pulls back and the whole world turns out to be a miniature served on a silver tray at a dinner table (the menu, the bill at 0 ₽: the free demonstration, a tasting before the contract). The flat top-down table is set aside.
+
 ### SCROLL ACCEPTED FOR NOW; CONTINUE THE CHAPTERS (11 Dec 2026, late)
 
 His words: "It's not perfect but it's acceptable for now. Let's continue our flow of chapters, and then we can judge all and fix later. But please do not get lost, and remember our rules and ideas, and let's try not to repeat, and be creative and joyful." So: next chapters now; a full review of everything at the end. New word: JOYFUL.

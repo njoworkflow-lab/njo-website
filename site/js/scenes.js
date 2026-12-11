@@ -28,7 +28,8 @@ const P = (y) => (y - 2080) / 1040;       // chapter III runs from the start of 
 const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of the fourth melt to the end of the fifth
 const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of the fifth melt to the end of the sixth
 const G = (y) => (y - 4720) / 1220;       // chapter VI runs from the start of the sixth melt to the end of the seventh
-const H = (y) => (y - 5720) / 1305;       // chapter VII runs from the start of the seventh melt
+const H = (y) => (y - 5720) / 1440;       // chapter VII runs from the start of the seventh melt to the end of the eighth
+const J = (y) => (y - 6990) / 1105;       // chapter VIII runs from the start of the eighth melt
 const T = Math.tan((20 * Math.PI) / 180);   // half the height of the view at distance 1 (the stage's resting lens)
 // a slide that starts earlier, inside the still stretch before it (a share f of it), so that it is never a jump
 const early = (list, f = 0.32) => list.map((k, i) => {
@@ -545,6 +546,67 @@ export const SCENES = [
         // the stationmaster's lantern burns
         { kind: 'glow', attach: { to: 'st4', u: 0.7643, v: 0.5115 }, size: 0.09, color: 0xffb25a, flicker: 0.4, opacity: 0.5 },
         steam,
+      ],
+    };
+  })(),
+
+  // CHAPTER VIII · FORMATS AND THE FREE DEMONSTRATION: a banquet table of the early 1950s seen from straight above, in
+  // the manner of a joyful magazine gouache. A lazy Susan turns a quarter for each course and brings it to the guest;
+  // its silver cloche rises off it. The open menu reads the course that has just arrived; the bill costs nothing.
+  (() => {
+    const TU = 0.565, TS = 0.78;                          // where the turntable stands (share of the frame's width) and how tall it is (share of its height)
+    const tx = (TU - 0.5) * 2;
+    // the four courses on the turntable, where its picture holds them (from its top left), and the turn that brings each to the guest
+    const COURSES = [[0.492, 0.796], [0.202, 0.495], [0.503, 0.205], [0.799, 0.5]];
+    const TURN = [[7530, 7570], [7660, 7700], [7790, 7830]];
+    const rot = [[7000, 0]];
+    TURN.forEach(([a, b], i) => rot.push([a, (Math.PI / 2) * i, 'linear'], [b, (Math.PI / 2) * (i + 1)]));
+    const LIFT = [7420, 7570, 7700, 7830];
+    // a cloche: it keeps its own light (it turns back against the turntable), and rises toward us and is gone when its course arrives
+    const cloche = (i) => {
+      const [u, v] = COURSES[i], L = LIFT[i];
+      return [
+        { src: A + 'feast-shadow.webp', fit: 'sprite', alpha: true, attach: { to: 'tray', u, v: v + 0.012 }, size: 0.42, aspect: 1, opacity: keys(J, [[L, 0.55], [L + 14, 0]]) },
+        { src: A + 'feast-cloche.webp', fit: 'sprite', alpha: true, attach: { to: 'tray', u, v }, size: 0.405, aspect: 1,
+          rot: keys(J, rot.map(([y, r, e]) => [y, -r, e])), scale: keys(J, [[L, 1], [L + 34, 1.75, 'in']]), opacity: keys(J, [[L, 1], [L + 22, 1], [L + 34, 0]]) },
+      ];
+    };
+    // the words: the menu's left page holds the chapter; its right page reads the course that has arrived; the receipt in the bill folder
+    const page = (el, x, from, to) => ({ kind: 'type', block: true, el, depth: 10, at: [x, 0.02], wide: 0.104,
+      opacity: from == null ? 0.95 : keys(J, [[from, 0], [from + 10, 0.95], [to - 10, 0.95], [to, 0]]) });
+    return {
+      id: 'feast',
+      frame: 'design',
+      textAlpha: 0.95,
+      ext: { side: 1, top: 1, bottom: 1 },
+      stops: {
+        all: { at: [0, 0], depth: 10, box: [1.78, 1], slide: 1, rise: 1 },
+        // the menu, to read the chapter; on a narrow screen its left page alone
+        menu: { at: [-0.62, 0], depth: 10, box: [0.78, 0.86], slide: 1, rise: 1, narrow: { at: [-0.8, 0.02], box: [0.24, 0.82] } },
+        // the turntable and the menu's right page together; on a narrow screen the turntable alone
+        turn: { at: [-0.12, 0], depth: 10, box: [1.44, 0.9], slide: 1, rise: 1, narrow: { at: [tx, 0], box: [0.84, 0.84] } },
+        // the same view on a wide screen; on a narrow screen the menu's right page, where the course is read
+        read: { at: [-0.12, 0], depth: 10, box: [1.44, 0.9], slide: 1, rise: 1, narrow: { at: [-0.536, 0.02], box: [0.24, 0.82] } },
+        bill: { at: [0.852, -0.4], depth: 10, box: [0.34, 0.62], slide: 1, rise: 1, narrow: { at: [0.852, -0.4], box: [0.2, 0.58] } },
+      },
+      route: [[J(7000), 'all', null, { zoom: 0.92 }], [J(7210), 'all', 'linear'], [J(7260), 'menu'], [J(7380), 'menu', 'linear'], [J(7420), 'turn'],
+        [J(7450), 'turn', 'linear'], [J(7470), 'read'], [J(7520), 'read', 'linear'],
+        [J(7540), 'turn'], [J(7600), 'turn', 'linear'], [J(7615), 'read'], [J(7650), 'read', 'linear'],
+        [J(7670), 'turn'], [J(7730), 'turn', 'linear'], [J(7745), 'read'], [J(7780), 'read', 'linear'],
+        [J(7800), 'turn'], [J(7860), 'turn', 'linear'], [J(7875), 'read'], [J(7915), 'read', 'linear'],
+        [J(7960), 'bill'], [J(8090), 'bill', 'linear', { zoom: 0.97 }]],
+      layers: [
+        { id: 'table', src: A + 'feast-table.webp', depth: 10, fit: 'cover', over: 1 },
+        { id: 'tray', src: A + 'feast-tray.webp', depth: 10, fit: 'sprite', alpha: true, size: TS, x: tx, y: 0, rot: keys(J, rot),
+          shadow: null },
+        ...cloche(3), ...cloche(2), ...cloche(1), ...cloche(0),
+        page('#feast .s-word .page', -0.8),
+        page('#feast .s-one .page', -0.536, 7440, 7535),
+        page('#feast .s-two .page', -0.536, 7590, 7665),
+        page('#feast .s-three .page', -0.536, 7720, 7795),
+        page('#feast .s-four .page', -0.536, 7850, 7930),
+        { kind: 'type', block: true, el: '#feast .s-end .receipt', depth: 10, at: [0.852, -0.36], wide: 0.05, opacity: keys(J, [[7930, 0], [7955, 0.95]]) },
+        { kind: 'type', block: true, el: '#feast .s-end .fin', depth: 10, at: [0.852, -0.62], wide: 0.052, opacity: keys(J, [[7990, 0], [8020, 0.95]]) },
       ],
     };
   })(),
