@@ -366,3 +366,5 @@ Next by the ledger: chapter VIII, the three formats and the free demonstration (
 - Painted words are no longer stretched where a browser cannot space letters in its canvas (`blockCanvas`: fit a word to the page's width only in word mode). This could have deformed lettering in every chapter on such browsers.
 - Code files are versioned (`?v=8` in `site/index.html` and `site/js/main.js`) so that a browser never mixes an old engine with a new page. Raise the number whenever `stage.js`, `scenes.js`, `main.js` or `site.css` change.
 - Older chapters swept frame by frame at laptop and phone sizes (`/home/user/njo-inputs/sweep/`): I found no broken text. Fixed one old fault: chapter VI's lead line sat on its heading (`#promo .s-word .lead` margin 2.4vw).
+
+Published (rebuild as one walk): version `1797009933-45af`, same link. WAITING FOR HIS WORD on chapter VII.
