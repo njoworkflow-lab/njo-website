@@ -468,3 +468,9 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .tiles { row-gap: 26px; } .cap h4, .tile h4 { font-size: 15px; margin-top: 12px; } .cap p, .tile p, .dense dd { font-size: 14px; } .dense dt { font-size: 15px; }
   .fin-hero .hword { font-size: 15vw; } .finlinks { gap: 10px; margin-top: 22px; } .finlinks a { padding: 12px 16px; }
 }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .g-word { font-size: 6.4vw; } .t4 .tile h4 { font-size: 14px; padding-bottom: 10px; } }
+
+/* measured: the melt is over about a tenth of a window before the word enters, and the word stands at about 60% of the window when its section reaches the top */
+.hero { margin-top: 50vh; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .hero { margin-top: 50vh; } }

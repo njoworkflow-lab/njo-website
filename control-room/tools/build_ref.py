@@ -71,7 +71,7 @@ for sid in PICS:  # small copies of the heroes for cards
 def hero_scene(sid):
     ia, (u, v), light = info[sid]; over = 1.05; pu = PU.get(sid, u)
     # where in the scene's own length the word enters and where the sheet takes over (page laid out in window heights, see ref-extra.css)
-    pe, pf = (0.48, 0.77) if sid == 'product' else (0.29, 0.68)
+    pe, pf = (0.57, 0.81) if sid == 'product' else (0.45, 0.75)
     a = 16 / 9
     if a > ia: ys = max(-(a * over / ia - 1), min(a * over / ia - 1, (v - 0.5) * 2 * a * over / ia)); xs = 0
     else: ys = 0; xs = max(-(over * ia / a - 1), min(over * ia / a - 1, (0.5 - u) * 2 * over * ia / a))
@@ -80,10 +80,12 @@ def hero_scene(sid):
     else: yp = 0; xp = max(-(over * ia / ap - 1), min(over * ia / ap - 1, (0.5 - pu) * 2 * over * ia / ap))
     return {'id': sid, 'stills': [[0, 'ref-' + sid]], 'textAlpha': 0.92,
             'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0.47], [pe, 0.47], [pf, -0.08, 'out']], 'z': [[0, -1.3], [pe, -1.3], [pf, 0, 'out']]},
+            'cameraPortrait': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0.3], [pe, 0.3], [pf, 0, 'out']], 'z': [[0, -1.0], [pe, -1.0], [pf, 0, 'out']]},
             'layers': [{'id': 'pic', 'src': f'art/ref/{sid}.webp', 'depth': 10, 'fit': 'cover', 'over': over, 'x': round(xs, 4), 'y': round(ys, 4),
                         'portrait': {'x': round(xp, 4), 'y': round(yp, 4)}}]}
 scenes = [hero_scene(s) for s in PICS]
-scenes.append({'id': 'onward', 'stills': [[0, 'opening-2']], 'textAlpha': 0.92, 'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0]], 'z': [[0, 0.2], [1, -0.4]]},
+scenes.append({'id': 'onward', 'stills': [[0, 'opening-2']], 'textAlpha': 0.92, 'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0]], 'z': [[0, -0.9], [0.8, 0, 'out']]},
+               'cameraPortrait': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0]], 'z': [[0, -0.9], [0.8, 0, 'out']]},
                'layers': [{'id': 'pic', 'src': 'art/still-opening-2.webp', 'depth': 10, 'fit': 'cover', 'over': 1.08, 'portrait': {'x': 0, 'y': 0}}]})
 base_js = open(BASE + 'scenes.js', encoding='utf-8').read()
 open(SITE + 'js/ref-base-scenes.js', 'w', encoding='utf-8').write(base_js)
