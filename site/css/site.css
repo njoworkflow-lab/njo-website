@@ -230,3 +230,12 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .hint::after, .veil img { animation: none; }
   #stage, #stills, #stills img, .veil { transition: none; }
 }
+
+/* CHAPTER VII: the words are the name boards of the halts */
+#promo .b-tail { height: 70vh; }
+#ride .b-word { height: 300vh; }
+#ride .say { --w: 30vw; text-align: center; --c: #efe6da; }
+#ride .eyebrow { margin: 0 0 .5vw; }
+#ride .head { font-size: 3.4vw; line-height: 1; text-transform: uppercase; margin: 0; }
+#ride .note { font-size: 1.15vw; margin: .7vw 0 0; }
+#ride .routes { list-style: none; margin: 1vw 0 0; padding: 0; font-size: 1.1vw; line-height: 1.5; }

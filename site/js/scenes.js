@@ -27,7 +27,8 @@ const S = (y) => (y - 1210) / 1040;       // chapter II runs from the start of t
 const P = (y) => (y - 2080) / 1040;       // chapter III runs from the start of the third melt to the end of the fourth
 const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of the fourth melt to the end of the fifth
 const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of the fifth melt to the end of the sixth
-const G = (y) => (y - 4720) / 1115;       // chapter VI runs from the start of the sixth melt
+const G = (y) => (y - 4720) / 1220;       // chapter VI runs from the start of the sixth melt to the end of the seventh
+const H = (y) => (y - 5720) / 1305;       // chapter VII runs from the start of the seventh melt
 const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
 
 // a figure that stands on the floor: placed by its feet
@@ -398,7 +399,7 @@ export const SCENES = [
       poster: { at: [0, 0], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [-0.37, 0.4], box: [0.69, 0.5] } },
       tool: { at: [0, 0], depth: 10, box: [1.6, 0.97], slide: 1, rise: 1, narrow: { at: [0.5, 0.4], box: [0.69, 0.5] } },
     },
-    route: [[G(4720), 'open', null, { zoom: 0.9 }], [G(4890), 'open', 'linear'], [G(4965), 'poster'], [G(5150), 'poster', 'linear'], [G(5195), 'tool'], [G(5700), 'tool', 'linear'], [G(5745), 'poster'], [G(5835), 'poster', 'linear', { zoom: 0.975 }]],
+    route: [[G(4720), 'open', null, { zoom: 0.9 }], [G(4890), 'open', 'linear'], [G(4965), 'poster'], [G(5150), 'poster', 'linear'], [G(5195), 'tool'], [G(5700), 'tool', 'linear'], [G(5745), 'poster'], [G(5940), 'poster', 'linear', { zoom: 0.96 }]],
     layers: [
       { id: 'sheet', src: A + 'promo-ground.webp', depth: 10, fit: 'cover', over: 1 },
       // clicks: a stream of pink cursors flies out along the shout
@@ -442,9 +443,51 @@ export const SCENES = [
         scale: keys(G, [[5590, 0.6], [5606, 1, 'out']]), opacity: keys(G, [[5590, 0], [5604, 1], [5666, 1], [5680, 0]]) },
       { kind: 'type', block: true, only: 'wide', el: '#promo .s-four', depth: 10, at: [0.45, 0.46], wide: 0.21, tilt: 0.06, opacity: keys(G, [[5592, 0], [5606, 0.97], [5666, 0.97], [5680, 0]]) },
       // the closing words on a last bar
-      { src: A + 'promo-bar-k.webp', depth: 10, fit: 'sprite', alpha: true, size: 0.36, x: 0.45, y: 0.02, rot: 0.05, only: 'wide',
-        scale: keys(G, [[5730, 0.6], [5748, 1, 'out']]), opacity: keys(G, [[5730, 0], [5746, 1]]) },
-      { kind: 'type', block: true, only: 'wide', el: '#promo .s-end', depth: 10, at: [0.45, 0.02], wide: 0.27, tilt: 0.05, opacity: keys(G, [[5732, 0], [5750, 0.97]]) },
     ],
   },
+  // CHAPTER VII · HOW WE WORK: a ride along a railway laid across an empty plain, about 1936. The camera never
+  // leaves its place: the plain runs under it (ride) and the five halts come out of the distance, each with a
+  // name board. Everything stands in the world from the first frame, small and far.
+  (() => {
+    const Z0 = 7, LEG = 40, X = 2.9;                      // a halt stops this far ahead, the halts are this far apart, this far from the middle of the way
+    const LEAVE = [6200, 6340, 6470, 6600, 6730, 6860], ARRIVE = [6275, 6405, 6535, 6665, 6795, 6925];
+    const ride = [[H(5720), 0]];
+    LEAVE.forEach((y, i) => { ride.push([H(y), LEG * i, 'linear'], [H(ARRIVE[i]), LEG * (i + 1)]); });
+    const side = (i) => (i % 2 ? 1 : -1);
+    const route = [[H(5720), 'clock'], [H(5930), 'clock', 'linear'], [H(6020), 'left'], [H(6200), 'left', 'linear']];
+    LEAVE.forEach((y, i) => {
+      const next = side(i + 1) > 0 ? 'right' : 'left';
+      route.push([H((y + ARRIVE[i]) / 2), 'ahead', 'in', { zoom: 1.1 }], [H(ARRIVE[i]), next, 'out'], [H(i < 5 ? LEAVE[i + 1] : 7025), next, 'linear']);
+    });
+    const halt = (i, more) => ({ id: 'st' + i, src: A + 'ride-st' + i + '.webp', depth: 10, fit: 'sprite', alpha: true,
+      run: { s: Z0 + LEG * i, x: side(i) * X, h: 4.4 }, shadow: { dir: [0.5, 0.35], len: 0.45, strength: 0.38 }, ...more });
+    const sign = (i, el, v, size) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v }, size });
+    const poles = [];
+    for (let k = 0; k < 12; k++) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: 18 + 20 * k, x: k % 2 ? 7.4 : -7.4, h: 7.5, loop: 240 } });
+    return {
+      id: 'ride',
+      frame: 'design',
+      textAlpha: 0.97,
+      room: { horizon: 0, base: -0.467, depth: 10 },
+      ext: { side: 1.6, top: 2.1, bottom: 3 },
+      fog: [45, 175],
+      ride,
+      stops: {
+        clock: { at: [-0.64, 0.5], depth: Z0, box: [0.4, 0.3] },
+        left: { at: [-0.64, 0.196], depth: Z0, box: [0.86, 0.9], rect: [0.03, 0.05, 0.6, 0.97], narrow: { rect: [0, 0.1, 1, 0.94] } },
+        right: { at: [0.64, 0.196], depth: Z0, box: [0.86, 0.9], rect: [0.4, 0.05, 0.97, 0.97], narrow: { rect: [0, 0.1, 1, 0.94] } },
+        ahead: { at: [0, 0.14], depth: 10, box: [1.7, 1] },
+      },
+      route,
+      layers: [
+        { id: 'sky', src: A + 'ride-sky.webp', depth: 10, fit: 'sprite', size: 1.25, x: 0, y: 0.9 },
+        { id: 'plain', kind: 'ground', src: A + 'ride-plain.webp', rail: A + 'ride-rail.webp', tile: 12, railWide: 6, railLong: 4, haze: 0xd9d2c4, fog: [30, 220] },
+        ...poles,
+        halt(6), halt(5), halt(4), halt(3), halt(2), halt(1), halt(0),
+        sign(0, '#ride .s-word', 0.21, 0.2),
+        sign(1, '#ride .s-one', 0.21, 0.2), sign(2, '#ride .s-two', 0.21, 0.2), sign(3, '#ride .s-three', 0.21, 0.2),
+        sign(4, '#ride .s-four', 0.21, 0.2), sign(5, '#ride .s-five', 0.21, 0.2), sign(6, '#ride .s-end', 0.21, 0.2),
+      ],
+    };
+  })(),
 ];

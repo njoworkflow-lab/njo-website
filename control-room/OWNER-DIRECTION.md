@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VI APPROVED; "WALK SLOWLY IN TIME" (11 Dec 2026)
+
+His words on the constructivist poster with the filming announcer: "That's so nice bro. Let's continue. Remember our rules. Don't get lost. And walk slowly in time." So: chapters III to VI are the standard. NEW RULE for the order of eras: each next chapter takes a SMALL step forward in time from the one before (1783, 1890s, about 1905, mid 1920s so far), never a jump of a century and never a step back; the step, like every shift, needs a reason.
+
 ### CHAPTER VI: HIS WORD ON THE MASTER (11 Dec 2026)
 
 He saw the constructivist poster while it was being cut into parts and sent a close-up of the announcer: "Just the way of holding phone is not good and looks like bad AI glitch." Nothing else was faulted. So: the announcer's hand and phone are repainted with a natural grip and checked at full size; every hand that holds a thing is checked this way from now on, in every chapter, before he sees it.

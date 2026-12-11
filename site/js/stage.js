@@ -213,6 +213,30 @@ void main() {
   gl_FragColor = vec4(c.rgb * uShade, c.a * uOpacity);
 }`;
 
+// open ground that runs under the camera on a ride: a plain that tiles both ways, a railway laid along the way,
+// and the haze of distance
+const G_FRAG = /* glsl */ `
+precision highp float;
+varying vec3 vW;
+uniform sampler2D map;
+uniform sampler2D rail;
+uniform vec4 uTile;    // size of one tile of the plain, width of the railway strip, length of its tile, 1 when there is a railway
+uniform float uRide;   // how far the camera has come
+uniform vec3 uHaze;
+uniform vec2 uFog;
+uniform float uShade;
+uniform float uOpacity;
+void main() {
+  float z = -vW.z, s = z + uRide;
+  vec3 a = texture2D(map, vec2(vW.x, s) / uTile.x).rgb;
+  vec3 b = texture2D(map, vec2(vW.x + 3.7, s * 0.93 + 1.3) / (uTile.x * 3.3)).rgb;
+  vec3 c = mix(a, b, 0.5);
+  vec4 t = texture2D(rail, vec2(clamp(vW.x / uTile.y + 0.5, 0.0, 1.0), s / uTile.z));
+  c = mix(c, t.rgb, t.a * uTile.w);
+  c = mix(c * uShade, uHaze, smoothstep(uFog.x, uFog.y, z));
+  gl_FragColor = vec4(c, uOpacity);
+}`;
+
 // the shadow a standing figure throws on the floor: its own outline, laid down and softened
 const S_FRAG = /* glsl */ `
 precision highp float;
@@ -481,6 +505,18 @@ class PaintedScene {
           fragmentShader: LID_FRAG,
           uniforms: { uClose: { value: 0 }, uColor: { value: new THREE.Color(l.color ?? 0xb59a62) } },
         })));
+      } else if (kind === 'ground') {
+        const hz = new THREE.Color(l.haze ?? 0xd9d2c4);
+        mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
+          depthTest: false, depthWrite: false, transparent: true, vertexShader: F_VERT, fragmentShader: G_FRAG, side: THREE.DoubleSide,
+          uniforms: { map: { value: null }, rail: { value: null }, uTile: { value: new THREE.Vector4(l.tile ?? 12, l.railWide ?? 6, l.railLong ?? 4, 0) }, uRide: { value: 0 },
+            uHaze: { value: new THREE.Vector3(hz.r, hz.g, hz.b) }, uFog: { value: new THREE.Vector2(...(l.fog ?? [20, 160])) }, uShade: { value: 1 }, uOpacity: { value: 1 } },
+        }));
+        {
+          const r = this.def.room, Y = (z) => T0 * (r.horizon * z - (r.horizon - r.base) * r.depth), zn = 0.15, zf = l.far ?? 900, X = l.wide ?? 500;
+          mesh.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-X, Y(zn), -zn, X, Y(zn), -zn, X, Y(zf), -zf, -X, Y(zf), -zf]), 3));
+          mesh.geometry.setIndex([0, 1, 2, 0, 2, 3]);
+        }
       } else if (kind === 'floor') {
         mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
           depthTest: false, depthWrite: false, transparent: true, vertexShader: F_VERT, fragmentShader: F_FRAG, side: THREE.DoubleSide,
@@ -499,6 +535,7 @@ class PaintedScene {
       }
       mesh.frustumCulled = false;
       mesh.renderOrder = this.layers.length;
+      if (l.run) { this.runBase ??= this.layers.length; mesh.userData.order0 = this.runBase; }
       mesh.userData = { kind, def: l, over: l.portrait || null, imgAspect: l.aspect ?? 1.6, poke: 0, pokeT: 0, w: 1, h: 1 };
       if (kind === 'image' && l.shadow) {
         const geo = new THREE.BufferGeometry();
@@ -519,6 +556,14 @@ class PaintedScene {
         })));
         mr.frustumCulled = false; mr.renderOrder = this.layers.length - 0.4;
         this.scene.add(mr); mesh.userData.mirror = mr;
+      }
+      if (kind === 'ground') {
+        const put = (src, name, both) => { pending++; loadTexture(src, env.maxTex).then((t) => {
+          t.wrapT = THREE.RepeatWrapping; t.wrapS = both ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; t.anisotropy = 16; t.needsUpdate = true;
+          mesh.material.uniforms[name].value = t; if (name === 'rail') mesh.material.uniforms.uTile.value.w = 1;
+          if (!this.textures.includes(t)) this.textures.push(t); done();
+        }, done); };
+        put(l.src, 'map', true); if (l.rail) put(l.rail, 'rail', false);
       }
       if (kind === 'image' || kind === 'floor') {
         pending++;
@@ -646,7 +691,7 @@ class PaintedScene {
       if (!el) continue;
       // some words are painted into the room only on wide screens; on narrow ones they stay with the other texts
       const on = !l.only || l.only === this.mode;
-      mesh.visible = on;
+      mesh.visible = on; ud.on = on;
       delete el.dataset.world;
       if (!on) continue;
       // block: a whole group of lines, laid out as the page lays it out; otherwise one word
@@ -742,6 +787,7 @@ class PaintedScene {
     // upright windows get their own placing; between the two shapes the placing changes gradually, never in a jump
     const n = design ? 0 : clamp((1.3 - aspect) / 0.7, 0, 1);
     const pc = clamp(p, 0, 1);
+    const rideNow = d.ride ? track(d.ride, pc) : 0;
     const cam = this.camera;
     cam.aspect = aspect;
     let fovRest = (40 * Math.PI) / 180;
@@ -774,7 +820,24 @@ class PaintedScene {
       // a picture may belong to wide screens or to narrow ones only (a printed bar whose words stand elsewhere on a phone)
       if (ud.kind !== 'type' && l.only) { mesh.visible = l.only === this.mode; if (!mesh.visible) continue; }
       if (ud.kind === 'floor') { u.uShade.value = track(l.shade ?? 1, pc); u.uOpacity.value = track(l.opacity ?? 1, pc); continue; }
-      const depth = parent ? parent.userData.depth : (l.foot != null && d.room ? this.floorDepth(l.foot) : l.depth);
+      if (ud.kind === 'ground') { u.uRide.value = rideNow; u.uShade.value = track(l.shade ?? 1, pc); u.uOpacity.value = track(l.opacity ?? 1, pc); continue; }
+      let depth = parent ? parent.userData.depth : (l.foot != null && d.room ? this.floorDepth(l.foot) : l.depth);
+      ud.fog = 1;
+      if (l.run) {
+        // a thing that stands beside the way of a ride: it comes nearer as the camera travels, passes, and is gone
+        depth = l.run.s - rideNow;
+        if (l.run.loop) depth = ((depth % l.run.loop) + l.run.loop) % l.run.loop;
+        const seen = depth > (l.run.near ?? 0.7);
+        mesh.visible = seen; if (ud.shadow) { ud.shadow.visible = seen; ud.shadow.renderOrder = ud.order0 + 0.1; }
+        if (!seen) continue;
+        const fg = d.fog ?? [40, 170];
+        ud.fog = 1 - clamp((depth - fg[0]) / (fg[1] - fg[0]), 0, 1);
+        mesh.renderOrder = ud.order0 + 0.5 - depth / 4000;
+      } else if (parent && parent.userData.def.run) {
+        mesh.visible = parent.visible && ud.on !== false;
+        if (!mesh.visible) continue;
+        ud.fog = parent.userData.fog; mesh.renderOrder = parent.renderOrder + 0.00001;
+      }
       ud.depth = depth;
       const viewH = 2 * depth * th;                 // the size of the view at this depth, with the camera at rest
       const viewW = viewH * (design ? DA : aspect); // a scene with stops is laid out once, for the shape it was painted in
@@ -803,7 +866,7 @@ class PaintedScene {
         const ox = (l.attach.u - 0.5) * pw, oy = (0.5 - l.attach.v) * ph;
         x = parent.position.x + ox * Math.cos(pr) - oy * Math.sin(pr);
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
-        h = ph * (l.size ?? 0.1) * tv('scale', 1); w = h * (l.aspect ?? 1);
+        h = ph * (l.size ?? 0.1) * tv('scale', 1); w = h * (ud.kind === 'type' ? ia : (l.aspect ?? 1));
         rot += pr;
       } else {
         if (l.fit === 'sprite' || ud.kind === 'type' || ud.kind === 'glow' || ud.kind === 'rays') {
@@ -818,6 +881,7 @@ class PaintedScene {
         const bob = l.bob ? Math.sin(time * (l.bobSpeed ?? 0.6) + (l.bobPhase ?? 0)) * l.bob * viewH : 0;
         x = tv('x', 0) * viewW * 0.5;
         y = tv('y', 0) * viewH * 0.5 + bob;
+        if (l.run) { h = l.run.h * tv('scale', 1); w = h * ia; x = l.run.x; y = this.floorY(depth) + h * (0.5 - (l.run.sink ?? 0)) + (l.run.up ?? 0) + bob; }
         if (ud.kind === 'type' && ud.dom) {
           // ref: the camera position at which the painted word matches the word in the page
           const r0 = l.ref ?? [0, 0, 0], r1 = (lp && lp.ref) || r0;
@@ -862,7 +926,7 @@ class PaintedScene {
       mesh.position.set(x, y + lift, -depth);
       mesh.rotation.z = rot;
 
-      const op = tv('opacity', 1) * (ud.timeOp ?? 1);
+      const op = tv('opacity', 1) * (ud.timeOp ?? 1) * (ud.fog ?? 1);
       if (ud.shadow) {
         // the outline of the figure laid on the floor, away from the light
         const s = l.shadow, len = h * (s.len ?? 1.2), hw = w * 0.5 * (s.width ?? 1), z1 = Math.max(0.4, depth - s.dir[1] * len);
