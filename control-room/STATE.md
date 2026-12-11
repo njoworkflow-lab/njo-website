@@ -382,3 +382,12 @@ Done:
 - The page's last stretch could not be scrolled to (the page ended one screen too early; worse at half pace): `.page-end` adds a screen of room after the last chapter. The closing halt is now reached.
 
 Published (half pace, flow, chapter VII life): version `1797023902-9045`, same link. WAITING FOR HIS WORD.
+
+## SCROLL WITH RULES, AND FEWER DROPPED FRAMES (11 Dec 2026, late)
+His words: "We still have bugs about scrolling: sometimes it's too fast and sometimes glitch, and sometimes it skips animations and sometimes it's too short. It doesn't need a fixed number, it needs a logic. Maybe find a tool or plugin or skill that can help." Then: "It a lot of times has drop in frames."
+Done:
+- **Lenis** (MIT, `site/vendor/lenis.mjs`, `lenis.css`, `lenis.LICENSE.txt`, version 1.3.30): the wheel, the trackpad and the keys move the page alike; a phone keeps its own touch.
+- **Rules in `site/js/main.js`:** (1) the picture follows the scroll at a bounded speed (1.3 to 5 screens a second, faster only when far behind), so a hard flick still shows every movement; (2) resting points = where each text block is fully in, plus the start and the end (`map.rest`); when the visitor lets go, the page glides to the resting point ahead once a quarter of the way to it, otherwise back to the one behind; (3) arrow keys, Page Up/Down and space step from one resting point to the next. Automated checks get the old instant scroll unless they ask `?real=1`.
+- **Pace** 0.6 (was 0.5).
+- **Scroll test** `control-room/tools/scrolltest.js` imitates slow wheel turns, a small nudge, a hard flick, a trackpad swipe, the arrow key and scrolling back: all six came to rest on a resting point, the picture's speed stayed within its limit and always caught up.
+- **Dropped frames, the cause:** every picture of every chapter went to the graphics card at full size at the start: about 790 MB. Now: pictures capped at 2048 px (1600 on phones); only the first two chapters go to the card at load; the card holds only the chapter on screen and its neighbours, the rest are let go and loaded back ahead of time, one picture a frame (`keepNear` in `site/js/stage.js`); the drawing never exceeds about 2.4 million pixels a frame; a slow device is detected sooner and drawn softer.

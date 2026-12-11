@@ -1,14 +1,18 @@
 // Ties the page to the stage: reads where the visitor has scrolled, works out which
 // scene is on, how far through it, and how far a melt between two scenes has gone.
 // One smoothed scroll value drives everything that is seen: the paintings, the camera and the texts.
-import { SCENES } from './scenes.js?v=14';
+import { SCENES } from './scenes.js?v=16';
+import Lenis from '../vendor/lenis.mjs';
 
 const root = document.documentElement;
 const canvas = document.getElementById('stage');
 const stillsBox = document.getElementById('stills');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = window.matchMedia('(pointer: coarse)').matches;
-const forced = new URLSearchParams(location.search).get('mode'); // ?mode=stills for testing
+const params = new URLSearchParams(location.search);
+const forced = params.get('mode'); // ?mode=stills for testing
+// automated checks jump straight to a place and look; a visitor scrolls. ?real=1 gives a check the visitor's scroll.
+const real = !navigator.webdriver || params.get('real') === '1';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -21,7 +25,7 @@ const viewH = () => probe.offsetHeight || window.innerHeight;
 const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.innerHeight;
 
 // ---------- the map of the page ----------
-let map = { scenes: [], melts: [], says: [] };
+let map = { scenes: [], melts: [], says: [], rest: [] };
 // the page's pace (css --pace): every height of the page is this share of its design; offsets measured in screens follow it
 const pace = () => parseFloat(getComputedStyle(root).getPropertyValue('--pace')) || 1;
 function measure() {
@@ -46,7 +50,13 @@ function measure() {
     const stick = parseFloat(getComputedStyle(el).top) || 0;
     return { el, scene: sceneEl ? sceneEl.dataset.scene : null, t0: top(beat) - stick, travel: Math.max(1, beat.offsetHeight - el.offsetHeight), last: beat.classList.contains('b-last'), o: -1 };
   });
-  map = { scenes, melts, says };
+  // resting points: where each text block is fully in (and the start and the very end of the page). When the visitor
+  // stops scrolling, the page settles on one of them, never halfway through a crossing or a passage.
+  const end = document.documentElement.scrollHeight - vh;
+  const rest = [0, ...says.map((q) => q.t0 + q.travel * (q.last ? 0.55 : 0.42)), end]
+    .filter((v) => v >= 0 && v <= end).sort((a, b) => a - b)
+    .filter((v, i, a) => i === 0 || v - a[i - 1] > vh * 0.12);
+  map = { scenes, melts, says, rest };
 }
 
 function stateAt(y) {
@@ -180,14 +190,47 @@ function runStills() {
 // ---------- the live stage ----------
 async function runStage() {
   let Stage;
-  try { ({ Stage } = await import('./stage.js?v=14')); } catch (e) { return runStills(); }
+  try { ({ Stage } = await import('./stage.js?v=16')); } catch (e) { return runStills(); }
   try {
-    stage = new Stage(canvas, SCENES, { maxDpr: 1.5, maxTex: coarse ? 2560 : 0, mode: narrow() ? 'narrow' : 'wide' });
+    stage = new Stage(canvas, SCENES, { maxDpr: 1.5, maxTex: coarse ? 1600 : 2048, mode: narrow() ? 'narrow' : 'wide' });
   } catch (e) { stage = null; return runStills(); }
   window.__stage = stage; // for the automated checks
   root.classList.add('is-live');
 
   fit(); measure();
+  // the scroll: Lenis makes the wheel, the trackpad and the keys move the page alike (a phone keeps its own touch)
+  const lenis = new Lenis({ autoRaf: false, lerp: 0.075, wheelMultiplier: 0.7, touchMultiplier: 1, smoothWheel: true, syncTouch: false });
+  window.__lenis = lenis;
+  window.__rest = () => map.rest; // for the scroll checks
+  root.classList.add('lenis');
+  let dir = 1, lastY = window.scrollY, lastInput = performance.now(), settled = true;
+  const input = () => { lastInput = performance.now(); settled = false; };
+  for (const ev of ['wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'keydown']) window.addEventListener(ev, input, { passive: true });
+  const glide = (to) => {
+    const vh = viewH(), d = Math.abs(to - window.scrollY) / vh;
+    lenis.scrollTo(to, { duration: Math.min(1.8, Math.max(0.6, 0.55 + d * 0.9)), easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
+  };
+  // where to settle: the resting point ahead, once the visitor has gone a quarter of the way to it; otherwise the one behind
+  const settleOnRest = () => {
+    const r = map.rest, cur = window.scrollY;
+    if (!r.length) return;
+    let i = r.findIndex((v) => v > cur + 1);
+    if (i < 0) i = r.length;
+    const prev = r[i - 1], next = r[i];
+    let to;
+    if (prev === undefined) to = next; else if (next === undefined) to = prev;
+    else { const f = (cur - prev) / (next - prev); to = dir > 0 ? (f > 0.25 ? next : prev) : (f < 0.75 ? prev : next); }
+    if (Math.abs(to - cur) > 1.5) glide(to);
+  };
+  // the keys step from one resting point to the next
+  window.addEventListener('keydown', (e) => {
+    const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+    if (!real || (!down && !up) || e.target.closest('input, textarea, select')) return;
+    e.preventDefault();
+    const r = map.rest, cur = lenis.targetScroll ?? window.scrollY;
+    const to = down ? r.find((v) => v > cur + 4) : [...r].reverse().find((v) => v < cur - 4);
+    if (to !== undefined) { dir = down ? 1 : -1; glide(to); }
+  });
   let y = window.scrollY;
   let last = performance.now();
   let visible = true;
@@ -219,18 +262,31 @@ async function runStage() {
     if (!visible) return;
     const raw = (now - last) / 1000; last = now;
     const dt = Math.min(0.1, raw);
+    lenis.raf(now);
     const target = window.scrollY;
-    y += (target - y) * (1 - Math.exp(-dt * 7.5)); // the painting follows the scroll with a little weight
-    if (Math.abs(target - y) < 0.05) y = target;
+    if (Math.abs(target - lastY) > 0.5) dir = target > lastY ? 1 : -1;
+    lastY = target;
+    if (real) {
+      // the picture follows the scroll, never faster than a few screens a second: a hard flick still shows every movement
+      const vh = viewH(), dist = target - y, lim = Math.min(5, 1.3 + 0.9 * Math.abs(dist) / vh) * vh * dt;
+      y += Math.sign(dist) * Math.min(Math.abs(dist) * (1 - Math.exp(-dt * 9)), lim);
+      if (Math.abs(target - y) < 0.3) y = target;
+      // the visitor has let go and the page has come to rest: settle on a resting point
+      if (!settled && now - lastInput > 240 && !lenis.isScrolling) { settled = true; settleOnRest(); }
+    } else {
+      y += (target - y) * (1 - Math.exp(-dt * 7.5));
+      if (Math.abs(target - y) < 0.05) y = target;
+    }
+    window.__view = y; // for the scroll checks: where the picture is
     const st = stateAt(y);
     texts(y);
     stage.set(st);
     stage.render((now - t0) / 1000);
     mark(st.b && st.melt > 0.5 ? st.b : st.a);
     // a device that cannot keep up draws fewer pixels rather than stutter
-    if (++settle > 90) {
+    if (++settle > 40) {
       slow = raw > 1 / 42 ? slow + 1 : Math.max(0, slow - 2);
-      if (slow > 45) { slow = 0; settle = 0; stage.ease(); }
+      if (slow > 20) { slow = 0; settle = 0; stage.ease(); }
     }
   }
   requestAnimationFrame(frame);

@@ -1152,14 +1152,16 @@ export class Stage {
   /** Hand a scene's pictures to the graphics card one at a time, between frames, so nothing stalls when the scene first shows. */
   async warm(s) {
     const rest = () => new Promise((r) => setTimeout(r, 30));
-    for (const t of s.textures) { try { this.renderer.initTexture(t); } catch (e) { /* drawn on first use instead */ } await rest(); }
+    // only the first chapters go to the graphics card now; the others follow as the visitor comes near them
+    if (this.defs.findIndex((d) => d.id === s.def.id) <= 1) for (const t of s.textures) { try { this.renderer.initTexture(t); t.__onCard = true; } catch (e) { /* drawn on first use instead */ } await rest(); }
     try { this.renderer.compile(s.scene, s.camera); } catch (e) { /* compiled on first use instead */ }
   }
 
   resize(dpr) {
     const w = this.canvas.clientWidth || window.innerWidth;
     const h = this.viewH();
-    this.dpr = dpr ?? Math.min(window.devicePixelRatio || 1, this.maxDpr, this.dprCap ?? 9);
+    // never more than about 2.4 million pixels a frame, however large and sharp the screen
+    this.dpr = dpr ?? Math.max(0.75, Math.min(window.devicePixelRatio || 1, this.maxDpr, this.dprCap ?? 9, Math.sqrt(2.4e6 / (w * h))));
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     const pw = Math.round(w * this.dpr), ph = Math.round(h * this.dpr);
@@ -1188,7 +1190,27 @@ export class Stage {
   poke(nx, ny) { const A = this.state.a && this.scenes.get(this.state.a); return A && A.ready ? A.pokeAt(nx, ny) : false; }
 
   /** state: { a, pa, b, pb, melt, center } where a/b are scene ids. */
-  set(state) { Object.assign(this.state, state); }
+  set(state) { Object.assign(this.state, state); this.keepNear(state.a, state.b); }
+
+  /** The graphics card holds only the pictures of the chapter on screen and its neighbours. The others are let go;
+   *  a chapter coming near is loaded back ahead of time, one picture a frame, so that nothing stalls. */
+  keepNear(a, b) {
+    const ids = [...this.scenes.keys()], order = this.defs.map((d) => d.id);
+    const ia = order.indexOf(a), ib = b ? order.indexOf(b) : ia;
+    const want = new Set();
+    for (const i of [ia, ib]) for (const k of [i - 1, i, i + 1]) if (order[k]) want.add(order[k]);
+    const nearTex = new Set();
+    for (const id of want) { const sc = this.scenes.get(id); if (sc) for (const t of sc.textures) nearTex.add(t); }
+    let budget = 1;
+    for (const id of ids) {
+      for (const t of this.scenes.get(id).textures) {
+        if (t.isVideoTexture) continue;
+        const near = nearTex.has(t);   // a picture shared with a near chapter stays
+        if (near && !t.__onCard && budget > 0) { try { this.renderer.initTexture(t); } catch (e) { /* on first use */ } t.__onCard = true; budget--; }
+        else if (!near && t.__onCard) { t.dispose(); t.__onCard = false; }
+      }
+    }
+  }
 
   draw(S, target) {
     const r = this.renderer;

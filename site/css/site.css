@@ -12,7 +12,7 @@
 
 :root {
   /* the pace of the whole page: every beat and melt is this share of its designed height (the owner: too much scrolling) */
-  --pace: .5;
+  --pace: .6;
   --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --blush: #FFE4E8;
   --display: "Oswald", "Arial Narrow", Arial, sans-serif;
   --text: "Manrope", Arial, sans-serif;
