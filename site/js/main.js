@@ -1,7 +1,7 @@
 // Ties the page to the stage: reads where the visitor has scrolled, works out which
 // scene is on, how far through it, and how far a melt between two scenes has gone.
 // One smoothed scroll value drives everything that is seen: the paintings, the camera and the texts.
-import { SCENES } from './scenes.js?v=8';
+import { SCENES } from './scenes.js?v=10';
 
 const root = document.documentElement;
 const canvas = document.getElementById('stage');
@@ -22,21 +22,23 @@ const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.inn
 
 // ---------- the map of the page ----------
 let map = { scenes: [], melts: [], says: [] };
+// the page's pace (css --pace): every height of the page is this share of its design; offsets measured in screens follow it
+const pace = () => parseFloat(getComputedStyle(root).getPropertyValue('--pace')) || 1;
 function measure() {
-  const vh = viewH();
+  const vh = viewH(), k = pace();
   const top = (el) => el.getBoundingClientRect().top + window.scrollY;
   const melts = [...document.querySelectorAll('.melt')].map((el) => {
     const t = top(el), h = el.offsetHeight;
     const c = (el.dataset.center || '0.5,0.5').split(',').map(Number);
     const an = el.dataset.anchor ? el.dataset.anchor.split(',') : null; // a painted layer by name, then the point inside that picture (0-1 from its top left)
-    return { from: el.dataset.from, to: el.dataset.to, start: t - vh * 0.5, end: t + h - vh * 0.5, center: c, anchor: an ? { layer: an[0], u: +an[1], v: +an[2] } : null };
+    return { from: el.dataset.from, to: el.dataset.to, start: t - vh * 0.5 * k, end: t + h - vh * 0.5 * k, center: c, anchor: an ? { layer: an[0], u: +an[1], v: +an[2] } : null };
   });
   const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
     const id = el.dataset.scene;
     const t = top(el), h = el.offsetHeight;
     const before = melts.find((m) => m.to === id);
     const after = melts.find((m) => m.from === id);
-    return { id, start: before ? before.start : t, end: after ? after.end : t + h - vh * 0.15 };
+    return { id, start: before ? before.start : t, end: after ? after.end : t + h - vh * 0.15 * k };
   });
   // each text block: where in the scroll it appears and leaves
   const says = [...document.querySelectorAll('.beat .say')].map((el) => {
@@ -178,7 +180,7 @@ function runStills() {
 // ---------- the live stage ----------
 async function runStage() {
   let Stage;
-  try { ({ Stage } = await import('./stage.js?v=8')); } catch (e) { return runStills(); }
+  try { ({ Stage } = await import('./stage.js?v=10')); } catch (e) { return runStills(); }
   try {
     stage = new Stage(canvas, SCENES, { maxDpr: 1.5, maxTex: coarse ? 2560 : 0, mode: narrow() ? 'narrow' : 'wide' });
   } catch (e) { stage = null; return runStills(); }

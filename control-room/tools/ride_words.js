@@ -24,7 +24,7 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
     const en = await size();
     await p.evaluate(() => document.querySelector('[data-lang="ru"]').click());
     for (let i = 0; i < 7; i++) {
-      await p.evaluate((y) => window.scrollTo(0, y), Math.round((AT[i] / 100) * H));
+      await p.evaluate((y) => window.scrollTo(0, y * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pace')) || 1)), Math.round((AT[i] / 100) * H));
       await p.waitForTimeout(2600);
       const g = await p.evaluate(([i, h]) => {
         const sc = window.__stage.scenes.get('ride'), m = sc.byId['st' + i], cam = sc.camera;

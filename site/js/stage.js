@@ -154,6 +154,10 @@ uniform float uCut;    // below this height of the picture nothing is drawn: the
 uniform float uFade;   // a reflection: fades out away from the feet
 uniform float uKey;    // 1: the picture was shot on black and is laid on by its brightness (steam, smoke)
 uniform float uOld;    // 0-1: the picture is thrown by an old projector (a film on a painted screen)
+uniform vec4 uWBox[2]; // a moving part of the picture: its box (left, top, right, bottom, from the top left)
+uniform vec4 uWPar[2]; // kind (1 swing around a pivot, 2 wave), pivot u, pivot v, amount
+uniform vec4 uWTim[2]; // speed, phase, ripples, soft edge
+uniform float uAsp;    // the picture's width over its height
 float oldRnd(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 void main() {
   vec2 uv = vUv;
@@ -163,6 +167,23 @@ void main() {
     uv.x += sin(uTime * 7.3) * 0.0012 * uOld;
     uv.y += (sin(uTime * 11.1) * 0.0022 + step(0.965, oldRnd(oldT * 0.71)) * 0.012) * uOld;
   }
+  // moving parts: a held thing swings around the hand that holds it; arms undulate
+  vec2 q = vec2(uv.x, 1.0 - uv.y);
+  for (int i = 0; i < 2; i++) {
+    vec4 bx = uWBox[i], pr = uWPar[i], tm = uWTim[i];
+    if (pr.x < 0.5) continue;
+    float w = smoothstep(bx.x, bx.x + tm.w, q.x) * smoothstep(bx.z, bx.z - tm.w, q.x) * smoothstep(bx.y, bx.y + tm.w, q.y) * smoothstep(bx.w, bx.w - tm.w, q.y);
+    if (pr.x < 1.5) {
+      float ang = pr.w * sin(uTime * tm.x + tm.y) * w;
+      vec2 d = (q - pr.yz) * vec2(uAsp, 1.0);
+      float cs = cos(ang), sn = sin(ang);
+      q = pr.yz + vec2(cs * d.x - sn * d.y, sn * d.x + cs * d.y) / vec2(uAsp, 1.0);
+    } else {
+      q.x += pr.w * w * sin(q.y * tm.z + uTime * tm.x + tm.y);
+      q.y += pr.w * 0.6 * w * sin(q.x * tm.z * 0.8 + uTime * tm.x * 0.9 + tm.y * 1.7);
+    }
+  }
+  uv = vec2(q.x, 1.0 - q.y);
   if (uWave.x + uWave.y > 0.0) {
     float k = smoothstep(0.0, 0.25, uv.y) ; // the lower edge stays put
     uv.x += (sin(uv.y * uWave.z + uTime * uWave.w) + 0.5 * sin(uv.y * uWave.z * 2.3 - uTime * uWave.w * 1.3)) * uWave.x * k;
@@ -550,7 +571,10 @@ class PaintedScene {
           // add: a picture of light, laid over what is behind it
           blending: l.add ? THREE.AdditiveBlending : l.blend === 'multiply' ? THREE.MultiplyBlending : THREE.NormalBlending,
           premultipliedAlpha: l.blend === 'multiply',
-          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uOld: { value: l.old ?? 0 }, uKey: { value: l.key ? 1 : 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
+          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uOld: { value: l.old ?? 0 }, uKey: { value: l.key ? 1 : 0 }, uAsp: { value: 1 },
+            uWBox: { value: [0, 1].map((i) => new THREE.Vector4(...((l.warp && l.warp[i] && l.warp[i].box) || [0, 0, 0, 0]))) },
+            uWPar: { value: [0, 1].map((i) => { const w = l.warp && l.warp[i]; return w ? new THREE.Vector4(w.swing ? 1 : 2, ...(w.swing || [0, 0]), w.swing ? w.angle : w.amp) : new THREE.Vector4(0, 0, 0, 0); }) },
+            uWTim: { value: [0, 1].map((i) => { const w = l.warp && l.warp[i]; return new THREE.Vector4(w ? w.speed ?? 1 : 0, w ? w.phase ?? 0 : 0, w ? w.freq ?? 0 : 0, w ? w.feather ?? 0.03 : 0.03); }) }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
         }));
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       }
@@ -903,6 +927,12 @@ class PaintedScene {
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
         h = ph * ((this.mode === 'narrow' && l.narrowSize) || (l.size ?? 0.1)) * tv('scale', 1);
         const ar = ud.kind === 'type' ? ia : (l.aspect ?? 1);
+        if (l.rise) {
+          // it rises from its point and is gone, then comes again
+          const r = l.rise, f = (((time * r.speed + (r.phase ?? 0)) % 1) + 1) % 1;
+          y += f * r.h * ph; x += Math.sin(time * 2.3 + (r.phase ?? 0) * 7) * (r.wobble ?? 0.004) * ph;
+          ud.riseOp = Math.sin(Math.PI * f); h *= 0.7 + 0.6 * f;
+        }
         if (l.bob) { const sp = l.bobSpeed ?? 0.6; y += Math.sin(time * sp) * l.bob * ph; x += Math.cos(time * sp * 0.63) * l.bob * 0.7 * ph; rot += Math.sin(time * sp * 0.8) * (l.sway ?? 0); }
         const aw = this.mode === 'narrow' && l.attach.narrowWide ? l.attach.narrowWide : l.attach.wide;
         if (aw) h = Math.min(h, (pw * aw) / ar); // never wider than this share of the parent
@@ -966,7 +996,7 @@ class PaintedScene {
       mesh.position.set(x, y + lift, -depth);
       mesh.rotation.z = rot;
 
-      const op = tv('opacity', 1) * (ud.timeOp ?? 1) * (ud.fog ?? 1);
+      const op = tv('opacity', 1) * (ud.timeOp ?? 1) * (ud.fog ?? 1) * (ud.riseOp ?? 1);
       if (ud.shadow) {
         // the outline of the figure laid on the floor, away from the light
         const s = l.shadow, len = h * (s.len ?? 1.2), hw = w * 0.5 * (s.width ?? 1), z1 = Math.max(0.4, depth - s.dir[1] * len);
@@ -998,6 +1028,7 @@ class PaintedScene {
         u.uTime.value = time + (l.phase ?? 0); u.uOpacity.value = op;
       } else {
         u.uTime.value = time; u.uOpacity.value = op; u.uShade.value = tv('shade', 1);
+        if (u.uAsp) u.uAsp.value = ia || 1;
         if (ud.film) { ud.film.seen = time; ud.film.on = op > 0.02; }
       }
     }

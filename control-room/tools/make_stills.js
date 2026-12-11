@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     await p.evaluate(() => { for (const s of window.__stage.scenes.values()) { s.layers.forEach((m) => { if (m.userData.kind === 'type') { m.visible = false; m.userData.on = false; } }); s.hud.visible = false; } });
     for (const item of list) {
       const [name, vh] = item.split(':');
-      await p.evaluate((y) => window.scrollTo(0, y), Math.round((+vh / 100) * H));
+      await p.evaluate((y) => window.scrollTo(0, y * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pace')) || 1)), Math.round((+vh / 100) * H));
       await p.waitForTimeout(2400);
       await p.screenshot({ path: `${out}/still-${name}${tag}.png` });
     }

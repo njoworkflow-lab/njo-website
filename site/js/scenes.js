@@ -477,11 +477,17 @@ export const SCENES = [
       for (let i = 0; i < 7; i++) { const d = Z0 + LEG * i - r - off; tx += side(i) * (n ? X / Math.max(d, 4) : 0.3) * sm(30, 15, d) * sm(1.2, 6, d); }
       return { tan: n ? 0.5 : T, tx, ty: n ? 0.12 : 0.05, z: -off };
     };
-    const halt = (i) => ({ id: 'st' + i, src: A + 'ride-st' + i + '.webp', depth: 10, fit: 'sprite', alpha: true,
+    // what moves inside a halt's own picture: the diver's suitcase and the gentleman's detector swing from their hands; the octopus's arms undulate
+    const MOVES = {
+      1: [{ swing: [0.4, 0.583], box: [0.31, 0.575, 0.45, 0.745], angle: 0.035, speed: 0.95, feather: 0.015 }],
+      2: [{ swing: [0.478, 0.544], box: [0.23, 0.53, 0.5, 0.875], angle: 0.03, speed: 1.15, feather: 0.025 }],
+      4: [{ wave: true, box: [0.2, 0.24, 0.8, 0.7], amp: 0.0026, freq: 19, speed: 1.4, feather: 0.06 }],
+    };
+    const halt = (i) => ({ id: 'st' + i, src: A + 'ride-st' + i + '.webp', depth: 10, fit: 'sprite', alpha: true, warp: MOVES[i],
       run: { s: Z0 + LEG * i, x: side(i) * X, h: HALTS[i].h, sink: HALTS[i].sink }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.3 } });
     // the words: the name on the enamel board, the line under it painted on the edge of the platform
     const name = (i, el, k = 1, nw) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: HALTS[i].board[0], v: HALTS[i].board[1], wide: HALTS[i].board[2] * 0.97, narrowWide: nw }, size: HALTS[i].board[3] * 1.3 * k, opacity: 0.94 });
-    const edge = (i, el, nw = 0.62) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.88, narrowWide: nw }, size: HALTS[i].edge[1] * 0.92, narrowSize: HALTS[i].edge[1] * 1.35, opacity: 0.9 });
+    const edge = (i, el, nw = 0.62) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.92, narrowWide: nw }, size: HALTS[i].edge[1] * 1.25, narrowSize: HALTS[i].edge[1] * 1.6, opacity: 0.96 });
     const poles = [], bits = [];
     // telegraph poles: along each leg they stand on the side of the halt that is coming, so none stands behind the halt we have stopped at
     for (let i = 0; i < 9; i++) for (const d of [10, 20, 30]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
@@ -491,7 +497,7 @@ export const SCENES = [
     LEAVE.forEach((y, i) => {
       const n = ARRIVE[i] - y;
       sy.push([H(y - 4), -1.05, 'linear'], [H(y + n * 0.75), -0.05, 'out']);
-      so.push([H(y - 4), 0, 'linear'], [H(y + 5), 0.8], [H(y + n * 0.3), 0.8, 'linear'], [H(y + n * 0.6), 0]);
+      so.push([H(y - 4), 0, 'linear'], [H(y + 5), 0.5], [H(y + n * 0.3), 0.5, 'linear'], [H(y + n * 0.6), 0]);
     });
     const steam = { id: 'steam', src: A + 'ride-steam.webp', video: ['film/steam.mp4', 'film/steam.webm'], preload: true, restart: 1.1, key: true, alpha: true, depth: 2.6, fit: 'sprite', size: 1.0, x: 0, y: sy, opacity: so };
     const BIT = [[0, 0.5], [1, 0.75], [2, 0.42], [3, 0.8]];
@@ -524,6 +530,10 @@ export const SCENES = [
         name(4, '#ride .s-four .head'), edge(4, '#ride .s-four .note'),
         name(5, '#ride .s-five .head'), edge(5, '#ride .s-five .note'),
         name(6, '#ride .s-end .fin', 1, 0.56),
+        // they blink: the stationmaster octopus, now and then; the pointswoman, both eyes
+        { kind: 'lid', attach: { to: 'st4', u: 0.506, v: 0.383 }, size: 0.026, aspect: 1.3, color: 0xb8623f, blink: { every: 5.3, dur: 0.22 } },
+        { kind: 'lid', attach: { to: 'st5', u: 0.478, v: 0.298 }, size: 0.011, aspect: 1.3, color: 0xc99a85, blink: { every: 3.9, dur: 0.15 }, phase: 1.1 },
+        { kind: 'lid', attach: { to: 'st5', u: 0.506, v: 0.298 }, size: 0.011, aspect: 1.3, color: 0xc99a85, blink: { every: 3.9, dur: 0.15 }, phase: 1.1 },
         // the drone hovers beside the pointswoman
         { src: A + 'ride-drone.webp', fit: 'sprite', alpha: true, attach: { to: 'st5', u: 0.6825, v: 0.3414 }, size: 0.1034, aspect: 2.065, bob: 0.012, bobSpeed: 1.5, sway: 0.035 },
         // the stationmaster's lantern burns

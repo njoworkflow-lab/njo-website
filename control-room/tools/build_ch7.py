@@ -21,8 +21,21 @@ for i in range(7):
         # the drone hangs in clear air between the pointswoman and the post (this box is read off this very painting):
         # it is lifted out as a picture of its own, so that it can hover
         D = (1640, 860, 2243, 1152)
-        im.crop(D).save(OUT + 'ride-drone.webp', quality=88, method=6)
-        arr = np.asarray(im).copy(); arr[D[1]:D[3], D[0]:D[2]] = 0; im = Image.fromarray(arr, 'RGBA')
+        # only the drone's own pixels: grown from its pink body through what is painted, inside the box, so that
+        # nothing of the pointswoman's coat or of the post goes with it
+        box = np.asarray(im)[D[1]:D[3], D[0]:D[2]].astype(int)
+        solid = box[..., 3] > 30
+        cur = solid & (box[..., 0] > 190) & (box[..., 1] < 120) & (box[..., 2] > 100)
+        for _ in range(400):
+            g = np.asarray(Image.fromarray((cur * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) > 0
+            nxt = g & solid
+            if (nxt == cur).all(): break
+            cur = nxt
+        keep = np.asarray(Image.fromarray((cur * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) > 0
+        dr = box.copy().astype('uint8'); dr[~keep] = 0
+        Image.fromarray(dr, 'RGBA').save(OUT + 'ride-drone.webp', quality=88, method=6)
+        arr = np.asarray(im).copy(); sub = arr[D[1]:D[3], D[0]:D[2]]; sub[keep] = 0; im = Image.fromarray(arr, 'RGBA')
+        print('drone pixels', int(keep.sum()), 'of', keep.size)
         Hh = (y1 - y0) * 1.012
         out['drone'] = dict(u=round(((D[0] + D[2]) / 2 - x0) / (x1 - x0), 4), v=round(((D[1] + D[3]) / 2 - y0) / Hh, 4), size=round((D[3] - D[1]) / Hh, 4), aspect=round((D[2] - D[0]) / (D[3] - D[1]), 3))
     im = im.crop((x0, y0, x1, y1)); px = np.asarray(im).astype(int); a = px[..., 3]

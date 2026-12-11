@@ -368,3 +368,12 @@ Next by the ledger: chapter VIII, the three formats and the free demonstration (
 - Older chapters swept frame by frame at laptop and phone sizes (`/home/user/njo-inputs/sweep/`): I found no broken text. Fixed one old fault: chapter VI's lead line sat on its heading (`#promo .s-word .lead` margin 2.4vw).
 
 Published (rebuild as one walk): version `1797009933-45af`, same link. WAITING FOR HIS WORD on chapter VII.
+
+## HIS COMMENTS AFTER THE WALK (11 Dec 2026, night)
+His words: "First of all we need to fix the scrolling or find a way or tool to check, because it has glitch sometimes in a lot of chapters, or repeated scenes, or you need to scroll a lot of times to view the layers… And regarding the last chapter we need to add some animations, like some blinks; the man who is holding that searching stick can move the stick a little; and through all the checkpoints animate the things to not be still. The readability of the text below on the side is not good, maybe change colour and make it bigger. The drone has a cutting layer and cuts the sky while moving. The smoke is so heavy, maybe less opacity. But really scrolling we need to fix, because we need to scroll a lot of times to move through the chapters."
+Done:
+- **Pace:** the whole page is half as long (`--pace: .5` in `site/css/site.css`; every beat and melt height is `calc(N vh * var(--pace))`; `site/js/main.js` scales its screen offsets by the same pace). Every choreography is unchanged: all positions in `site/js/scenes.js` and in my notes stay in DESIGNED screens; the page scrolls through them twice as fast. All test tools scroll at the page's pace (they read `--pace`).
+- **Scroll checker:** `control-room/tools/jumpscan.js` scrolls the whole page in small steps and measures the change between consecutive pictures; a spike where nothing is designed to jump is a glitch. Frames and `jumps-<width>.json` in `/home/user/njo-inputs/jumps/`.
+- **Chapter VII life (stage: `warp` on a picture, up to two moving parts: `swing` around a pivot, or `wave`):** the diver's suitcase and the gentleman's detector swing from their hands; the octopus's arms undulate; the octopus and the pointswoman blink (`lid`); the drone hovers. Tried and dropped: bubbles from the diver's helmet (they would cross the name board).
+- **Drone cut-out:** only the drone's own pixels now (grown from its pink body); before, its box took a piece of the pointswoman's coat and a sliver of the post with it.
+- **Platform lines:** larger (1.25 of the stone face), dark ink, tighter spacing. **Steam:** opacity 0.5.
