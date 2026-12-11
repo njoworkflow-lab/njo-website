@@ -41,15 +41,19 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
       const rule = (lang, sel, x, y, k, extra = '') => `  .is-stills${lang} #ride .${SAY[i]} ${sel} { left: ${pct(x)}vw; top: ${pct(y)}vh; transform: translate(-50%, -50%) scale(${k});${extra} }`;
       const out = css[mode];
       const [kw, kh] = i === 0 ? [mode === 'narrow' ? Math.min(0.9, (W * 0.84) / bw) : 0.9, 0.86] : [mode === 'narrow' && bw > W ? (W / bw) * 0.9 : 0.9, 0.62];
+      if (i === 0) {
+        // the departures board in the no-motion version is seen close, without its platform: the platform's line
+        // stands as the last line of the board itself, under the routes
+        const vw = Math.min(bw, W * (mode === 'narrow' ? 0.9 : 2)), py = cy - (bh * 0.07) / H, ny = y1 - (bh * 0.105) / H;
+        for (const [lang, sz] of [['', ru], [':lang(en)', en]]) {
+          out.push(rule(lang, main, cx, py, fit(sz[0].main, vw, bh, 0.88, 0.7)));
+          out.push(rule(lang, '.note', cx, ny, fit(sz[0].note, vw, bh, 0.8, 0.075), ' --c: #f3ead9;'));
+        }
+        continue;
+      }
       out.push(rule('', main, cx, cy, fit(ru[i].main, bw, bh, kw, kh)));
       out.push(rule(':lang(en)', main, cx, cy, fit(en[i].main, bw, bh, kw, kh)));
-      if (ru[i].note) {
-        if (ey < 0.97) { out.push(rule('', '.note', ex, ey, fit(ru[i].note, ew, eh, 0.95, 1.05))); out.push(rule(':lang(en)', '.note', ex, ey, fit(en[i].note, ew, eh, 0.95, 1.05))); }
-        else { // the platform is out of the picture: the line stands under the board, dark on the sky
-          const ny = Math.min(y1 + 0.065, 0.955), nw = Math.min(bw, W) * 0.86;
-          out.push(rule('', '.note', cx, ny, fit(ru[i].note, nw, 60, 1, 1), ' --c: #1c2748;')); out.push(rule(':lang(en)', '.note', cx, ny, fit(en[i].note, nw, 60, 1, 1), ' --c: #1c2748;'));
-        }
-      }
+      if (ru[i].note) { out.push(rule('', '.note', ex, ey, fit(ru[i].note, ew, eh, 0.92, 1.05))); out.push(rule(':lang(en)', '.note', ex, ey, fit(en[i].note, ew, eh, 0.92, 1.05))); }
     }
     await p.close();
   }

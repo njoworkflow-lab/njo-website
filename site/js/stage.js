@@ -169,7 +169,13 @@ void main() {
     uv.y += sin(uv.x * uWave.z * 0.8 + uTime * uWave.w * 0.8) * uWave.y * k;
   }
   vec4 c = texture2D(map, uv);
-  if (uKey > 0.5) { float k = max(c.r, max(c.g, c.b)); c = vec4(min(c.rgb / max(k, 0.3), vec3(1.0)), smoothstep(0.04, 0.6, k)); }
+  if (uKey > 0.5) {
+    // shot on black: its brightness is how much of it there is; its darks keep their own shading; and no edge of the film ever shows
+    float k = max(c.r, max(c.g, c.b));
+    float e = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x) * smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.86, vUv.y);
+    // dense steam is opaque and keeps the shading of its billows; thin wisps thin out to nothing
+    c = vec4(mix(min(c.rgb * 1.3, vec3(1.0)), vec3(1.0), 0.06), smoothstep(0.05, 0.45, k) * e);
+  }
   if (uOld > 0.0) {
     float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
     vec3 tone = mix(c.rgb, vec3(lum) * vec3(1.07, 0.97, 0.80), 0.68);               // colour faded towards warm grey
@@ -435,7 +441,11 @@ function blockCanvas(say, dpr) {
       range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
       const r = range.getClientRects()[0];
       if (!r || !r.width) continue;
-      g.fillText(upper ? m[0].toUpperCase() : m[0], r.left, r.top + asc);
+      const word = upper ? m[0].toUpperCase() : m[0];
+      // the canvas may space letters differently from the page: each word is fitted to the width the page gave it
+      const mw = g.measureText(word).width, k = mw > 0 ? r.width / mw : 1;
+      if (Math.abs(k - 1) > 0.01) { g.save(); g.translate(r.left, r.top + asc); g.scale(k, 1); g.fillText(word, 0, 0); g.restore(); }
+      else g.fillText(word, r.left, r.top + asc);
       any = true;
     }
   }
