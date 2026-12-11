@@ -9,10 +9,10 @@ const { chromium } = require('playwright');
   for (const [tag, W, H, dsf] of [['', 1600, 900, 1], ['-p', 390, 844, 2]]) {
     const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: dsf });
     await p.goto('http://127.0.0.1:8765/');
-    await p.waitForFunction(() => document.documentElement.classList.contains('is-whole'), { timeout: 120000 });
+    await p.waitForFunction(() => document.documentElement.classList.contains('is-whole'), null, { timeout: 400000 });
     await p.addStyleTag({ content: '.bar,main,.veil{visibility:hidden!important}' });
     await p.waitForTimeout(2000);
-    await p.evaluate(() => { for (const s of window.__stage.scenes.values()) { s.layers.forEach((m) => { if (m.userData.kind === 'type') m.visible = false; }); s.hud.visible = false; } });
+    await p.evaluate(() => { for (const s of window.__stage.scenes.values()) { s.layers.forEach((m) => { if (m.userData.kind === 'type') { m.visible = false; m.userData.on = false; } }); s.hud.visible = false; } });
     for (const item of list) {
       const [name, vh] = item.split(':');
       await p.evaluate((y) => window.scrollTo(0, y), Math.round((+vh / 100) * H));

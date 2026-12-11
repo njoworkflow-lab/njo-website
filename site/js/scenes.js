@@ -481,13 +481,13 @@ export const SCENES = [
     for (let i = 0; i < 9; i++) for (const d of [10, 20, 30]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
       run: { s: Z0 + LEG * i + d, x: side(i + 1) * 10.5, h: 7.6 }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.25 } });
     // our own engine is never seen: only its steam, pink, rolling up past us each time we move off (a film shot on black)
-    const sy = [[H(5720), -2.4]], so = [[H(5720), 0]];
+    const sy = [[H(5720), -0.7]], so = [[H(5720), 0]];
     LEAVE.forEach((y, i) => {
       const n = ARRIVE[i] - y;
-      sy.push([H(y - 4), -2.4, 'linear'], [H(y + n * 0.7), 0.9, 'out']);
-      so.push([H(y - 4), 0, 'linear'], [H(y + 6), 0.92], [H(y + n * 0.42), 0.92, 'linear'], [H(y + n * 0.68), 0]);
+      sy.push([H(y - 4), -0.7, 'linear'], [H(y + n * 0.75), 0.55, 'out']);
+      so.push([H(y - 4), 0, 'linear'], [H(y + 5), 0.84], [H(y + n * 0.45), 0.84, 'linear'], [H(y + n * 0.72), 0]);
     });
-    const steam = { id: 'steam', src: A + 'ride-steam.webp', video: ['film/steam.mp4', 'film/steam.webm'], key: true, alpha: true, depth: 2.6, fit: 'sprite', size: 2.4, x: 0, y: sy, opacity: so };
+    const steam = { id: 'steam', src: A + 'ride-steam.webp', video: ['film/steam.mp4', 'film/steam.webm'], restart: 1.1, key: true, alpha: true, depth: 2.6, fit: 'sprite', size: 1.45, x: 0, y: sy, opacity: so };
     const BIT = [[0, 0.5], [1, 0.75], [2, 0.42], [3, 0.8]];
     for (let k = 0; k < 16; k++) {
       const [n, hh] = BIT[(k * 7) % 4], r = ((k * 37) % 17) / 17;
@@ -497,6 +497,7 @@ export const SCENES = [
     return {
       id: 'ride',
       frame: 'design',
+      stills: [[-1, 'ride-1'], [H(6240), 'ride-2'], [H(6370), 'ride-3'], [H(6500), 'ride-4'], [H(6630), 'ride-5'], [H(6760), 'ride-6'], [H(6890), 'ride-7']],
       textAlpha: 0.97,
       room: { horizon: 0, base: -EYE / (T * 10), depth: 10 },
       ext: { side: 1.66, top: 2.4, bottom: 3 },

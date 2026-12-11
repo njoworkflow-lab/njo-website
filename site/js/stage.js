@@ -1010,7 +1010,11 @@ class PaintedScene {
       const f = m.userData.film;
       if (!f) continue;
       const want = f.seen === time && f.on;
-      if (want && f.v.paused) { const p = f.v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (want && f.v.paused) {
+        // restart: the film begins again from this second each time it comes on (a burst of steam)
+        if (m.userData.def.restart != null) { try { f.v.currentTime = m.userData.def.restart; } catch (e) { /* not ready yet */ } }
+        const p = f.v.play(); if (p && p.catch) p.catch(() => {});
+      }
       else if (!want && !f.v.paused) f.v.pause();
     }
   }
