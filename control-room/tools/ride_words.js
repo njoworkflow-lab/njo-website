@@ -46,7 +46,7 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
         // with the platform's line as the board's last line
         const vw = Math.min(bw, W * (mode === 'narrow' ? 0.9 : 2)), ny = y1 - (bh * 0.11) / H, py = cy - (bh * 0.07) / H;
         for (const [lang, sz] of [['', ru], [':lang(en)', en]]) {
-          out.push(rule(lang, main, cx, cy, fit(sz[0].main, vw, bh, 0.86, 0.6)));
+          out.push(rule(lang, main, cx, cy - 0.2, fit(sz[0].main, vw, bh, 0.86, 0.6)));  // the say itself stands 20vh lower (see base)
           out.push(`  .is-stills${lang} #ride .s-routes .plate { left: ${pct(cx)}vw; top: ${pct(py)}vh; transform: translate(-50%, -50%) scale(${fit(sz.routes, vw, bh, 0.86, 0.66)}); }`);
           out.push(`  .is-stills${lang} #ride .s-routes .note { left: ${pct(cx)}vw; top: ${pct(ny)}vh; transform: translate(-50%, -50%) scale(${fit(sz.rnote, vw, bh, 0.8, 0.075)}); --c: #f3ead9; }`);
         }
@@ -59,7 +59,8 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
     await p.close();
   }
   await b.close();
-  const base = '  .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }\n  .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }\n';
+  // the board's first face leaves 20vh earlier than it would (a say leaves earlier the lower it stands), so that the two faces never show together
+  const base = '  .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }\n  .is-stills #ride .s-word { --top: 20vh; }\n  .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }\n';
   const block = `/* ride-stills:begin (written by control-room/tools/ride_words.js; do not edit by hand) */\n@media (min-width: 761px) and (min-aspect-ratio: 1/1) {\n${base}${css.wide.join('\n')}\n}\n@media (max-width: 760px), (max-aspect-ratio: 1/1) {\n${base}${css.narrow.join('\n')}\n}\n/* ride-stills:end */\n`;
   let s = fs.readFileSync('site/css/site.css', 'utf8');
   s = /\/\* ride-stills:begin[\s\S]*ride-stills:end \*\/\n/.test(s) ? s.replace(/\/\* ride-stills:begin[\s\S]*ride-stills:end \*\/\n/, block) : s + block;
