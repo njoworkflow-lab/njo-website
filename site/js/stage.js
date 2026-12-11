@@ -152,6 +152,7 @@ uniform vec4 uWave;   // sideways amount, up-down amount, how many ripples, spee
 uniform float uPremul; // 1 = the picture multiplies what is behind it
 uniform float uCut;    // below this height of the picture nothing is drawn: there the floor takes over
 uniform float uFade;   // a reflection: fades out away from the feet
+uniform float uKey;    // 1: the picture was shot on black and is laid on by its brightness (steam, smoke)
 uniform float uOld;    // 0-1: the picture is thrown by an old projector (a film on a painted screen)
 float oldRnd(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 void main() {
@@ -168,6 +169,7 @@ void main() {
     uv.y += sin(uv.x * uWave.z * 0.8 + uTime * uWave.w * 0.8) * uWave.y * k;
   }
   vec4 c = texture2D(map, uv);
+  if (uKey > 0.5) { float k = max(c.r, max(c.g, c.b)); c = vec4(min(c.rgb / max(k, 0.3), vec3(1.0)), smoothstep(0.04, 0.6, k)); }
   if (uOld > 0.0) {
     float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
     vec3 tone = mix(c.rgb, vec3(lum) * vec3(1.07, 0.97, 0.80), 0.68);               // colour faded towards warm grey
@@ -529,7 +531,7 @@ class PaintedScene {
           // add: a picture of light, laid over what is behind it
           blending: l.add ? THREE.AdditiveBlending : l.blend === 'multiply' ? THREE.MultiplyBlending : THREE.NormalBlending,
           premultipliedAlpha: l.blend === 'multiply',
-          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uOld: { value: l.old ?? 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
+          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uOld: { value: l.old ?? 0 }, uKey: { value: l.key ? 1 : 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
         }));
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       }
@@ -790,13 +792,16 @@ class PaintedScene {
     const rideNow = d.ride ? track(d.ride, pc) : 0;
     const cam = this.camera;
     cam.aspect = aspect;
-    let fovRest = (40 * Math.PI) / 180;
+    let fovRest = (40 * Math.PI) / 180, lens = null;
     if (design && d.route) {
       const c = this.routeAt(pc);
       cam.fov = (2 * Math.atan(c.tan) * 180) / Math.PI;
       const sway = c.tan / T0;   // the closer the lens, the smaller the breathing
       cam.position.set(c.p[0] + (pointer.x * 0.05 + Math.sin(time * 0.21) * 0.012) * sway, c.p[1] + (pointer.y * 0.03 + Math.cos(time * 0.17) * 0.01) * sway, c.p[2]);
       cam.rotation.set(c.pitch - pointer.y * 0.008 * sway, -c.yaw + pointer.x * 0.012 * sway, 0);
+      // shift: the camera looks aside as a view camera does, by sliding its lens, not by turning: upright things
+      // stay upright and a board seen from the side stays a rectangle, as in a painting
+      if (d.shift) { cam.rotation.set(-pointer.y * 0.008 * sway, pointer.x * 0.012 * sway, 0); lens = [Math.tan(c.yaw) / (c.tan * aspect), Math.tan(c.pitch) / c.tan]; }
     } else {
       const c = d.camera || {}, cp = d.cameraPortrait || c;
       const cv = (k) => mix(track(c[k] ?? 0, pc), track(cp[k] ?? c[k] ?? 0, pc), n);
@@ -806,6 +811,7 @@ class PaintedScene {
       cam.rotation.set(-pointer.y * 0.012, pointer.x * 0.018, 0);
     }
     cam.updateProjectionMatrix();
+    if (lens) { const e = cam.projectionMatrix.elements; e[8] = lens[0]; e[9] = lens[1]; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); }
     const th = Math.tan(fovRest / 2);
 
     for (const mesh of this.layers) {
@@ -866,7 +872,12 @@ class PaintedScene {
         const ox = (l.attach.u - 0.5) * pw, oy = (0.5 - l.attach.v) * ph;
         x = parent.position.x + ox * Math.cos(pr) - oy * Math.sin(pr);
         y = parent.position.y + ox * Math.sin(pr) + oy * Math.cos(pr);
-        h = ph * (l.size ?? 0.1) * tv('scale', 1); w = h * (ud.kind === 'type' ? ia : (l.aspect ?? 1));
+        h = ph * (l.size ?? 0.1) * tv('scale', 1);
+        const ar = ud.kind === 'type' ? ia : (l.aspect ?? 1);
+        if (l.bob) { const sp = l.bobSpeed ?? 0.6; y += Math.sin(time * sp) * l.bob * ph; x += Math.cos(time * sp * 0.63) * l.bob * 0.7 * ph; rot += Math.sin(time * sp * 0.8) * (l.sway ?? 0); }
+        const aw = this.mode === 'narrow' && l.attach.narrowWide ? l.attach.narrowWide : l.attach.wide;
+        if (aw) h = Math.min(h, (pw * aw) / ar); // never wider than this share of the parent
+        w = h * ar;
         rot += pr;
       } else {
         if (l.fit === 'sprite' || ud.kind === 'type' || ud.kind === 'glow' || ud.kind === 'rays') {

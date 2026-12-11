@@ -231,11 +231,24 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   #stage, #stills, #stills img, .veil { transition: none; }
 }
 
-/* CHAPTER VII: the words are the name boards of the halts */
+/* CHAPTER VII: the words are the name boards of the halts and the lines painted on the platform edges */
 #promo .b-tail { height: 70vh; }
 #ride .b-word { height: 300vh; }
-#ride .say { --w: 30vw; text-align: center; --c: #efe6da; }
-#ride .eyebrow { margin: 0 0 .5vw; }
-#ride .head { font-size: 3.4vw; line-height: 1; text-transform: uppercase; margin: 0; }
-#ride .note { font-size: 1.15vw; margin: .7vw 0 0; }
-#ride .routes { list-style: none; margin: 1vw 0 0; padding: 0; font-size: 1.1vw; line-height: 1.5; }
+#ride .say { --w: 60vw; --c: #f3ead9; }
+#ride .head, #ride .note, #ride .fin, #ride .plate { width: max-content; white-space: nowrap; margin: 0; }
+#ride .head, #ride .fin { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+#ride .note { font-size: 3.2vw; line-height: 1; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+#ride .plate { text-align: center; }
+#ride .plate .eyebrow { display: none; }
+#ride .plate .word { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+#ride .plate .lead { font-size: 2.1vw; margin: 1.3vw 0 0; max-width: none; text-transform: uppercase; letter-spacing: .08em; }
+#ride .routes { list-style: none; margin: 2.2vw 0 0; padding: 0; display: grid; grid-template-columns: auto auto; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: .9vw 4vw; text-align: left; font-size: 2.2vw; line-height: 1; }
+#ride .routes b { --c: #ef3067; font-weight: 700; margin-right: .6em; }
+#ride .b-visit .eyebrow { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* the departures board on a narrow screen: one column, larger lines */
+  #ride .plate .word { font-size: 6.4vw; }
+  #ride .plate .lead { font-size: 2.9vw; white-space: normal; width: 56vw; margin: 1.6vw auto 0; line-height: 1.25; letter-spacing: .05em; }
+  #ride .routes { grid-template-columns: auto; grid-template-rows: none; grid-auto-flow: row; justify-content: center; font-size: 3.5vw; gap: 1.25vw; margin-top: 2.6vw; }
+  #ride .note { letter-spacing: .03em; font-size: 3.6vw; }
+}

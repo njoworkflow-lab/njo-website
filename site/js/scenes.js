@@ -29,6 +29,7 @@ const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of t
 const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of the fifth melt to the end of the sixth
 const G = (y) => (y - 4720) / 1220;       // chapter VI runs from the start of the sixth melt to the end of the seventh
 const H = (y) => (y - 5720) / 1305;       // chapter VII runs from the start of the seventh melt
+const T = Math.tan((20 * Math.PI) / 180);   // half the height of the view at distance 1 (the stage's resting lens)
 const keys = (f, list) => list.map(([y, v, e]) => (e ? [f(y), v, e] : [f(y), v]));
 
 // a figure that stands on the floor: placed by its feet
@@ -446,47 +447,88 @@ export const SCENES = [
     ],
   },
   // CHAPTER VII · HOW WE WORK: a ride along a railway laid across an empty plain, about 1936. The camera never
-  // leaves its place: the plain runs under it (ride) and the five halts come out of the distance, each with a
+  // leaves its place: the plain runs under it (ride) and the five halts come out of the distance, each with its
   // name board. Everything stands in the world from the first frame, small and far.
   (() => {
-    const Z0 = 7, LEG = 40, X = 2.9;                      // a halt stops this far ahead, the halts are this far apart, this far from the middle of the way
+    const Z0 = 8.5, LEG = 40, X = 4.3, EYE = 1.7;         // a halt stops this far ahead; the halts are this far apart; this far from the middle of the way
+    // measured by control-room/tools/build_ch7.py: height in metres, how deep the foot sinks, the name board (u, v, w, h), the platform edge (v, h)
+    const HALTS = [
+      { h: 4.951, sink: 0.0069, board: [0.5, 0.3325, 0.5245, 0.2406], edge: [0.9398, 0.1388] },
+      { h: 5.064, sink: 0.0069, board: [0.4995, 0.1468, 0.5865, 0.1207], edge: [0.9409, 0.1347] },
+      { h: 5.005, sink: 0.007, board: [0.5014, 0.1408, 0.5859, 0.1108], edge: [0.9332, 0.1571] },
+      { h: 4.984, sink: 0.007, board: [0.5009, 0.1406, 0.6515, 0.1139], edge: [0.9322, 0.163] },
+      { h: 5.012, sink: 0.0069, board: [0.5007, 0.1439, 0.6497, 0.1106], edge: [0.9457, 0.1225] },
+      { h: 5.136, sink: 0.007, board: [0.5002, 0.1482, 0.6037, 0.1173], edge: [0.9469, 0.1197] },
+      { h: 4.871, sink: 0.007, board: [0.4998, 0.16, 0.6769, 0.1375], edge: [0.9223, 0.1895] },
+    ];
     const LEAVE = [6200, 6340, 6470, 6600, 6730, 6860], ARRIVE = [6275, 6405, 6535, 6665, 6795, 6925];
     const ride = [[H(5720), 0]];
     LEAVE.forEach((y, i) => { ride.push([H(y), LEG * i, 'linear'], [H(ARRIVE[i]), LEG * (i + 1)]); });
     const side = (i) => (i % 2 ? 1 : -1);
-    const route = [[H(5720), 'clock'], [H(5930), 'clock', 'linear'], [H(6020), 'left'], [H(6200), 'left', 'linear']];
+    const fx = (x) => x / ((16 / 9) * T * Z0), fy = (y) => (y - EYE) / (T * Z0);   // metres to the stop's own measure
+    const view = (i) => (side(i) > 0 ? 'right' : 'left');
+    const route = [[H(5720), 'clock'], [H(5925), 'clock', 'linear'], [H(5990), 'board'], [H(6120), 'board', 'linear'], [H(6170), 'left'], [H(6200), 'left', 'linear']];
     LEAVE.forEach((y, i) => {
-      const next = side(i + 1) > 0 ? 'right' : 'left';
-      route.push([H((y + ARRIVE[i]) / 2), 'ahead', 'in', { zoom: 1.1 }], [H(ARRIVE[i]), next, 'out'], [H(i < 5 ? LEAVE[i + 1] : 7025), next, 'linear']);
+      route.push([H((y + ARRIVE[i]) / 2), 'ahead', 'in', { zoom: 1.08 }], [H(ARRIVE[i]), view(i + 1), 'out'], [H(i < 5 ? LEAVE[i + 1] : 7025), view(i + 1), 'linear']);
     });
-    const halt = (i, more) => ({ id: 'st' + i, src: A + 'ride-st' + i + '.webp', depth: 10, fit: 'sprite', alpha: true,
-      run: { s: Z0 + LEG * i, x: side(i) * X, h: 4.4 }, shadow: { dir: [0.5, 0.35], len: 0.45, strength: 0.38 }, ...more });
-    const sign = (i, el, v, size) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v }, size });
-    const poles = [];
-    for (let k = 0; k < 12; k++) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: 18 + 20 * k, x: k % 2 ? 7.4 : -7.4, h: 7.5, loop: 240 } });
+    const halt = (i) => ({ id: 'st' + i, src: A + 'ride-st' + i + '.webp', depth: 10, fit: 'sprite', alpha: true,
+      run: { s: Z0 + LEG * i, x: side(i) * X, h: HALTS[i].h, sink: HALTS[i].sink }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.3 } });
+    // the words: the name on the enamel board, the line under it painted on the edge of the platform
+    const name = (i, el, k = 1, nw) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: HALTS[i].board[0], v: HALTS[i].board[1], wide: HALTS[i].board[2] * 0.97, narrowWide: nw }, size: HALTS[i].board[3] * 1.3 * k, opacity: 0.94 });
+    const edge = (i, el) => ({ kind: 'type', block: true, el, attach: { to: 'st' + i, u: 0.5, v: HALTS[i].edge[0], wide: 0.93, narrowWide: 0.73 }, size: HALTS[i].edge[1] * 0.92, opacity: 0.86 });
+    const poles = [], bits = [];
+    // telegraph poles: along each leg they stand on the side of the halt that is coming, so none stands behind the halt we have stopped at
+    for (let i = 0; i < 9; i++) for (const d of [10, 20, 30]) poles.push({ src: A + 'ride-pole.webp', depth: 10, fit: 'sprite', alpha: true,
+      run: { s: Z0 + LEG * i + d, x: side(i + 1) * 10.5, h: 7.6 }, shadow: { dir: [0.42, -0.1], len: 0.3, strength: 0.25 } });
+    // our own engine is never seen: only its steam, pink, rolling up past us each time we move off (a film shot on black)
+    const sy = [[H(5720), -2.4]], so = [[H(5720), 0]];
+    LEAVE.forEach((y, i) => {
+      const n = ARRIVE[i] - y;
+      sy.push([H(y - 4), -2.4, 'linear'], [H(y + n * 0.7), 0.9, 'out']);
+      so.push([H(y - 4), 0, 'linear'], [H(y + 6), 0.92], [H(y + n * 0.42), 0.92, 'linear'], [H(y + n * 0.68), 0]);
+    });
+    const steam = { id: 'steam', src: A + 'ride-steam.webp', video: ['film/steam.mp4', 'film/steam.webm'], key: true, alpha: true, depth: 2.6, fit: 'sprite', size: 2.4, x: 0, y: sy, opacity: so };
+    const BIT = [[0, 0.5], [1, 0.75], [2, 0.42], [3, 0.8]];
+    for (let k = 0; k < 16; k++) {
+      const [n, hh] = BIT[(k * 7) % 4], r = ((k * 37) % 17) / 17;
+      bits.push({ src: A + 'ride-bit' + n + '.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: 11 + k * 13.7, x: (k % 2 ? 1 : -1) * (8 + r * 13), h: hh * (0.8 + r * 0.5), sink: 0.06, loop: 219.2 } });
+    }
+    const st = (i) => fx(side(i) * X), mid = (i) => fy(HALTS[i].h / 2);
     return {
       id: 'ride',
       frame: 'design',
       textAlpha: 0.97,
-      room: { horizon: 0, base: -0.467, depth: 10 },
-      ext: { side: 1.6, top: 2.1, bottom: 3 },
-      fog: [45, 175],
+      room: { horizon: 0, base: -EYE / (T * 10), depth: 10 },
+      ext: { side: 1.66, top: 2.4, bottom: 3 },
+      fog: [50, 190],
+      shift: true,
       ride,
       stops: {
-        clock: { at: [-0.64, 0.5], depth: Z0, box: [0.4, 0.3] },
-        left: { at: [-0.64, 0.196], depth: Z0, box: [0.86, 0.9], rect: [0.03, 0.05, 0.6, 0.97], narrow: { rect: [0, 0.1, 1, 0.94] } },
-        right: { at: [0.64, 0.196], depth: Z0, box: [0.86, 0.9], rect: [0.4, 0.05, 0.97, 0.97], narrow: { rect: [0, 0.1, 1, 0.94] } },
-        ahead: { at: [0, 0.14], depth: 10, box: [1.7, 1] },
+        // the station clock, where chapter VI's pink circle was
+        clock: { at: [st(0), fy(HALTS[0].h * 0.905)], depth: Z0, box: [0.2, 0.2] },
+        board: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], depth: Z0, box: [0.5, 0.36], rect: [0, 0.09, 1, 0.97], narrow: { box: [0.27, 0.3] } },
+        left: { at: [-st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.02, 0.1, 0.62, 0.96], narrow: { rect: [0, 0.14, 1, 0.92], box: [0.6, 0.88] } },
+        right: { at: [st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.38, 0.1, 0.98, 0.96], narrow: { rect: [0, 0.14, 1, 0.92], box: [0.6, 0.88] } },
+        ahead: { at: [0, 0.1], depth: 10, box: [1.7, 1] },
       },
       route,
       layers: [
-        { id: 'sky', src: A + 'ride-sky.webp', depth: 10, fit: 'sprite', size: 1.25, x: 0, y: 0.9 },
-        { id: 'plain', kind: 'ground', src: A + 'ride-plain.webp', rail: A + 'ride-rail.webp', tile: 12, railWide: 6, railLong: 4, haze: 0xd9d2c4, fog: [30, 220] },
-        ...poles,
+        { id: 'sky', src: A + 'ride-sky.webp', depth: 10, fit: 'sprite', size: 1.3, x: 0, y: 1.186 },
+        { id: 'plain', kind: 'ground', src: A + 'ride-plain.webp', rail: A + 'ride-rail.webp', tile: 12, railWide: 6, railLong: 4, haze: 0xb9a892, fog: [25, 300] },
+        ...bits, ...poles,
         halt(6), halt(5), halt(4), halt(3), halt(2), halt(1), halt(0),
-        sign(0, '#ride .s-word', 0.21, 0.2),
-        sign(1, '#ride .s-one', 0.21, 0.2), sign(2, '#ride .s-two', 0.21, 0.2), sign(3, '#ride .s-three', 0.21, 0.2),
-        sign(4, '#ride .s-four', 0.21, 0.2), sign(5, '#ride .s-five', 0.21, 0.2), sign(6, '#ride .s-end', 0.21, 0.2),
+        name(0, '#ride .plate', 0.72, HALTS[0].board[2] * 0.66), edge(0, '#ride .s-word .note'),
+        name(1, '#ride .s-one .head'), edge(1, '#ride .s-one .note'),
+        name(2, '#ride .s-two .head'), edge(2, '#ride .s-two .note'),
+        name(3, '#ride .s-three .head'), edge(3, '#ride .s-three .note'),
+        name(4, '#ride .s-four .head'), edge(4, '#ride .s-four .note'),
+        name(5, '#ride .s-five .head'), edge(5, '#ride .s-five .note'),
+        name(6, '#ride .s-end .fin'),
+        // the drone hovers beside the pointswoman
+        { src: A + 'ride-drone.webp', fit: 'sprite', alpha: true, attach: { to: 'st5', u: 0.6825, v: 0.3414 }, size: 0.1034, aspect: 2.065, bob: 0.012, bobSpeed: 1.5, sway: 0.035 },
+        // the stationmaster's lantern burns
+        { kind: 'glow', attach: { to: 'st4', u: 0.77, v: 0.5 }, size: 0.1, color: 0xffb25a, flicker: 0.4, opacity: 0.5 },
+        steam,
       ],
     };
   })(),

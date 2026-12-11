@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VII: HIS WORD WHILE IT WAS BEING BUILT (11 Dec 2026)
+
+I had written that I was dropping two details (the engine's pink steam, the drone hovering by itself). He answered: "Why? The drone and steam was nice, at least in the beginning of the transition. Maybe generate as video and inject it if it can help." So: BOTH STAY. The steam belongs to the beginning of each move-off and is made as a real moving clip laid over the scene; the drone hovers. General lesson: small living details matter to him; do not cut one because it is awkward to build, and a generated video clip is an allowed tool for such details.
+
 ### CHAPTER VI APPROVED; "WALK SLOWLY IN TIME" (11 Dec 2026)
 
 His words on the constructivist poster with the filming announcer: "That's so nice bro. Let's continue. Remember our rules. Don't get lost. And walk slowly in time." So: chapters III to VI are the standard. NEW RULE for the order of eras: each next chapter takes a SMALL step forward in time from the one before (1783, 1890s, about 1905, mid 1920s so far), never a jump of a century and never a step back; the step, like every shift, needs a reason.
