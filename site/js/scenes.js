@@ -352,14 +352,14 @@ export const SCENES = [
     layers: [
       { id: 'hall', src: A + 'film-hall.webp', depth: 10, fit: 'cover', over: 1 },
       // the films: each runs only while it is on the screen
-      { id: 'reel1', src: 'film/poster-cheese.webp', video: ['film/film-cheese.mp4', 'film/film-cheese.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel1', src: 'film/poster-cheese.webp', video: ['film/film-cheese.mp4', 'film/film-cheese.webm'], depth: 9.99, fit: 'sprite', alpha: true, old: 1, size: 0.2645, x: -0.1557, y: 0.3898, shade: 1,
         opacity: keys(F, [[4355, 0], [4362, 1], [4448, 1], [4455, 0]]) },
-      { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, old: 1, size: 0.2645, x: -0.1557, y: 0.3898, shade: 1,
         opacity: keys(F, [[4485, 0], [4492, 1], [4578, 1], [4585, 0]]) },
-      { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, old: 1, size: 0.2645, x: -0.1557, y: 0.3898, shade: 1,
         opacity: keys(F, [[4615, 0], [4622, 1], [4715, 1], [4722, 0]]) },
       // the title card: on the screen whenever a line is to be read, lifted when a film runs
-      { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898,
+      { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, old: 0.55, size: 0.2645, x: -0.1557, y: 0.3898,
         opacity: keys(F, [[4368, 1], [4388, 0], [4428, 0], [4442, 1], [4498, 1], [4515, 0], [4558, 0], [4572, 1], [4628, 1], [4645, 0], [4696, 0], [4712, 1]]) },
       { kind: 'type', block: true, el: '#film .s-word', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4095, 0], [4135, 0.95], [4262, 0.95], [4292, 0]]) },
       { kind: 'type', block: true, el: '#film .s-one', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4298, 0], [4316, 0.95], [4356, 0.95], [4372, 0]]) },

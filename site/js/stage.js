@@ -152,14 +152,41 @@ uniform vec4 uWave;   // sideways amount, up-down amount, how many ripples, spee
 uniform float uPremul; // 1 = the picture multiplies what is behind it
 uniform float uCut;    // below this height of the picture nothing is drawn: there the floor takes over
 uniform float uFade;   // a reflection: fades out away from the feet
+uniform float uOld;    // 0-1: the picture is thrown by an old projector (a film on a painted screen)
+float oldRnd(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 void main() {
   vec2 uv = vUv;
+  float oldT = floor(uTime * 18.0); // an old projector shows about eighteen pictures a second
+  if (uOld > 0.0) {
+    // the picture never sits quite still in the gate, and now and then it jumps
+    uv.x += sin(uTime * 7.3) * 0.0012 * uOld;
+    uv.y += (sin(uTime * 11.1) * 0.0022 + step(0.965, oldRnd(oldT * 0.71)) * 0.012) * uOld;
+  }
   if (uWave.x + uWave.y > 0.0) {
     float k = smoothstep(0.0, 0.25, uv.y) ; // the lower edge stays put
     uv.x += (sin(uv.y * uWave.z + uTime * uWave.w) + 0.5 * sin(uv.y * uWave.z * 2.3 - uTime * uWave.w * 1.3)) * uWave.x * k;
     uv.y += sin(uv.x * uWave.z * 0.8 + uTime * uWave.w * 0.8) * uWave.y * k;
   }
   vec4 c = texture2D(map, uv);
+  if (uOld > 0.0) {
+    float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 tone = mix(c.rgb, vec3(lum) * vec3(1.07, 0.97, 0.80), 0.68);               // colour faded towards warm grey
+    tone = (tone - 0.5) * 1.12 + 0.52;                                               // the harder light of a carbon lamp
+    float flick = 0.90 + 0.10 * oldRnd(oldT) + 0.025 * sin(uTime * 53.0);            // the lamp flickers
+    vec2 q = vUv - 0.5;
+    float vig = smoothstep(0.80, 0.22, length(q * vec2(1.0, 1.2)));                  // bright in the middle, dim in the corners
+    float grain = fract(sin(dot(vUv * vec2(1104.0, 600.0) + oldT * 1.7, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    float s1 = oldRnd(oldT * 0.317), s2 = oldRnd(oldT * 0.571 + 2.0);                // scratches: thin lines that jump about
+    float scratch = smoothstep(0.0016, 0.0, abs(vUv.x - s1)) * step(0.55, oldRnd(oldT * 0.17)) * 0.32
+                  + smoothstep(0.0010, 0.0, abs(vUv.x - s2)) * step(0.75, oldRnd(oldT * 0.23)) * 0.22;
+    vec2 dp = vec2(oldRnd(oldT * 0.71 + 5.0), oldRnd(oldT * 0.97 + 9.0));            // a speck of dust in the gate
+    float dust = smoothstep(0.014, 0.0, length((vUv - dp) * vec2(1.84, 1.0))) * step(0.45, oldRnd(oldT * 0.43)) * 0.55;
+    tone = tone * flick * mix(0.4, 1.0, vig) + grain * 0.14 + scratch - dust;
+    c.rgb = mix(c.rgb, clamp(tone, 0.0, 1.0), uOld);
+    // the thrown picture has soft edges on the screen
+    float edge = smoothstep(0.0, 0.03, vUv.x) * smoothstep(0.0, 0.03, 1.0 - vUv.x) * smoothstep(0.0, 0.045, vUv.y) * smoothstep(0.0, 0.045, 1.0 - vUv.y);
+    c.a *= mix(1.0, edge, uOld);
+  }
   float a = c.a * uOpacity * smoothstep(uCut - 0.0015, uCut + 0.0015, vUv.y);
   if (uFade > 0.0) a *= 1.0 - smoothstep(0.0, uFade, vUv.y);
   gl_FragColor = uPremul > 0.5 ? vec4(c.rgb * uShade * a, a) : vec4(c.rgb * uShade, a);
@@ -466,7 +493,7 @@ class PaintedScene {
           // add: a picture of light, laid over what is behind it
           blending: l.add ? THREE.AdditiveBlending : l.blend === 'multiply' ? THREE.MultiplyBlending : THREE.NormalBlending,
           premultipliedAlpha: l.blend === 'multiply',
-          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
+          uniforms: { map: { value: null }, uOpacity: { value: 1 }, uShade: { value: 1 }, uTime: { value: 0 }, uCut: { value: -1 }, uFade: { value: 0 }, uOld: { value: l.old ?? 0 }, uPremul: { value: l.blend === 'multiply' ? 1 : 0 }, uWave: { value: new THREE.Vector4(...(l.wave ?? [0, 0, 0, 0])) } },
         }));
         mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       }
