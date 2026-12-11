@@ -25,12 +25,12 @@ BOX={'pearl':[(700,2050,1750,2750)],'wanderer':[(2144,2708,2981,4048),(1639,1735
  'tea':[(533,664,888,1134)],'bears':[(1221,1801,2543,2470)],'bogatyrs':[(939,32,1703,890)]}
 # where the chapter word and the line sit on each painting (an empty part of it), and whether that part is light (dark letters) or dark (pale letters)
 PLACE={'pearl':('--top:14vh;--left:6vw;--w:22vw',False,'--top:66vh;--left:6vw;--w:27vw',False),
- 'wanderer':('--top:12vh;--left:7vw;--w:25vw',True,'--top:64vh;--left:7vw;--w:29vw',False),
+ 'wanderer':('--top:12vh;--left:13vw;--w:24vw',True,'--top:64vh;--left:7vw;--w:29vw',False),
  'haulers':('--top:11vh;--left:7vw;--w:24vw',True,'--top:70vh;--left:7vw;--w:34vw',True),
- 'anatomy':('--top:9vh;--left:66vw;--w:25vw',False,'--top:62vh;--left:6vw;--w:29vw',False),
+ 'anatomy':('--top:17vh;--left:64vw;--w:24vw',False,'--top:62vh;--left:6vw;--w:29vw',False),
  'babel':('--top:8vh;--left:5vw;--w:22vw',True,'--top:66vh;--left:5vw;--w:30vw',False),
  'scream':('--top:60vh;--left:66vw;--w:24vw',False,'--top:62vh;--left:6vw;--w:28vw',False),
- 'tea':('--top:7vh;--left:62vw;--w:26vw',True,'--top:66vh;--left:63vw;--w:28vw',False),
+ 'tea':('--top:7vh;--left:62vw;--w:26vw',True,'--top:34vh;--left:64vw;--w:26vw',True),
  'bears':('--top:9vh;--left:7vw;--w:27vw',False,'--top:66vh;--left:60vw;--w:30vw',False),
  'bogatyrs':('--top:8vh;--left:66vw;--w:24vw',True,'--top:68vh;--left:6vw;--w:30vw',False)}
 def cut(orig,comp,sid):
