@@ -506,8 +506,9 @@ export const SCENES = [
       ride,
       stops: {
         // the station clock, where chapter VI's pink circle was
-        clock: { at: [st(0), fy(HALTS[0].h * 0.905)], depth: Z0, box: [0.2, 0.2] },
-        board: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], depth: Z0, box: [0.5, 0.36], rect: [0, 0.09, 1, 0.97], narrow: { box: [0.27, 0.3] } },
+        // on a narrow screen the chapter opens on the whole board at once: a close view of the clock would cut the words below it
+        clock: { at: [st(0), fy(HALTS[0].h * 0.905)], depth: Z0, box: [0.2, 0.2], narrow: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], box: [0.27, 0.3], rect: [0, 0.09, 1, 0.97] } },
+        board: { at: [st(0), fy(HALTS[0].h * (1 - HALTS[0].board[1]) + 0.42)], depth: Z0, box: [0.5, 0.43], rect: [0, 0.09, 1, 0.97], narrow: { box: [0.27, 0.3] } },
         left: { at: [-st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.02, 0.1, 0.62, 0.96], narrow: { rect: [0, 0.14, 1, 0.92], box: [0.6, 0.88] } },
         right: { at: [st(1), mid(1)], depth: Z0, box: [0.84, 0.88], rect: [0.38, 0.1, 0.98, 0.96], narrow: { rect: [0, 0.14, 1, 0.92], box: [0.6, 0.88] } },
         ahead: { at: [0, 0.1], depth: 10, box: [1.7, 1] },

@@ -40,13 +40,13 @@ const SAY = ['s-word', 's-one', 's-two', 's-three', 's-four', 's-five', 's-end']
       const pct = (v) => +(v * 100).toFixed(2);
       const rule = (lang, sel, x, y, k, extra = '') => `  .is-stills${lang} #ride .${SAY[i]} ${sel} { left: ${pct(x)}vw; top: ${pct(y)}vh; transform: translate(-50%, -50%) scale(${k});${extra} }`;
       const out = css[mode];
-      const [kw, kh] = i === 0 ? [mode === 'narrow' ? 0.6 : 0.9, 0.86] : [mode === 'narrow' && bw > W ? (W / bw) * 0.9 : 0.9, 0.62];
+      const [kw, kh] = i === 0 ? [mode === 'narrow' ? Math.min(0.9, (W * 0.84) / bw) : 0.9, 0.86] : [mode === 'narrow' && bw > W ? (W / bw) * 0.9 : 0.9, 0.62];
       out.push(rule('', main, cx, cy, fit(ru[i].main, bw, bh, kw, kh)));
       out.push(rule(':lang(en)', main, cx, cy, fit(en[i].main, bw, bh, kw, kh)));
       if (ru[i].note) {
         if (ey < 0.97) { out.push(rule('', '.note', ex, ey, fit(ru[i].note, ew, eh, 0.95, 1.05))); out.push(rule(':lang(en)', '.note', ex, ey, fit(en[i].note, ew, eh, 0.95, 1.05))); }
         else { // the platform is out of the picture: the line stands under the board, dark on the sky
-          const ny = y1 + 0.07, nw = Math.min(bw, W) * 0.86;
+          const ny = Math.min(y1 + 0.065, 0.955), nw = Math.min(bw, W) * 0.86;
           out.push(rule('', '.note', cx, ny, fit(ru[i].note, nw, 60, 1, 1), ' --c: #1c2748;')); out.push(rule(':lang(en)', '.note', cx, ny, fit(en[i].note, nw, 60, 1, 1), ' --c: #1c2748;'));
         }
       }
