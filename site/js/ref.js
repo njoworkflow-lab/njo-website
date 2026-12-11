@@ -25,7 +25,7 @@ const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.inn
 // the scroll that the scenes and their texts follow (the "story scroll") leaves the sheets out, so the
 // numbers of js/scenes.js stay true whatever the length of a sheet.
 let sheets = [];
-const tail = (el, vh) => Math.min(el.offsetHeight * 0.5, vh * 0.9); // the part of a sheet during which the story already moves on
+const tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.15 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on
 const rawTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 // a place on the page -> its place in the story
 const lay = (p) => { let q = p; for (const s of sheets) q -= clamp(p - s.top, 0, s.h); return q; };
@@ -145,7 +145,7 @@ function relay() {
 }
 function reletter() {
   const text = [...document.querySelectorAll('.say')].map((e) => e.textContent).join('');
-  const faces = ['700 100px Oswald', '500 100px Oswald', '600 100px Oswald', '500 100px Manrope'];
+  const faces = ['700 100px "Inter Tight"', '500 100px "Inter Tight"', '400 100px "Playfair Display"', '700 100px Oswald', '500 100px Oswald', '600 100px Oswald', '500 100px Manrope'];
   if (document.fonts && document.fonts.load) Promise.all(faces.map((f) => document.fonts.load(f, text + text.toUpperCase()))).then(relay, relay); else relay();
 }
 for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang));

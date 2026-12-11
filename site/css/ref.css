@@ -408,3 +408,20 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   .band { margin: 34px -10px 0; padding: 34px 20px 70px; } .dense > div { padding: 12px 0; }
   .g-word { font-size: 7vw; } .rxl q { font-size: 5.2vw; }
 }
+
+/* ===== measured on the reference at 1440 wide: word 193.7 px (13.45vw), spacing -0.03em; line 43.8 px; melt about 0.6 of a window; sheet grid 12 columns, 1vw gaps ===== */
+.melt.short { height: 64vh; }
+.hero { height: 152vh; margin-top: -45vh; padding-top: 62vh; }
+.hword { font-size: 13.45vw; letter-spacing: -.03em; line-height: .9; }
+.hline { font-size: 3.04vw; }
+.sheet.rs { padding: 1vw 1vw 0 1vw; }
+.tiles { gap: 2.4vw 1vw; margin-top: 1vw; } .rs-block + .tiles, .tiles + .rs-block, .tiles + .tiles { margin-top: 1vw; }
+.band { margin-left: -1vw; margin-right: -1vw; }
+/* the opening and the two built chapters take the same lettering, so the whole page speaks with one voice */
+.scene .title, .scene .word, .scene .head, .scene .lead, .scene .fin, .scene .eyebrow, .scene .foot, .scene .hint { font-family: var(--grot); }
+.scene .title, .scene .word, .scene .head, .scene .fin { text-transform: none; letter-spacing: -.035em; font-weight: 700; }
+.scene .lead { text-transform: none; letter-spacing: -.015em; font-weight: 600; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .hero { padding-top: 60vh; } .hword { font-size: 19.5vw; } .hline { font-size: 6.4vw; } .sheet.rs { padding: 10px 10px 0; } .band { margin-left: -10px; margin-right: -10px; } .melt.short { height: 64vh; } }
+.scene .title .fit, .scene .fin .fit { font-family: var(--grot); text-transform: none; letter-spacing: -.035em; font-weight: 700; }
+/* the sheet follows the line closely, as measured: about a tenth of the window under it */
+.hero { height: auto; padding-bottom: 9vh; } .fin-hero { height: 190vh; padding-bottom: 0; }

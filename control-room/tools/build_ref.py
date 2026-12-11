@@ -69,7 +69,7 @@ for sid in PICS:  # small copies of the heroes for cards
 
 # ---------- scene sheets for the stage ----------
 def hero_scene(sid):
-    ia, (u, v), light = info[sid]; over = 1.1; pu = PU.get(sid, u)
+    ia, (u, v), light = info[sid]; over = 1.05; pu = PU.get(sid, u)
     a = 16 / 9
     if a > ia: ys = max(-(a * over / ia - 1), min(a * over / ia - 1, (v - 0.5) * 2 * a * over / ia)); xs = 0
     else: ys = 0; xs = max(-(over * ia / a - 1), min(over * ia / a - 1, (0.5 - u) * 2 * over * ia / a))
@@ -77,7 +77,7 @@ def hero_scene(sid):
     if ap > ia: yp = max(-(ap * over / ia - 1), min(ap * over / ia - 1, (v - 0.5) * 2 * ap * over / ia)); xp = 0
     else: yp = 0; xp = max(-(over * ia / ap - 1), min(over * ia / ap - 1, (0.5 - pu) * 2 * over * ia / ap))
     return {'id': sid, 'stills': [[0, 'ref-' + sid]], 'textAlpha': 0.92,
-            'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0]], 'z': [[0, 0.25], [1, -0.75]]},
+            'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0.5], [0.07, 0.5], [0.4, 0, 'out']], 'z': [[0, -1.45], [0.07, -1.45], [0.4, 0, 'out']]},
             'layers': [{'id': 'pic', 'src': f'art/ref/{sid}.webp', 'depth': 10, 'fit': 'cover', 'over': over, 'x': round(xs, 4), 'y': round(ys, 4),
                         'portrait': {'x': round(xp, 4), 'y': round(yp, 4)}}]}
 scenes = [hero_scene(s) for s in PICS]
@@ -291,11 +291,11 @@ prev = 'strategy'; anchor = 'moon,0.5,0.5'
 for i, (sid, numr, wr, we, lr, le) in enumerate(CH):
     ia, focus, light = info[sid]
     center = '0.62,0.3' if prev == 'strategy' else '0.5,0.5'
-    body.append(f'  <div class="melt" data-from="{prev}" data-to="{sid}" data-center="{center}" aria-hidden="true"></div>\n')
+    body.append(f'  <div class="melt{"" if prev == "strategy" else " short"}" data-from="{prev}" data-to="{sid}" data-center="{center}" aria-hidden="true"></div>\n')
     body.append(f'  <section class="scene chapter hero-ch" id="{sid}" data-scene="{sid}" data-tone="{"light" if light else "dark"}" data-label="{numr} · {wr}" data-label-en="{numr} · {we}">\n'
                 f'    <div class="hero{" ink" if light else ""}">{T("h2", wr, we, "hword")}{T("p", lr, le, "hline")}</div>\n    {SH[sid]}\n  </section>\n')
     prev = sid
-body.append('  <div class="melt" data-from="start" data-to="onward" data-center="0.5,0.5" aria-hidden="true"></div>\n'
+body.append('  <div class="melt short" data-from="start" data-to="onward" data-center="0.5,0.5" aria-hidden="true"></div>\n'
             '  <section class="scene chapter hero-ch" id="onward" data-scene="onward" data-tone="dark" data-label="New Journey Onward">\n'
             '    <div class="hero fin-hero">' + T('h2', 'Продолжение следует', 'To be continued', 'hword') + T('p', 'New Journey Onward. У&nbsp;каждого пути есть капитан.', 'New Journey Onward. Every journey has a captain.', 'hline') + '</div>\n  </section>\n</main>\n'
             '<script type="module" src="js/ref.js"></script>\n</body>\n</html>\n')
@@ -316,11 +316,13 @@ b1 = ("for (const m of document.querySelectorAll('.melt')) { const sec = m.previ
       "  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el), full = el.offsetHeight; return { el, top: t, full, h: full - tail(el, vh), hold: t - vh * 0.5 }; });")
 assert a1 in js; js = js.replace(a1, b1)
 a2 = "let sheets = [];"
-assert a2 in js; js = js.replace(a2, "let sheets = [];\nconst tail = (el, vh) => Math.min(el.offsetHeight * 0.5, vh * 0.9); // the part of a sheet during which the story already moves on", 1)
+assert a2 in js; js = js.replace(a2, "let sheets = [];\nconst tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.15 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on", 1)
 a3 = "const a = s.top - y, b = a + s.h;"
 assert a3 in js; js = js.replace(a3, "const a = s.top - y, b = a + s.full;")
 a4 = "if (a <= 0 && b >= vh) covered = true;"
 assert a4 in js; js = js.replace(a4, "if (narrow() && a <= 0 && b >= vh) covered = true; // on a wide screen the picture stays in sight beside the sheet")
+js = js.replace("const faces = ['700 100px Oswald',", "const faces = ['700 100px \"Inter Tight\"', '500 100px \"Inter Tight\"', '400 100px \"Playfair Display\"', '700 100px Oswald',")
+assert 'Inter Tight' in js
 open(SITE + 'js/ref.js', 'w', encoding='utf-8').write(js)
 css = open(BASE + 'site.css', encoding='utf-8').read() + '\n' + open(ROOT + 'control-room/tools/ref-extra.css', encoding='utf-8').read()
 open(SITE + 'css/ref.css', 'w', encoding='utf-8').write(css)
