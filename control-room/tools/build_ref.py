@@ -106,6 +106,7 @@ def tiles(n, items):
     return ''.join(out) + '</div>'
 def glass(inner, cls=''): return f'<div class="glass {cls}">{inner}</div>'
 def num(big, ru, en): return glass(f'<b class="g-num">{big}</b>' + T('span', ru, en, 'g-lab'))
+def band(inner): return '<div class="band">' + inner + '</div>'
 def dense(rows):
     return '<dl class="dense">' + ''.join(f'<div>{T("dt", *l)}{T("dd", *r)}</div>' for l, r in rows) + '</dl>'
 def note(ru, en): return T('p', ru, en, 'rs-note')
@@ -125,13 +126,13 @@ SH['approach'] = sheet(
     + tiles(3, [(tex('sand'), num('$7&nbsp;млн', 'рекламных бюджетов', 'in advertising budgets'), ('Бюджеты', 'Budgets'), ('Каждый доллар отчитывается продажами.', 'Every dollar answers in sales.')),
                 (tex('blue'), num('$5,25&nbsp;млрд', 'продаж клиентов*', 'in client sales*'), ('Продажи клиентов', 'Client sales'), ('Совокупный объём за&nbsp;годы работы.', 'The total over the years.')),
                 (tex('moss'), num('50+', 'компаний с&nbsp;нами более 7&nbsp;лет', 'companies with us for over 7 years'), ('Лояльность', 'Loyalty'), ('Мы&nbsp;не&nbsp;держим клиентов на&nbsp;крючке&nbsp;— они остаются сами.', 'We don’t keep clients on a hook. They stay.'))])
-    + dense([(('Запустить новое', 'Launch something new'), ('Продукт, бренд или направление&nbsp;— от&nbsp;гипотезы до&nbsp;рынка.', 'A product, a brand or a business line, from hypothesis to market.')),
+    + band(dense([(('Запустить новое', 'Launch something new'), ('Продукт, бренд или направление&nbsp;— от&nbsp;гипотезы до&nbsp;рынка.', 'A product, a brand or a business line, from hypothesis to market.')),
              (('Переосмыслить существующее', 'Rethink what exists'), ('Позиционирование, продукт, упаковка или образ.', 'Positioning, product, packaging or image.')),
              (('Стать заметнее', 'Become visible'), ('Идеи и&nbsp;кампании, которые выделяют среди конкурентов.', 'Ideas and campaigns that set you apart.')),
              (('Усилить продвижение', 'Strengthen promotion'), ('Контент, digital и&nbsp;реклама вокруг целей бизнеса.', 'Content, digital and advertising around business goals.')),
              (('Выйти за&nbsp;привычные границы', 'Go beyond the usual borders'), ('Новые рынки, аудитории и&nbsp;возможности.', 'New markets, audiences and opportunities.')),
              (('Получить новые ресурсы', 'Get new resources'), ('Специалисты или целое направление под ключ.', 'Specialists or a whole direction, turnkey.'))])
-    + note('* совокупный объём продаж клиентов&nbsp;— расчётная оценка NJO', '* total client sales: NJO’s own estimate'), torn=True)
+    + note('* совокупный объём продаж клиентов&nbsp;— расчётная оценка NJO', '* total client sales: NJO’s own estimate')), torn=True)
 
 SH['strategy'] = sheet(
     head('Инструмент · аналитика', 'Tool · analytics', 'Сначала цифры рынка, <em>потом бюджет</em>', 'First the market’s numbers, <em>then the budget</em>',
@@ -161,9 +162,9 @@ SH['brand'] = sheet(
     + tiles(3, [(tex('tea'), num('64%', 'среднегодовой рост выручки', 'average yearly revenue growth'), ('Два года подряд', 'Two years running'), ('Abu Auf после ребрендинга.', 'Abu Auf after the rebranding.')),
                 (tex('gold'), num('400+', 'магазинов к&nbsp;концу 2025', 'stores by the end of 2025'), ('Сеть в&nbsp;масштабе', 'A chain at scale'), ('От&nbsp;локального бренда к&nbsp;международному FMCG-бизнесу.', 'From a local brand to an international FMCG business.')),
                 (pic('bears'), '', ('Упакуем что угодно', 'We’ll package anything'), ('Даже это.', 'Even this.'))])
-    + dense([(('Визитки и&nbsp;каталоги', 'Business cards and catalogues'), ('Всё, с&nbsp;чем бизнес выходит к&nbsp;клиенту.', 'Everything a business takes to a client.')),
+    + band(dense([(('Визитки и&nbsp;каталоги', 'Business cards and catalogues'), ('Всё, с&nbsp;чем бизнес выходит к&nbsp;клиенту.', 'Everything a business takes to a client.')),
              (('Презентации', 'Presentations'), ('От&nbsp;инвестора до&nbsp;дилера.', 'From investor to dealer.')),
-             (('Упаковка', 'Packaging'), ('Для совершенно разных продуктов: от&nbsp;кофе до&nbsp;автохимии.', 'For very different products, from coffee to car chemicals.'))]))
+             (('Упаковка', 'Packaging'), ('Для совершенно разных продуктов: от&nbsp;кофе до&nbsp;автохимии.', 'For very different products, from coffee to car chemicals.'))])))
 
 SH['media'] = sheet(
     head('Креатив и&nbsp;медиапродакшн', 'Creative and media production', 'Идеи, съёмки, AI и&nbsp;<em>реальный продакшн</em>', 'Ideas, shooting, AI and <em>real production</em>',
@@ -181,10 +182,10 @@ SH['promo'] = sheet(
     + tiles(3, [(tex('grass'), glass(T('b', 'Oniro × «Замалек»', 'Oniro × Zamalek', 'g-word')), ('Коллаборации', 'Collaborations'), ('Рекомендации, которым верят. Не&nbsp;только блогеры: клубы, амбассадоры, сообщества.', 'Recommendations people believe. Not only bloggers: clubs, ambassadors, communities.')),
                 (tex('gold'), glass(T('b', 'ESCRS', 'ESCRS', 'g-word')), ('Event и&nbsp;активации', 'Events and activations'), ('События, после которых покупают. С&nbsp;понятной конверсией в&nbsp;заказ.', 'Events after which people buy. With a clear conversion into orders.')),
                 (tex('dark'), glass(T('b', '10+ брендов', '10+ brands', 'g-word')), ('Выставки и&nbsp;материалы', 'Exhibitions and materials'), ('Стенд, у&nbsp;которого подписывают контракты.', 'A stand where contracts get signed.'))])
-    + dense([(('Meta', 'Meta'), ('Официальный сертифицированный партнёр&nbsp;— одно из&nbsp;62 таких агентств в&nbsp;мире.', 'An official certified partner, one of 62 such agencies in the world.')),
+    + band(dense([(('Meta', 'Meta'), ('Официальный сертифицированный партнёр&nbsp;— одно из&nbsp;62 таких агентств в&nbsp;мире.', 'An official certified partner, one of 62 such agencies in the world.')),
              (('Bison', 'Bison'), ('×75–100 к&nbsp;маркетинговому бюджету.', '×75–100 on the marketing budget.')),
              (('Bausch + Lomb', 'Bausch + Lomb'), ('×50–60 в&nbsp;digital. Линзы продаёт офтальмолог, а&nbsp;не&nbsp;баннер.', '×50–60 in digital. Lenses are sold by the ophthalmologist, not by a banner.')),
-             (('Самое вирусное', 'The most viral one'), ('Под NDA.', 'Is under NDA.'))]))
+             (('Самое вирусное', 'The most viral one'), ('Под NDA.', 'Is under NDA.'))])))
 
 RX = [('Делаем мемы, тренды и&nbsp;охваты. Как это связано с&nbsp;продажами&nbsp;— никто не&nbsp;знает', 'We make memes, trends and reach. Nobody knows how it links to sales', 'Сквозная аналитика и&nbsp;KPI в&nbsp;выручке: каждый рубль бюджета привязан к&nbsp;продажам', 'End-to-end analytics and KPIs in revenue: every rouble is tied to sales'),
       ('Instagram продавал, но&nbsp;каналы блокируют, а&nbsp;лиды дорожают', 'Instagram used to sell, but channels get blocked and leads get dearer', 'Диверсификация медиамикса и&nbsp;пересборка воронки', 'A wider media mix and a rebuilt funnel'),
@@ -199,8 +200,8 @@ RX = [('Делаем мемы, тренды и&nbsp;охваты. Как это 
       ('Стратегию третий раз пишут и&nbsp;кладут в&nbsp;папку', 'The strategy is written a third time and put in a folder', 'Стратегия с&nbsp;дорожной картой, которую мы сами внедряем и&nbsp;измеряем', 'A strategy with a roadmap that we carry out and measure ourselves')]
 SH['diagnosis'] = sheet(
     head('Форма № NJO-026/У · Пациент: ваш бизнес · Врач: NJO', 'Form No. NJO-026 · Patient: your business · Doctor: NJO', 'Что мы слышим от&nbsp;собственников&nbsp;— и&nbsp;<em>что назначаем</em>', 'What we hear from business owners, and <em>what we prescribe</em>')
-    + '<ol class="rxl">' + ''.join(f'<li><b>{i + 1:02d}</b>{T("q", s, se)}{T("p", r, re_)}</li>' for i, (s, se, r, re_) in enumerate(RX)) + '</ol>'
-    + '<div class="cure"><b>Rx</b>' + T('p', 'Курс лечения: одна команда полного цикла и&nbsp;одна цифра в&nbsp;отчёте&nbsp;— выручка. Повторный приём&nbsp;— по&nbsp;результатам первого квартала.', 'The course of treatment: one full-cycle team and one number in the report, revenue. A follow-up appointment after the first quarter.') + '</div>', torn=True)
+    + band('<ol class="rxl">' + ''.join(f'<li><b>{i + 1:02d}</b>{T("q", s, se)}{T("p", r, re_)}</li>' for i, (s, se, r, re_) in enumerate(RX)) + '</ol>'
+    + '<div class="cure"><b>Rx</b>' + T('p', 'Курс лечения: одна команда полного цикла и&nbsp;одна цифра в&nbsp;отчёте&nbsp;— выручка. Повторный приём&nbsp;— по&nbsp;результатам первого квартала.', 'The course of treatment: one full-cycle team and one number in the report, revenue. A follow-up appointment after the first quarter.') + '</div>'), torn=True)
 
 SH['cases'] = sheet(
     head('Кейсы', 'Cases', 'В&nbsp;среднем&nbsp;— 5&nbsp;лет вместе. <em>Дольше всех&nbsp;— 10</em>', 'Five years together on average. <em>The longest, ten</em>')
@@ -210,11 +211,11 @@ SH['cases'] = sheet(
                 (tex('blue'), num('15', 'стран экспорта, $30&nbsp;млн', 'export countries, $30M'), ('Palma', 'Palma'), ('Локальная марка стала экспортной.', 'A local label became an export one.')),
                 (tex('night'), num('30+', 'студий работают по&nbsp;нашей модели', 'studios run on our model'), ('i-motion', 'i-motion'), ('NJO&nbsp;— официальный маркетинговый партнёр бренда. Вместе 10&nbsp;лет.', 'NJO is the brand’s official marketing partner. Ten years together.')),
                 (tex('robe'), num('10+', 'собственных магазинов за&nbsp;4&nbsp;года', 'own stores in four years'), ('Bubblzz', 'Bubblzz'), ('Из&nbsp;молодого бренда&nbsp;— в&nbsp;сеть.', 'From a young brand to a chain.'))])
-    + dense([(('Caterpillar', 'Caterpillar'), ('Одна дилерская модель на&nbsp;три страны Залива.', 'One dealer model for three Gulf countries.')),
+    + band(dense([(('Caterpillar', 'Caterpillar'), ('Одна дилерская модель на&nbsp;три страны Залива.', 'One dealer model for three Gulf countries.')),
              (('Sien Group', 'Sien Group'), ('$50&nbsp;млн экспортных продаж: Африка и&nbsp;страны Залива.', '$50M in export sales: Africa and the Gulf.')),
              (('Bausch + Lomb', 'Bausch + Lomb'), ('×15–20 по&nbsp;всему маркетингу, ×50–60 в&nbsp;digital.', '×15–20 across all marketing, ×50–60 in digital.')),
              (('Bison', 'Bison'), ('Клей держит крепко. Клиенты тоже.', 'The glue holds firmly. So do the clients.')),
-             (('17 из&nbsp;18', '17 of 18'), ('клиентов этой подборки работают с&nbsp;нами прямо сейчас.', 'clients in this selection work with us right now.'))]))
+             (('17 из&nbsp;18', '17 of 18'), ('клиентов этой подборки работают с&nbsp;нами прямо сейчас.', 'clients in this selection work with us right now.'))])))
 
 SH['geo'] = sheet(
     head('Наши проекты', 'Our projects', '7&nbsp;стран. 3&nbsp;континента. <em>Одна команда</em>', '7 countries. 3 continents. <em>One team</em>',
@@ -224,9 +225,9 @@ SH['geo'] = sheet(
     + tiles(3, [(tex('grass'), num('1M+', 'дополнительных туристов за&nbsp;первый год', 'more tourists in the first year'), ('Visit Georgia', 'Visit Georgia'), ('Международная кампания: открывая Грузию заново.', 'An international campaign: discovering Georgia anew.')),
                 (tex('sand'), num('8', 'стадионов на&nbsp;одной футболке', 'stadiums on one T-shirt'), ('Q-Shirt', 'Q-Shirt'), ('FIFA выбрала Q-Shirt официальным продуктом для болельщиков. Катар, 2022.', 'FIFA chose Q-Shirt as an official fan product. Qatar, 2022.')),
                 (tex('tea'), num('229', 'магазинов сети в&nbsp;Египте', 'stores of the chain in Egypt'), ('Mansour Group', 'Mansour Group'), ('Исследования, концепции брендов, упаковка и&nbsp;продвижение розничных форматов.', 'Research, brand concepts, packaging and promotion of the retail formats.'))])
-    + dense([(('Qatar Charity', 'Qatar Charity'), ('Коммуникационные кампании и&nbsp;цифровой контент.', 'Communication campaigns and digital content.')),
+    + band(dense([(('Qatar Charity', 'Qatar Charity'), ('Коммуникационные кампании и&nbsp;цифровой контент.', 'Communication campaigns and digital content.')),
              (('ООН', 'UN'), ('Коммуникации и&nbsp;креативные материалы для инициатив ООН.', 'Communications and creative materials for UN initiatives.')),
-             (('МВД и&nbsp;Таможня Катара', 'Qatar’s Ministry of Interior and Customs'), ('Ребрендинг: айдентика и&nbsp;коммуникации.', 'Rebranding: identity and communications.'))]))
+             (('МВД и&nbsp;Таможня Катара', 'Qatar’s Ministry of Interior and Customs'), ('Ребрендинг: айдентика и&nbsp;коммуникации.', 'Rebranding: identity and communications.'))])))
 
 SH['russia'] = sheet(
     head('NJO в&nbsp;России&nbsp;— с&nbsp;2025&nbsp;года', 'NJO in Russia, since 2025', 'Глобальный взгляд. Российские задачи. <em>Реальные продукты</em>', 'A global view. Russian tasks. <em>Real products</em>',
@@ -241,11 +242,11 @@ SH['usha'] = sheet(
          ('Цифровая система управления маркетингом: искусственный интеллект, бизнес-аналитика и&nbsp;маркетинговая экспертиза в&nbsp;одном интерфейсе.', 'A digital marketing-management system: artificial intelligence, business analytics and marketing expertise in one interface.'))
     + feat(tex('night'), glass('<ol class="g-usha">' + ''.join(T('li', r, e) for r, e in [('Анализировать рынок, конкурентов и&nbsp;маркетплейсы', 'Analyse the market, competitors and marketplaces'), ('Разрабатывать стратегии и&nbsp;планы действий', 'Develop strategies and action plans'), ('Создавать контент и&nbsp;управлять коммуникациями', 'Create content and manage communications'), ('Автоматизировать рабочие процессы', 'Automate the work'), ('Получать аналитику и&nbsp;рекомендации', 'Get analytics and recommendations')]) + '</ol>', 'wide'),
            ('USHA помогает бизнесу', 'USHA helps a business'), ('Мы не&nbsp;только используем технологии в&nbsp;клиентских проектах. Мы создаём собственные продукты.', 'We don’t only use technology in client projects. We build our own products.'))
-    + dense([(('Бизнес-подход', 'A business approach'), ('вместо маркетинга ради маркетинга. Решения&nbsp;— под реальные ресурсы.', 'instead of marketing for its own sake. Solutions sized to real resources.')),
+    + band(dense([(('Бизнес-подход', 'A business approach'), ('вместо маркетинга ради маркетинга. Решения&nbsp;— под реальные ресурсы.', 'instead of marketing for its own sake. Solutions sized to real resources.')),
              (('Бизнес, технологии и&nbsp;креатив', 'Business, technology and creative'), ('в&nbsp;одной команде.', 'in one team.')),
              (('Усиление команды', 'A stronger team'), ('или направление под ключ, с&nbsp;ответственностью за&nbsp;результат.', 'or a turnkey direction, with responsibility for the result.')),
              (('Международный опыт', 'International experience'), ('плюс понимание российского рынка.', 'plus an understanding of the Russian market.')),
-             (('Гибкость', 'Flexibility'), ('без лишних обязательств: от&nbsp;одной задачи до&nbsp;развития бренда.', 'without extra obligations: from one task to brand development.'))]))
+             (('Гибкость', 'Flexibility'), ('без лишних обязательств: от&nbsp;одной задачи до&nbsp;развития бренда.', 'without extra obligations: from one task to brand development.'))])))
 
 SH['start'] = sheet(
     head('Как мы работаем', 'How we work', 'Смелые идеи хороши. <em>Работающие&nbsp;— ещё лучше</em>', 'Bold ideas are good. <em>Working ones are better</em>')
@@ -256,9 +257,9 @@ SH['start'] = sheet(
                 (tex('wave'), glass(T('b', 'Лайнер', 'A liner', 'g-word')), ('Долгосрочное партнёрство', 'A long partnership'), ('Продолжение вашей команды или целое направление.', 'An extension of your team or a whole direction.'))])
     + feat(tex('tea'), glass('<div class="g-menu">' + T('i', 'Меню дегустации', 'Tasting menu') + '<div>' + T('b', 'Драфт стратегии', 'A strategy draft') + '<u>0&nbsp;₽</u></div><div>' + T('b', 'Демо медиапродакшна', 'A media production demo') + '<u>0&nbsp;₽</u></div></div>', 'wide'),
            ('Не&nbsp;верьте нам на&nbsp;слово', 'Don’t take our word for it'), ('После знакомства с&nbsp;бизнесом команда NJO готовит бесплатную персональную демонстрацию подхода&nbsp;— ещё до&nbsp;договора.', 'After getting to know the business, the NJO team prepares a free personal demonstration of the approach, before any contract.'))
-    + '<div class="rs-block contact" id="contact">' + T('h3', 'У&nbsp;каждого бизнеса есть следующая большая история. <em>Давайте начнём с&nbsp;вашей</em>', 'Every business has a next big story. <em>Let’s start with yours</em>', 'rs-head')
+    + band('<div class="contact" id="contact">' + T('h3', 'У&nbsp;каждого бизнеса есть следующая большая история. <em>Давайте начнём с&nbsp;вашей</em>', 'Every business has a next big story. <em>Let’s start with yours</em>', 'rs-head')
     + '<p class="links"><a href="https://t.me/njo_manager">Telegram · @njo_manager</a><a href="https://wa.me/79278828327">WhatsApp · +7&nbsp;927&nbsp;882&nbsp;83&nbsp;27</a><a href="https://njobusinesssolutions.com">njobusinesssolutions.com</a></p>'
-    + note('Почтовый голубь на&nbsp;месте. Но&nbsp;Telegram быстрее.', 'The carrier pigeon is at its post. But Telegram is faster.') + '</div>')
+    + note('Почтовый голубь на&nbsp;месте. Но&nbsp;Telegram быстрее.', 'The carrier pigeon is at its post. But Telegram is faster.') + '</div>'))
 
 # ---------- chapters ----------
 CH = [  # id, numeral, word ru/en, serif line ru/en
