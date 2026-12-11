@@ -4,6 +4,17 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### THE MASTERPIECES PLAN (shown to him 11 Dec 2026; waits for his yes). Plan file: `control-room/plans/masterpieces.html`.
+
+- **Idea:** the reference's own recipe, widened. Every stop re-stages ONE picture the whole world knows as a joke about ONE piece of the deck, with one thing in NJO Pink, one hidden true story, and a way out by going INTO a thing. Faces stay serious; the text stays plain; the picture makes the joke.
+- **41 stops in ten acts:** outside time (sea, built) · the dawn (Lascaux p2; Egyptian weighing scene p4 numbers; hall p3, built; Pompeii mosaic and the fish-sauce brand, p2 four tasks) · caravans (al-Jazari's elephant clock, offices; Hereford map, p5 six tasks; monks' margin snails) · Renaissance (Bosch "What if?"; Vitruvian Man with five hands, five competencies; Dürer's rhino, why research; Arcimboldo, portrait of the audience) · golden age (study, built; Anatomy Lesson = eleven symptoms; Las Meninas = the team; still life = product range, the pink product is born) · experiments (Air Pump = innovation; the chess "Turk" as a seed; 1783 balloon with sheep, duck, rooster = launches) · brands (Great Wave identity; Whistler naming; Shishkin packaging; Mucha design; Black Square logo, which becomes the dark of a cinema) · screens (first cinema with his real films; Seurat dots = pixels; The Scream = reactions; Klee's Twittering Machine; Mayakovsky's ad rhymes; Kandinsky sorting into Mondrian = five steps; Bilibin's ships = three formats; Kustodiev's merchant's wife = free demo) · the collection, every country in its own art (Fayum, Gulf tilework and miniature, Pirosmani, Bogatyrs, kente, Holbein's Ambassadors, wall of clients) · today (the Turk again, opened: USHA) · tomorrow (Friedrich's Wanderer, the captain rows on; New Journey Onward appears only here).
+- **What ties it:** deck order; one pink product born at stop 16 and carried to fame; the captain and the study's cat hidden in every picture; time forward by acts (reading order wins inside an act; the collection is by country).
+- **Trip layer:** paintings never hold still; art itself gets stranger with time (marble, Bosch, fruit faces, the square swallowing the screen, Kandinsky sorting into a grid); calm where text is read.
+- **Hidden meaning:** many of these masterpieces were paid client work. Never stated on the site.
+- **Open with him:** is this the idea; keep or replace the Egyptian weighing scene (ancient funeral scene). Flags: nudes in Bosch and Leonardo (ours dressed), body in the Anatomy Lesson (ours a mannequin).
+- **Research behind it (committed):** `control-room/plans/research/art-icons.md` (122 works), `control-room/plans/research/odd-history.md` (115 moments). The page with the originals' thumbnails is built from `/home/user/njo-mix/` (outside the repo; thumbnails come from Wikimedia Commons by the file names in art-icons.md and are for the private plan page only).
+- **Not placed yet:** tools C19–C22, eleven of fifteen cases, client names (approval needed).
+
 ### HE REJECTED THE BALLOON CHASE AND THE REQUEST FOR HIS REFERENCES (11 Dec 2026, later still). This block wins.
 
 His words: "you must find bro and search and i have sent you the website that i like… you are even lazy to search about history" · the balloon chase is "basic ideas that is not even related to my source reference" · "paint what bro you don't know how to work even".

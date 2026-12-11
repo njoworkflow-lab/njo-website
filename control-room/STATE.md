@@ -162,3 +162,9 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - Written: `control-room/plans/voyage.html`, thirteen stops, each with era, art style, icons, deck pages, what the visitor reads, the pink thing and the object that opens the next stop. Shown to him as a private page.
 - Waiting for him: yes on the voyage as written; yes or no on the pink product as the thread; yes or no on a strip of sketches. No pictures were generated for this step. Credits: 582.37.
 - `road.html` and `mix-plan.html` are superseded. `site/` is unchanged (three approved scenes).
+
+## Update, 11 Dec 2026, night (research done; the masterpieces plan is with the owner)
+
+- He rejected the thirteen-stop history plan and the balloon chase, and told me to research myself. Three studies ran on the cheaper model: the reference's idea, 122 famous works of art, 115 strange true moments (both committed under `control-room/plans/research/`).
+- New plan `control-room/plans/masterpieces.html`: 41 stops, each a famous picture re-staged as a joke about one deck page. Shown to him as a private page with the originals' thumbnails. Waiting for: yes or corrections; keep or replace the Egyptian scene.
+- No pictures generated. Credits 582.37. `site/` unchanged.
