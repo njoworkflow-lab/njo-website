@@ -4,6 +4,15 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### APPROVED: THE FLAMINGO (11 Dec 2026, about 02:00 UTC). THIS IS THE LOOK AND THE HUMOUR. This block wins.
+
+He saw Repin's Barge Haulers towing a giant pink inflatable flamingo and wrote: "this one is fuckin nice really · continue the same way of odd and sarcasm with all things and mood board that i have approved before · be odd and wired and creative and sarcastic bro · feel free and edgy · and think high".
+
+- **The recipe that he approved:** the REAL masterpiece, untouched, plus ONE absurd modern thing in NJO Pink, big enough to be the hero, glossy and modern on purpose (it does not pretend to be old paint), and everybody in the painting stays deadly serious.
+- **Dark sarcasm comes from the meaning:** exhausted men drag something useless. Each joke should bite a real business pain from the deck (the owner symptoms, cases deck p26–27).
+- **Applies to everything from now on,** together with what he approved before (the opening sea, the hall, the study, the melt, the text inside the scene).
+- **He wants a website mockup, moving, not stills.**
+
 ### HE REJECTED THE SEVEN NEW-PAINTED STILLS. NEW METHOD: EDIT THE REAL ORIGINAL (11 Dec 2026, after the night run). This block wins.
 
 His words: "i think you changed the technique of how our website must work and all the transitions and murphing" · "the images looks like bad AI bro and very far from the original its like a cheap copy" · "its better to attach the original and make modification on the original painting not creating a new one with different taste" · "finding a room to know how we gonna connect all this" · "the elements that belongs to us is not creative and the hint of fun is very less and dark sarcasm" · "lets work on the original copy as the people who takes the munaliza and make her wear sunglasses".
