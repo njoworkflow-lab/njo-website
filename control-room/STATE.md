@@ -155,3 +155,10 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Asked him two things, no pictures made:** (1) is the company deck the script, in its page order; (2) the ladder of eras and styles for the next chapters (1700s engraving for product; around 1900 poster art for branding; 1920s first cinema for media production; mid-century advertising art for promotion; today for USHA).
 - Offered: one strip of small sketches, one per era, so he can see the voyage before any chapter is painted in full. Only on his yes.
 - Picture credits: 582.37.
+
+## Update, 11 Dec 2026, latest (the approach is approved and deepened)
+
+- The owner approved the approach ("this is a good plan", "save this approach") and asked for it slower in time, deeper, more creative and more detailed, with the iconic things, inventions, people and events of each era.
+- Written: `control-room/plans/voyage.html`, thirteen stops, each with era, art style, icons, deck pages, what the visitor reads, the pink thing and the object that opens the next stop. Shown to him as a private page.
+- Waiting for him: yes on the voyage as written; yes or no on the pink product as the thread; yes or no on a strip of sketches. No pictures were generated for this step. Credits: 582.37.
+- `road.html` and `mix-plan.html` are superseded. `site/` is unchanged (three approved scenes).
