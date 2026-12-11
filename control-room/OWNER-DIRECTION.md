@@ -64,6 +64,15 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 - **Thread proposed to him (yes or no pending):** the same blank pink product travels from chapter III onward: studied here, named and labelled in IV, filmed in V, on the billboard and in hands in VI. If he says yes, this is the one allowed exception to "no modern object twice".
 - **Show the reading order with every picture.** A picture without the lines it carries is "empty".
 
+**CORRECTION (12 Dec 2026), after his question "how can this be chapter three? We said different scenes with different art styles, merged, from different eras in time, like a voyage… are we really following our PDFs? I feel we are getting lost again and just generating images."**
+
+He is right on both, and two things written above in this section are wrong and are withdrawn:
+
+- **Wrong: "not a trip through time", and "one manner for every chapter".** What he asked for, in his words, and never took back: every chapter is **a different era and a different art style**, the chapters are merged into each other, and together they move through time **like a voyage**. The only thing he limited is that the journey must not be announced as the idea; it is the layer a careful visitor finds. The quality bar of scenes I and II stays (believable as a real work of its tradition, calm, close, the thing of today as the hero, people really doing the job). **The era and the style change with every chapter.** Built so far: the sea · Antiquity in marble · Holland of the 1600s by candle.
+- **The candle-lit woman with the pink can was a quality test painted in scene II's room. It is not chapter III** and must not be built as chapter III.
+- **Wrong: the chapter order was my own regrouping.** Only pages 1 to 3 of the company deck and one of its five services are on the site. **Proposed to him: the company deck (21 pages, `sources/deck-2-21p.pdf`, notes in `sources/notes/company-deck.md`) is the script, read in its own page order**; the myths deck follows the same order page for page, and the cases deck fills the cases chapter. Each chapter names the deck pages it carries, and he can check it against the deck he knows.
+- **Stop generating until he answers.** He said "we are just generating images and that's all".
+
 ## 1. Priorities, in his order
 
 1. **Closeness to the reference comes first: "like 100%".** `https://www.shopify.com/editions/winter2026`. He likes it very much. Its core idea may be taken: old-master paintings in which people of the past work with today's tools, one hero painting per chapter with a giant chapter word. Its scene ideas, formation (how each screen is arranged), motion and transitions are followed as closely as possible. Its own pictures, texts, typeface files, code and exact compositions are not copied (legal risk for NJO; agreed earlier).

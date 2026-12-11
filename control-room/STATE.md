@@ -148,3 +148,10 @@ See "Open" in `DECISIONS.md`: stack, typeface purchases, whether any Russian dat
 - **Round two, on the private picture page** (slug `2cadf33c-2491-4d66-adee-e3a3555cac4b`): the same night as the study, one candle; a craftswoman in black with a lace collar studies a blank pink drinks can through a magnifying glass; camera at standing eye level like the chess frame; left half dark wall with the word ПРОДУКТ. Raw: `njo-inputs/art-raw/part3d/o.png` (outside the repo). Judged before showing: three night variants, blind check by a fresh helper on the best (verdict RETOUCH: uniform crack pattern, can looked pasted), repainted, re-checked at 100% by me only. My sheet: manner 21 · subject 16 · light 13 · NJO 13 · stage 14 · set 4 · technical 5 = 86, ACCEPT.
 - **Two answers pending:** the picture (yes or what is wrong); the pink product as the thread through chapters III to VI (yes or no).
 - **If yes:** paint the other two visits of chapter III in the same room and hour (the range: three sizes on the table; the launch: the can leaves by the door), as separate layers for the stage, then build. Chapter IV's hour is first light.
+
+## Update, 12 Dec 2026, later (he asked how the test picture can be chapter III; it cannot)
+
+- The candle-lit test picture is **not** chapter III. Different era and different art style per chapter is his standing wish; see the correction in `OWNER-DIRECTION.md` section 0.
+- **Asked him two things, no pictures made:** (1) is the company deck the script, in its page order; (2) the ladder of eras and styles for the next chapters (1700s engraving for product; around 1900 poster art for branding; 1920s first cinema for media production; mid-century advertising art for promotion; today for USHA).
+- Offered: one strip of small sketches, one per era, so he can see the voyage before any chapter is painted in full. Only on his yes.
+- Picture credits: 582.37.
