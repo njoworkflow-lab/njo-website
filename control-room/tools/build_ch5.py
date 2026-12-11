@@ -41,6 +41,51 @@ def screen(h):
     return l, t, r, b
 
 
+def tall(h):
+    """A narrow screen shows more height than the painting has. Above it the hall goes up into darkness,
+    below it the seats go down into darkness: a quarter of the painting's height is added at each end."""
+    W, H = h.size
+    pad = H // 4
+    out = Image.new('RGB', (W, H + 2 * pad))
+    out.paste(h, (0, pad))
+    a = np.asarray(out).astype(float)
+    top = np.asarray(h.crop((0, 0, W, 24)).resize((W, pad), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40))).astype(float)
+    bot = np.asarray(h.crop((0, H - 60, W, H)).resize((W, pad), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40))).astype(float)
+    k = np.linspace(0.12, 1, pad)[:, None, None] ** 1.5        # darker the further from the painting
+    a[:pad] = top * k
+    a[H + pad:] = bot * k[::-1]
+    out = Image.fromarray(a.clip(0, 255).astype('uint8'))
+    # soften the two joins
+    for y in (pad, H + pad):
+        band = out.crop((0, y - 30, W, y + 30)).filter(ImageFilter.GaussianBlur(10))
+        m = Image.new('L', (W, 60), 0); ImageDraw.Draw(m).rectangle((0, 18, W, 42), fill=255)
+        out.paste(band, (0, y - 30), m.filter(ImageFilter.GaussianBlur(8)))
+    return out
+
+
+def split_near():
+    """The near row as painted has the popcorn man at its left end, where the frame cut his hand off.
+    He becomes a figure of his own (a row further back, so the bucket and the hand that holds it are seen);
+    the rest of the row keeps its place. The line between them runs round the big hat's lowest feathers."""
+    im = Image.open(RAW + 'near.png').convert('RGBA').crop((0, 317, 3840, 1648))
+    a = np.asarray(im).copy()
+    H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W]
+    feather = ((xx > 810) & (yy < 840)) | ((xx > 710) & (yy < 650))
+    man = (xx < 860) & ~feather
+    soft = lambda m: np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.5))).astype(float) / 255
+    for name, mask, x0, x1, y0 in (('film-fan.webp', man, 0, 860, 390), ('film-near.webp', ~man, 700, W, 0)):
+        b = a.copy()
+        b[..., 3] = (b[..., 3] * soft(mask)).astype('uint8')
+        part = Image.fromarray(b).crop((x0, y0, x1, H))
+        al = part.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
+        part.putalpha(al)
+        k = 3000 / 3840
+        part = part.resize((round(part.size[0] * k), round(part.size[1] * k)), Image.LANCZOS)
+        part.save(OUT + name, 'WEBP', quality=88, method=6)
+        print(name, part.size, 'aspect', round(part.size[0] / part.size[1], 4), 'share of the row: x', x0, x1, 'from y', y0, 'of', W, H)
+
+
 def beam(rect, W, H, lens):
     """The projector's light: a soft cone from the lens to the screen, laid over the hall as light."""
     l, t, r, b = [v * 1600 // W for v in rect]
@@ -65,11 +110,12 @@ def beam(rect, W, H, lens):
 if __name__ == '__main__':
     h = Image.open(RAW + 'hall.png').convert('RGB')
     rect = screen(h)
-    h.resize((3200, 1800), Image.LANCZOS).save(OUT + 'film-hall.webp', 'WEBP', quality=84, method=6)
-    print('film-hall.webp (3200, 1800)')
+    tall(h.resize((3200, 1800), Image.LANCZOS)).save(OUT + 'film-hall.webp', 'WEBP', quality=84, method=6)
+    print('film-hall.webp (3200, 2700): the painting is the middle two thirds')
     cutout('far', 'film-far.webp', width=2400)
-    cutout('near', 'film-near.webp', width=3000)
+    split_near()
     cutout('proj', 'film-proj.webp', height=1800)
-    Image.open(RAW + 'card.png').convert('RGB').save(OUT + 'film-card.webp', 'WEBP', quality=86, method=6)
+    # the card takes the painted screen's own shape (1.84 : 1), so no strip of bare screen shows beside it
+    Image.open(RAW + 'card.png').convert('RGB').resize((1380, 750), Image.LANCZOS).save(OUT + 'film-card.webp', 'WEBP', quality=86, method=6)
     print('film-card.webp')
     beam(rect, h.size[0], h.size[1], (1152, 320))

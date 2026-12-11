@@ -1,7 +1,7 @@
 # Films on the cinema screen (chapter V)
 
 TEST CLIPS, chosen on the owner's word (11 Dec 2026): "just as a test… take most newly uploaded… later we can add or remove".
-Each is 12 seconds, silent, 960 × 540, cut from a film in NJO's own Drive folder of media production:
+Each is 12 seconds, silent, 1104 × 600 (the painted screen's own shape; the films' black bars are cut away), as mp4 and as webm with a still picture, cut from a film in NJO's own Drive folder of media production:
 
 | File | Cut from | Seconds |
 |---|---|---|

@@ -333,17 +333,18 @@ export const SCENES = [
     frame: 'design',
     stills: [[-1, 'film-1'], [F(4270), 'film-2'], [F(4400), 'film-3'], [F(4530), 'film-4'], [F(4660), 'film-5']],
     textAlpha: 0.95,
-    ext: { side: 1, top: 1, bottom: 1 },
+    // the picture has a dark quarter added above and below for narrow screens; wide screens never go there
+    ext: { side: 1, top: 1.5, bottom: 1.5 },
     stops: {
       // the projector's pink reel, where the halo was
-      open: { at: [0.66, 0.5], depth: 3.2, box: [0.5, 0.5], narrow: { at: [0.62, 0.55], box: [0.26, 0.4] } },
+      open: { at: [0.66, 0.5], depth: 3.2, box: [0.5, 0.5], slide: 1, rise: 1, narrow: { at: [0.62, 0.55], box: [0.26, 0.4] } },
       // the whole hall from the back; on a narrow screen, the stage and the first heads
-      hall: { at: [-0.06, 0.1], depth: 10, box: [1.3, 0.78], narrow: { at: [-0.156, 0.16], box: [0.62, 0.9] } },
+      hall: { at: [0.06, 0.1], depth: 10, box: [1.3, 0.78], slide: 1, rise: 1, narrow: { at: [-0.156, 0.02], box: [0.56, 0.5] } },
       // forward, row by row: the projector, then the near row, then the far row pass behind
-      one: { at: [-0.156, 0.27], depth: 10, box: [1.0, 0.62], dolly: 0.25, slide: 1, rise: 1, narrow: { at: [-0.156, 0.22], box: [0.58, 0.8], dolly: 0.2 } },
-      two: { at: [-0.156, 0.26], depth: 10, box: [0.8, 0.56], dolly: 0.45, slide: 1, rise: 1, narrow: { at: [-0.156, 0.26], box: [0.55, 0.7], dolly: 0.4 } },
-      three: { at: [-0.156, 0.33], depth: 10, box: [0.64, 0.43], dolly: 0.62, slide: 1, rise: 1, narrow: { at: [-0.156, 0.3], box: [0.53, 0.6], dolly: 0.58 } },
-      end: { at: [-0.156, 0.37], depth: 10, box: [0.58, 0.36], dolly: 0.68, slide: 1, rise: 1, narrow: { at: [-0.156, 0.32], box: [0.52, 0.56], dolly: 0.64 } },
+      one: { at: [-0.156, 0.27], depth: 10, box: [1.0, 0.62], dolly: 0.25, slide: 1, rise: 1, narrow: { at: [-0.156, 0.04], box: [0.56, 0.5], dolly: 0.2 } },
+      two: { at: [-0.156, 0.26], depth: 10, box: [0.8, 0.56], dolly: 0.45, slide: 1, rise: 1, narrow: { at: [-0.156, 0.06], box: [0.56, 0.5], dolly: 0.4 } },
+      three: { at: [-0.156, 0.33], depth: 10, box: [0.64, 0.43], dolly: 0.62, slide: 1, rise: 1, narrow: { at: [-0.156, 0.08], box: [0.56, 0.5], dolly: 0.55 } },
+      end: { at: [-0.156, 0.37], depth: 10, box: [0.58, 0.36], dolly: 0.68, slide: 1, rise: 1, narrow: { at: [-0.156, 0.08], box: [0.56, 0.5], dolly: 0.6 } },
     },
     route: [[F(3850), 'open', null, { zoom: 0.9 }], [F(4020), 'open', 'linear'], [F(4135), 'hall'], [F(4255), 'hall', 'linear', { zoom: 0.97 }],
       [F(4305), 'one'], [F(4425), 'one', 'linear', { push: 0.25 }], [F(4460), 'two'], [F(4555), 'two', 'linear', { push: 0.2 }],
@@ -351,25 +352,27 @@ export const SCENES = [
     layers: [
       { id: 'hall', src: A + 'film-hall.webp', depth: 10, fit: 'cover', over: 1 },
       // the films: each runs only while it is on the screen
-      { id: 'reel1', src: 'film/poster-cheese.webp', video: ['film/film-cheese.mp4', 'film/film-cheese.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel1', src: 'film/poster-cheese.webp', video: ['film/film-cheese.mp4', 'film/film-cheese.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
         opacity: keys(F, [[4355, 0], [4362, 1], [4448, 1], [4455, 0]]) },
-      { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel2', src: 'film/poster-betagran.webp', video: ['film/film-betagran.mp4', 'film/film-betagran.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
         opacity: keys(F, [[4485, 0], [4492, 1], [4578, 1], [4585, 0]]) },
-      { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.264, portrait: { size: 0.246 }, x: -0.1557, y: 0.3898, shade: 0.96,
+      { id: 'reel3', src: 'film/poster-rabbit.webp', video: ['film/film-rabbit.mp4', 'film/film-rabbit.webm'], depth: 9.99, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898, shade: 0.96,
         opacity: keys(F, [[4615, 0], [4622, 1], [4715, 1], [4722, 0]]) },
       // the title card: on the screen whenever a line is to be read, lifted when a film runs
-      { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, size: 0.268, portrait: { size: 0.25 }, x: -0.1557, y: 0.3898,
+      { id: 'card', src: A + 'film-card.webp', depth: 9.98, fit: 'sprite', alpha: true, size: 0.2645, x: -0.1557, y: 0.3898,
         opacity: keys(F, [[4368, 1], [4388, 0], [4428, 0], [4442, 1], [4498, 1], [4515, 0], [4558, 0], [4572, 1], [4628, 1], [4645, 0], [4696, 0], [4712, 1]]) },
       { kind: 'type', block: true, el: '#film .s-word', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4095, 0], [4135, 0.95], [4262, 0.95], [4292, 0]]) },
       { kind: 'type', block: true, el: '#film .s-one', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4298, 0], [4316, 0.95], [4356, 0.95], [4372, 0]]) },
       { kind: 'type', block: true, el: '#film .s-two', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4438, 0], [4452, 0.95], [4486, 0.95], [4500, 0]]) },
       { kind: 'type', block: true, el: '#film .s-three', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4568, 0], [4582, 0.95], [4616, 0.95], [4630, 0]]) },
-      { kind: 'type', block: true, el: '#film .s-end', depth: 9.97, at: [-0.1557, 0.39], wide: 0.17, opacity: keys(F, [[4708, 0], [4726, 0.95]]) },
+      { kind: 'type', block: true, el: '#film .s-end', depth: 9.97, at: [-0.1557, 0.39], wide: 0.2, opacity: keys(F, [[4708, 0], [4726, 0.95]]) },
       // the light of the projection: it flickers on the screen, and its cone crosses the hall
       { kind: 'glow', depth: 9.9, x: -0.1557, y: 0.39, size: 0.75, color: 0xfff0d6, flicker: 0.6, opacity: 0.1 },
       { src: A + 'film-beam.webp', depth: 9.9, fit: 'cover', over: 1, alpha: true, add: true, opacity: keys(F, [[4255, 0.5], [4330, 0.2], [4460, 0]]) },
       { id: 'far', src: A + 'film-far.webp', depth: 7.5, fit: 'sprite', alpha: true, size: 0.4585, x: 0, y: -0.398, shade: 0.9 },
-      { id: 'near', src: A + 'film-near.webp', depth: 5.5, fit: 'sprite', alpha: true, size: 0.62, x: 0.1, y: -0.53, float: { rot: 0.0015, speed: 0.4 }, poke: { rot: 0.006, reach: 0.5 } },
+      // the man with the popcorn sits a row further back, so the bucket and the hand that holds it are seen
+      { id: 'fan', src: A + 'film-fan.webp', depth: 6.5, fit: 'sprite', alpha: true, size: 0.373, x: -0.4, y: -0.5, portrait: { x: -0.3 }, poke: { rot: 0.01, reach: 0.8 } },
+      { id: 'near', src: A + 'film-near.webp', depth: 5.5, fit: 'sprite', alpha: true, size: 0.62, x: 0.5135, y: -0.45, float: { rot: 0.0015, speed: 0.4 }, poke: { rot: 0.006, reach: 0.5 } },
       { id: 'proj', src: A + 'film-proj.webp', depth: 3.2, fit: 'sprite', alpha: true, size: 0.944, x: 0.747, y: 0.088, poke: { rot: 0.004, reach: 0.6 } },
       { kind: 'glow', attach: { to: 'proj', u: 0.46, v: 0.36 }, size: 0.16, color: 0xffc46a, flicker: 0.6, opacity: 0.5 },
       { kind: 'motes', depth: 5, count: 80, color: 0xfff1d0, opacity: 0.5, dot: 0.7 },

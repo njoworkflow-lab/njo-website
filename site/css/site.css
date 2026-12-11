@@ -133,8 +133,10 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 /* chapter V: a cinema. Every word is a silent-film title card on its screen */
 #film .say { --top: 30vh; --left: 35vw; --w: 30vw; text-align: center; }
 #film .say .eyebrow { justify-content: center; }
-#film .s-word .lead { margin-top: 1.6vw; max-width: none; }
+#film .s-word .lead { margin-top: 1.6vw; max-width: none; text-wrap: balance; }
 #film .head { line-height: 1.08; }
+/* the closing words on the card: both lines one size (the page's fitting would make a short English line huge) */
+#film .fin .fit { font-size: 4.2vw !important; margin-left: auto; margin-right: auto; }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   /* on the stage the words are printed on the poster: the word in its title band, the lines in its plaques */
   .is-live #brand .s-word .eyebrow { display: none; }
@@ -158,9 +160,9 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 @media (min-width: 761px) and (min-aspect-ratio: 1/1) {
   /* chapter V without motion: each line is set on the title card of its own still picture */
-  .is-stills #film .s-word { --top: 12vh; --left: 32.5vw; --w: 22vw; }
+  .is-stills #film .s-word { --top: 21vh; --left: 25vw; --w: 22vw; }
   .is-stills #film .s-word .lead { font-size: 1.5vw; margin-top: 1vw; }
-  .is-stills #film .s-one { --top: 27vh; --left: 34vw; --w: 32vw; }
+  .is-stills #film .s-one { --top: 30vh; --left: 34vw; --w: 32vw; }
   .is-stills #film .s-two { --top: 30vh; --left: 33vw; --w: 34vw; }
   .is-stills #film .s-three { --top: 31vh; --left: 28vw; --w: 44vw; }
   .is-stills #film .s-end { --top: 33vh; --left: 32vw; --w: 36vw; }
@@ -183,12 +185,15 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   #brand .s-word { --w: 60vw; }
   #brand .s-three p { position: relative; top: 62vh; }
   /* chapter V without motion on a narrow screen: the card fills the width, the line stands in its middle */
-  .is-stills #film .s-word { --top: 17vh; --left: 16vw; --w: 68vw; }
-  .is-stills #film .s-word .lead { font-size: 3.6vw; }
-  .is-stills #film .s-one { --top: 24vh; }
-  .is-stills #film .s-two { --top: 27vh; }
-  .is-stills #film .s-three { --top: 26vh; }
-  .is-stills #film .s-end { --top: 28vh; --left: 18vw; --w: 64vw; }
+  #film .fin .fit { font-size: 14vw !important; }
+  .is-stills #film .say { --left: 10vw; --w: 80vw; }
+  .is-stills #film .s-word { --top: 29vh; --left: 18vw; --w: 64vw; }
+  .is-stills #film .s-word .lead { font-size: 3.4vw; }
+  .is-stills #film .s-one { --top: 28.5vh; }
+  .is-stills #film .s-two { --top: 31vh; }
+  .is-stills #film .s-three { --top: 27.5vh; }
+  .is-stills #film .s-end { --top: 29.5vh; }
+  .is-stills #film .fin .fit { font-size: 11vw !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint::after, .veil img { animation: none; }
