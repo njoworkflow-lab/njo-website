@@ -25,7 +25,7 @@ const narrow = () => window.innerWidth <= 760 || window.innerWidth <= window.inn
 // the scroll that the scenes and their texts follow (the "story scroll") leaves the sheets out, so the
 // numbers of js/scenes.js stay true whatever the length of a sheet.
 let sheets = [];
-const tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.15 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on
+const tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.28 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on
 const rawTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 // a place on the page -> its place in the story
 const lay = (p) => { let q = p; for (const s of sheets) q -= clamp(p - s.top, 0, s.h); return q; };
@@ -215,7 +215,7 @@ function runStills() {
       });
     }
     flash.style.opacity = st.b && !reduce ? Math.exp(-Math.pow((st.melt - 0.3) / 0.12, 2)) * 0.5 : 0;
-    mark(st.b && st.melt > 0.5 ? st.b : st.a);
+    { let cur = null; for (const e of document.querySelectorAll('[data-scene]')) { if (e.getBoundingClientRect().top <= 2) cur = e.dataset.scene; } mark(cur || st.a); }
     texts(y, window.scrollY);
   };
   onRelaid = draw;
@@ -276,7 +276,7 @@ async function runStage() {
     const ys = story(y);
     const st = stateAt(ys);
     texts(ys, y);
-    mark(st.b && st.melt > 0.5 ? st.b : st.a);
+    { let cur = null; for (const e of document.querySelectorAll('[data-scene]')) { if (e.getBoundingClientRect().top <= 2) cur = e.dataset.scene; } mark(cur || st.a); }
     if (covered) return; // a sheet hides the whole painting: nothing to draw
     stage.set(st);
     stage.render((now - t0) / 1000);

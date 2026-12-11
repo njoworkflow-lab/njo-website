@@ -197,3 +197,37 @@
 .sectors .yours { border: 1.5px dashed var(--pink); color: var(--pink); }
 .feat.photo { background-position: center 30%; } .feat.photo::after { background: none; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .t4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t4 .g-num { font-size: 12vw; } .rs-head.sm { font-size: 7vw; margin: 0 10px; } .sectors { margin: 20px 10px 0; gap: 8px; } .sectors li { padding: 12px 16px; } }
+
+/* ===== after the strict comparison with the reference ===== */
+:root { --sheet: #F7F7EE; --band: #DCDCD0; --pale: #FCEEF0; }
+.hero { color: var(--pale); margin-top: -20vh; padding-right: 0; padding-bottom: 5vh; pointer-events: none; }
+.hero a { pointer-events: auto; }
+.hword { opacity: .97; } .hline { opacity: .97; font-weight: 500; letter-spacing: -.035em; line-height: .99; max-width: 60vw; margin-top: 5vw; }
+.melt.short { height: 78vh; }
+.bar { padding: 8px 12px; min-height: 50px; color: var(--pale); } .bar .logo img { width: 34px; }
+.pill, .lang { min-height: 34px; } .cta { background: #F7F7EE; border-color: #F7F7EE; color: #14110f; font-weight: 500; padding: 9px 16px; transition: none; } .lang button { padding: 7px 11px 6px; font-weight: 500; }
+.lang button[aria-pressed="true"] { background: #F7F7EE; }
+.edition { top: 60px; left: 12px; font-size: 25px; line-height: .94; color: var(--pale); }
+.chapters { left: 12px; width: 168px; color: var(--pale); } .chapters li > * { font-size: 18px; line-height: .98; letter-spacing: -.02em; } .chapters i { font-size: 12px; }
+.name-on-sheet .edition, .list-on-sheet .chapters, .bar-on-sheet .bar { color: var(--pale); }
+.rs-in > .rs-head, .rs-in > .rs-lead { margin-right: 15vw; } .rs-head { font-size: 3.3vw; } .rs-in > .rs-kick { margin-top: 2.2vw; }
+.tiles { row-gap: 4.45vw; }
+.cap h4, .tile h4 { font: 700 max(13px, .98vw)/1.1 var(--grot); margin-top: 1.39vw; } .cap { margin-top: 1.39vw; } .cap h4 { margin-top: 0; }
+.cap p, .tile p { font: 500 max(13px, .98vw)/1.28 var(--grot); color: #5C5C4E; opacity: 1; }
+.dense dt { font: 700 max(13px, .98vw)/1.2 var(--grot); } .dense dd { font: 500 max(13px, .98vw)/1.28 var(--grot); color: #8a8a7c; opacity: 1; }
+.band { padding-bottom: 4.4vw; } .rxl p { color: #5C5C4E; opacity: 1; }
+.glass { max-width: 90%; } .g-num.long { font-size: 4.6vw; } .g-num.xlong { font-size: 3.7vw; } .t3 .g-num.long { font-size: 2.9vw; } .t3 .g-num.xlong { font-size: 2.35vw; } .t2 .g-num.long { font-size: 4.2vw; }
+.g-word { font-size: 1.9vw; }
+.fin-hero { height: auto; min-height: 150vh; padding-bottom: 30vh; } .fin-hero .hword { font-size: 9.4vw; line-height: .93; } .fin-hero .hline { margin-top: 3vw; }
+.finlinks { display: flex; flex-wrap: wrap; gap: 1vw; margin: 3vw 0 0 .2vw; } .finlinks a { font: 500 max(14px, 1.1vw)/1 var(--grot); color: #14110f; background: #F7F7EE; border-radius: 99px; padding: .9vw 1.5vw; text-decoration: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .bar { background: #100d0c; min-height: 56px; padding: 8px 12px; } .bar-on-sheet .bar { color: var(--pale); background: #100d0c; } .bar-on-sheet .bar .logo img { filter: none; }
+  .bar-on-sheet .lang { color: var(--pale); } .bar-on-sheet .lang button[aria-pressed="true"] { background: #F7F7EE; color: #14110f; }
+  .hero { margin-top: -20vh; padding: 58vh 16px 5vh 16px; } .hline { margin-top: 5vw; line-height: 1.02; }
+  .rs-in > .rs-head, .rs-in > .rs-lead { margin-right: 10px; } .rs-head { font-size: 8vw; }
+  .feat { aspect-ratio: auto; min-height: 62vw; padding: 22px 0; } .glass.wide { width: 92%; } .glass { max-width: 92%; }
+  .g-num.long, .t3 .g-num.long, .t2 .g-num.long { font-size: 10.5vw; } .g-num.xlong, .t3 .g-num.xlong { font-size: 8.6vw; }
+  .g-steps li, .g-usha li { font-size: 13px; } .g-bars > div { grid-template-columns: 26vw 1fr 16vw; }
+  .tiles { row-gap: 26px; } .cap h4, .tile h4 { font-size: 15px; margin-top: 12px; } .cap p, .tile p, .dense dd { font-size: 14px; } .dense dt { font-size: 15px; }
+  .fin-hero .hword { font-size: 15vw; } .finlinks { gap: 10px; margin-top: 22px; } .finlinks a { padding: 12px 16px; }
+}

@@ -33,7 +33,7 @@ TEX = {'sand': ('haulers-clean', (.1, .72, .7, .98)), 'sky': ('haulers-clean', (
        'night': ('astronomer-clean', (.55, .0, 1, .35)), 'robe': ('astronomer-clean', (.5, .55, .85, .9)), 'tea': ('tea-clean', (.0, .0, .45, .3)),
        'books': ('bookworm-clean', (.0, .25, .45, .6)), 'gold': ('babel-clean', (.56, .4, .86, .7))}
 import numpy as np
-def grade(im, target=0.45, protect=True):
+def grade(im, target=0.37, protect=True):
     """One tonal world for every picture, as in a gallery at evening: light paintings are brought down so that
     pale lettering reads on all of them. The pink thing is left exactly as it is."""
     import cv2
@@ -70,6 +70,8 @@ for sid in PICS:  # small copies of the heroes for cards
 # ---------- scene sheets for the stage ----------
 def hero_scene(sid):
     ia, (u, v), light = info[sid]; over = 1.05; pu = PU.get(sid, u)
+    # where in the scene's own length the word enters and where the sheet takes over (page laid out in window heights, see ref-extra.css)
+    pe, pf = (0.48, 0.77) if sid == 'product' else (0.29, 0.68)
     a = 16 / 9
     if a > ia: ys = max(-(a * over / ia - 1), min(a * over / ia - 1, (v - 0.5) * 2 * a * over / ia)); xs = 0
     else: ys = 0; xs = max(-(over * ia / a - 1), min(over * ia / a - 1, (0.5 - u) * 2 * over * ia / a))
@@ -77,7 +79,7 @@ def hero_scene(sid):
     if ap > ia: yp = max(-(ap * over / ia - 1), min(ap * over / ia - 1, (v - 0.5) * 2 * ap * over / ia)); xp = 0
     else: yp = 0; xp = max(-(over * ia / ap - 1), min(over * ia / ap - 1, (0.5 - pu) * 2 * over * ia / ap))
     return {'id': sid, 'stills': [[0, 'ref-' + sid]], 'textAlpha': 0.92,
-            'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0.5], [0.07, 0.5], [0.4, 0, 'out']], 'z': [[0, -1.45], [0.07, -1.45], [0.4, 0, 'out']]},
+            'camera': {'fov': 40, 'x': [[0, 0]], 'y': [[0, 0.47], [pe, 0.47], [pf, -0.08, 'out']], 'z': [[0, -1.3], [pe, -1.3], [pf, 0, 'out']]},
             'layers': [{'id': 'pic', 'src': f'art/ref/{sid}.webp', 'depth': 10, 'fit': 'cover', 'over': over, 'x': round(xs, 4), 'y': round(ys, 4),
                         'portrait': {'x': round(xp, 4), 'y': round(yp, 4)}}]}
 scenes = [hero_scene(s) for s in PICS]
@@ -105,7 +107,10 @@ def tiles(n, items):
         out.append(f'<div class="tile"><div class="pic" style="{bg}">{inner}</div>{T("h4", *title)}{T("p", *text) if text[0] else ""}</div>')
     return ''.join(out) + '</div>'
 def glass(inner, cls=''): return f'<div class="glass {cls}">{inner}</div>'
-def num(big, ru, en): return glass(f'<b class="g-num">{big}</b>' + T('span', ru, en, 'g-lab'))
+EN_NUM = {'$7&nbsp;млн': '$7M', '$5,25&nbsp;млрд': '$5.25bn', '≈&nbsp;$400&nbsp;млн': '≈ $400M', '1&nbsp;000&nbsp;000': '1,000,000', '×26,7': '×26.7'}
+def num(big, ru, en):
+    plain = re.sub(r'&nbsp;|\s', '', big); cls = 'g-num' + (' long' if len(plain) > 5 else '') + (' xlong' if len(plain) > 8 else '')
+    return glass(T('b', big, EN_NUM.get(big, big), cls) + T('span', ru, en, 'g-lab'))
 def band(inner): return '<div class="band">' + inner + '</div>'
 def dense(rows):
     return '<dl class="dense">' + ''.join(f'<div>{T("dt", *l)}{T("dd", *r)}</div>' for l, r in rows) + '</dl>'
@@ -168,7 +173,8 @@ SH['brand'] = sheet(
                 (pic('bears'), '', ('Упакуем что угодно', 'We’ll package anything'), ('Даже это.', 'Even this.'))])
     + band(dense([(('Визитки и&nbsp;каталоги', 'Business cards and catalogues'), ('Всё, с&nbsp;чем бизнес выходит к&nbsp;клиенту.', 'Everything a business takes to a client.')),
              (('Презентации', 'Presentations'), ('От&nbsp;инвестора до&nbsp;дилера.', 'From investor to dealer.')),
-             (('Упаковка', 'Packaging'), ('Для совершенно разных продуктов: от&nbsp;кофе до&nbsp;автохимии.', 'For very different products, from coffee to car chemicals.'))])))
+             (('Упаковка', 'Packaging'), ('Для совершенно разных продуктов: от&nbsp;кофе до&nbsp;автохимии.', 'For very different products, from coffee to car chemicals.')),
+             (('Аудит полки', 'A shelf audit'), ('Исследование перед каждым макетом.', 'Research before every layout.'))])))
 
 SH['media'] = sheet(
     head('Креатив и&nbsp;медиапродакшн', 'Creative and media production', 'Идеи, съёмки, AI и&nbsp;<em>реальный продакшн</em>', 'Ideas, shooting, AI and <em>real production</em>',
@@ -176,7 +182,7 @@ SH['media'] = sheet(
     + feat(pic('media'), play('Sting × Рамадан'), ('10+ лет медиапродакшна', '10+ years of media production'), ('Под ключ: от&nbsp;идеи до&nbsp;эфира.', 'Turnkey: from the idea to the air.'), 'film')
     + tiles(2, [(tex('tea'), play('Juhayna'), ('Juhayna', 'Juhayna'), ('Рекламный фильм.', 'A commercial film.')), (tex('night'), play('FOGG'), ('FOGG', 'FOGG'), ('Рекламный фильм.', 'A commercial film.')),
                 (tex('sand'), play('Oniro'), ('Oniro', 'Oniro'), ('Ролик с&nbsp;игроками клуба «Замалек».', 'A film with the Zamalek players.')), (tex('blue'), play('Abu Auf'), ('Abu Auf', 'Abu Auf'), ('Ролик для обновлённого бренда.', 'A film for the renewed brand.'))])
-    + note('Сами ролики встанут в&nbsp;эти карточки, когда придут файлы.', 'The films themselves go into these cards when the files arrive.'))
+)
 
 SH['promo'] = sheet(
     head('Digital и&nbsp;продвижение', 'Digital and promotion', 'Сначала модель продаж, <em>потом медиамикс</em>', 'First the sales model, <em>then the media mix</em>',
@@ -205,7 +211,7 @@ RX = [('Делаем мемы, тренды и&nbsp;охваты. Как это 
 SH['diagnosis'] = sheet(
     head('Форма № NJO-026/У · Пациент: ваш бизнес · Врач: NJO', 'Form No. NJO-026 · Patient: your business · Doctor: NJO', 'Что мы слышим от&nbsp;собственников&nbsp;— и&nbsp;<em>что назначаем</em>', 'What we hear from business owners, and <em>what we prescribe</em>')
     + band('<ol class="rxl">' + ''.join(f'<li><b>{i + 1:02d}</b>{T("q", s, se)}{T("p", r, re_)}</li>' for i, (s, se, r, re_) in enumerate(RX)) + '</ol>'
-    + '<div class="cure"><b>Rx</b>' + T('p', 'Курс лечения: одна команда полного цикла и&nbsp;одна цифра в&nbsp;отчёте&nbsp;— выручка. Повторный приём&nbsp;— по&nbsp;результатам первого квартала.', 'The course of treatment: one full-cycle team and one number in the report, revenue. A follow-up appointment after the first quarter.') + '</div>'), torn=True)
+    + '<div class="cure"><b>Rx</b>' + T('p', 'Курс лечения: одна команда полного цикла и&nbsp;одна цифра в&nbsp;отчёте&nbsp;— выручка. Повторный приём&nbsp;— по&nbsp;результатам первого квартала.', 'The course of treatment: one full-cycle team and one number in the report, revenue. A follow-up appointment after the first quarter.') + '</div>'))
 
 SH['cases'] = sheet(
     head('Кейсы', 'Cases', 'В&nbsp;среднем&nbsp;— 5&nbsp;лет вместе. <em>Дольше всех&nbsp;— 10</em>', 'Five years together on average. <em>The longest, ten</em>')
@@ -222,6 +228,7 @@ SH['cases'] = sheet(
              (('Sien Group', 'Sien Group'), ('$50&nbsp;млн экспортных продаж: Африка и&nbsp;страны Залива.', '$50M in export sales: Africa and the Gulf.')),
              (('Bausch + Lomb', 'Bausch + Lomb'), ('×15–20 по&nbsp;всему маркетингу, ×50–60 в&nbsp;digital.', '×15–20 across all marketing, ×50–60 in digital.')),
              (('Bison', 'Bison'), ('Клей держит крепко. Клиенты тоже.', 'The glue holds firmly. So do the clients.')),
+             (('WD-40', 'WD-40'), ('$1 в&nbsp;маркетинг&nbsp;— $100 в&nbsp;продажах.', '$1 into marketing, $100 in sales.')),
              (('17 из&nbsp;18', '17 of 18'), ('клиентов этой подборки работают с&nbsp;нами прямо сейчас.', 'clients in this selection work with us right now.'))])))
 
 SH['geo'] = sheet(
@@ -234,7 +241,8 @@ SH['geo'] = sheet(
                 (tex('tea'), num('229', 'магазинов сети в&nbsp;Египте', 'stores of the chain in Egypt'), ('Mansour Group', 'Mansour Group'), ('Исследования, концепции брендов, упаковка и&nbsp;продвижение розничных форматов.', 'Research, brand concepts, packaging and promotion of the retail formats.'))])
     + band(dense([(('Qatar Charity', 'Qatar Charity'), ('Коммуникационные кампании и&nbsp;цифровой контент.', 'Communication campaigns and digital content.')),
              (('ООН', 'UN'), ('Коммуникации и&nbsp;креативные материалы для инициатив ООН.', 'Communications and creative materials for UN initiatives.')),
-             (('МВД и&nbsp;Таможня Катара', 'Qatar’s Ministry of Interior and Customs'), ('Ребрендинг: айдентика и&nbsp;коммуникации.', 'Rebranding: identity and communications.'))])))
+             (('МВД и&nbsp;Таможня Катара', 'Qatar’s Ministry of Interior and Customs'), ('Ребрендинг: айдентика и&nbsp;коммуникации.', 'Rebranding: identity and communications.')),
+             (('Abu Auf', 'Abu Auf'), ('От&nbsp;локального бренда к&nbsp;международному FMCG-бизнесу.', 'From a local brand to an international FMCG business.'))])))
 
 SH['russia'] = sheet(
     head('NJO в&nbsp;России&nbsp;— с&nbsp;2025&nbsp;года', 'NJO in Russia, since 2025', 'Глобальный взгляд. Российские задачи. <em>Реальные продукты</em>', 'A global view. Russian tasks. <em>Real products</em>',
@@ -253,7 +261,8 @@ SH['usha'] = sheet(
              (('Бизнес, технологии и&nbsp;креатив', 'Business, technology and creative'), ('в&nbsp;одной команде.', 'in one team.')),
              (('Усиление команды', 'A stronger team'), ('или направление под ключ, с&nbsp;ответственностью за&nbsp;результат.', 'or a turnkey direction, with responsibility for the result.')),
              (('Международный опыт', 'International experience'), ('плюс понимание российского рынка.', 'plus an understanding of the Russian market.')),
-             (('Гибкость', 'Flexibility'), ('без лишних обязательств: от&nbsp;одной задачи до&nbsp;развития бренда.', 'without extra obligations: from one task to brand development.'))])))
+             (('Гибкость', 'Flexibility'), ('без лишних обязательств: от&nbsp;одной задачи до&nbsp;развития бренда.', 'without extra obligations: from one task to brand development.')),
+             (('usha.one', 'usha.one'), ('Подробнее о&nbsp;продукте.', 'More about the product.'))])))
 
 SH['start'] = sheet(
     head('Как мы работаем', 'How we work', 'Смелые идеи хороши. <em>Работающие&nbsp;— ещё лучше</em>', 'Bold ideas are good. <em>Working ones are better</em>')
@@ -306,7 +315,7 @@ for i, (sid, numr, wr, we, lr, le) in enumerate(CH):
     prev = sid
 body.append('  <div class="melt short" data-from="start" data-to="onward" data-center="0.5,0.5" aria-hidden="true"></div>\n'
             '  <section class="scene chapter hero-ch" id="onward" data-scene="onward" data-tone="dark" data-label="New Journey Onward">\n'
-            '    <div class="hero fin-hero">' + T('h2', 'Продолжение следует', 'To be continued', 'hword') + T('p', 'New Journey Onward. У&nbsp;каждого пути есть капитан.', 'New Journey Onward. Every journey has a captain.', 'hline') + '</div>\n  </section>\n</main>\n'
+            '    <div class="hero fin-hero">' + T('h2', 'Продолжение<br>следует', 'To be<br>continued', 'hword') + T('p', 'New Journey Onward. У&nbsp;каждого пути есть капитан.', 'New Journey Onward. Every journey has a captain.', 'hline') + '<p class="finlinks"><a href="https://t.me/njo_manager">Telegram</a><a href="https://wa.me/79278828327">WhatsApp</a><a href="https://njobusinesssolutions.com">njobusinesssolutions.com</a></p>' + '</div>\n  </section>\n</main>\n'
             '<script type="module" src="js/ref.js"></script>\n</body>\n</html>\n')
 page = head_html + '\n'.join(nav) + '\n' + ''.join(body)
 page = page.replace('<div class="lang" role="group"', '<a class="pill cta" href="#contact" data-en="Discuss a project">Обсудить проект</a>\n  <div class="lang" role="group"')
@@ -318,6 +327,9 @@ js = open(BASE + 'main.js', encoding='utf-8').read().replace("import { SCENES } 
 js = js.replace("marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';",
                 "marker.textContent = (el && ((root.lang === 'en' && el.dataset.labelEn) || el.dataset.label)) || '';\n  root.dataset.tone = (el && el.dataset.tone) || 'dark';")
 assert "root.dataset.tone" in js
+a5 = "mark(st.b && st.melt > 0.5 ? st.b : st.a);"
+assert a5 in js
+js = js.replace(a5, "{ let cur = null; for (const e of document.querySelectorAll('[data-scene]')) { if (e.getBoundingClientRect().top <= 2) cur = e.dataset.scene; } mark(cur || st.a); }")
 # As in the reference, the picture hands over to the next one WHILE the sheet is still leaving: the story starts to move
 # again when the last part of a sheet (its "tail") is still on screen, and the melt that follows is pulled up over that tail.
 a1 = "sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el); return { el, top: t, h: el.offsetHeight, hold: t - vh * 0.5 }; });"
@@ -325,7 +337,7 @@ b1 = ("for (const m of document.querySelectorAll('.melt')) { const sec = m.previ
       "  sheets = [...document.querySelectorAll('[data-sheet]')].map((el) => { const t = rawTop(el), full = el.offsetHeight; return { el, top: t, full, h: full - tail(el, vh), hold: t - vh * 0.5 }; });")
 assert a1 in js; js = js.replace(a1, b1)
 a2 = "let sheets = [];"
-assert a2 in js; js = js.replace(a2, "let sheets = [];\nconst tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.15 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on", 1)
+assert a2 in js; js = js.replace(a2, "let sheets = [];\nconst tail = (el, vh) => (el.closest('.hero-ch') ? vh * 0.28 : Math.min(el.offsetHeight * 0.5, vh * 0.9)); // the part of a sheet during which the story already moves on", 1)
 a3 = "const a = s.top - y, b = a + s.h;"
 assert a3 in js; js = js.replace(a3, "const a = s.top - y, b = a + s.full;")
 a4 = "if (a <= 0 && b >= vh) covered = true;"
