@@ -1,7 +1,7 @@
 // Ties the page to the stage: reads where the visitor has scrolled, works out which
 // scene is on, how far through it, and how far a melt between two scenes has gone.
 // One smoothed scroll value drives everything that is seen: the paintings, the camera and the texts.
-import { SCENES } from './scenes.js?v=17';
+import { SCENES } from './scenes.js?v=18';
 import Lenis from '../vendor/lenis.mjs';
 
 const root = document.documentElement;
@@ -190,7 +190,7 @@ function runStills() {
 // ---------- the live stage ----------
 async function runStage() {
   let Stage;
-  try { ({ Stage } = await import('./stage.js?v=17')); } catch (e) { return runStills(); }
+  try { ({ Stage } = await import('./stage.js?v=18')); } catch (e) { return runStills(); }
   try {
     stage = new Stage(canvas, SCENES, { maxDpr: 1.5, maxTex: coarse ? 1600 : 2048, mode: narrow() ? 'narrow' : 'wide' });
   } catch (e) { stage = null; return runStills(); }

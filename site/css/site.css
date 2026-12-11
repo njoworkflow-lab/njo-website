@@ -259,9 +259,10 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 }
 /* CHAPTER VIII: the words are printed on the menu's pages and on the receipt */
 #feast .b-word { height: calc(200vh * var(--pace)); }
-#feast .b-last { height: calc(180vh * var(--pace)); }
+#feast .b-last { height: calc(240vh * var(--pace)); }
 #feast .say { --w: 60vw; --c: #3b2b22; --mark: #ef3067; }
-#feast .page, #feast .receipt { width: 22vw; margin: 0; text-align: center; }
+#feast .page, #feast .receipt { width: 26vw; margin: 0; text-align: center; }
+#feast .page .small { font-size: 1.2vw; opacity: .9; }
 #feast .page .eyebrow { justify-content: center; font-size: 1.15vw; letter-spacing: .18em; margin: 0 0 1.6vw; }
 #feast .page .word { font: 700 5.2vw/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
 #feast .page .head { font: 700 3.1vw/1.02 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }

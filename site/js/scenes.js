@@ -29,7 +29,7 @@ const B = (y) => (y - 2950) / 1070;       // chapter IV runs from the start of t
 const F = (y) => (y - 3850) / 1040;       // chapter V runs from the start of the fifth melt to the end of the sixth
 const G = (y) => (y - 4720) / 1220;       // chapter VI runs from the start of the sixth melt to the end of the seventh
 const H = (y) => (y - 5720) / 1440;       // chapter VII runs from the start of the seventh melt to the end of the eighth
-const J = (y) => (y - 6990) / 1105;       // chapter VIII runs from the start of the eighth melt
+const J = (y) => (y - 6990) / 1165;       // chapter VIII runs from the start of the eighth melt
 const T = Math.tan((20 * Math.PI) / 180);   // half the height of the view at distance 1 (the stage's resting lens)
 // a slide that starts earlier, inside the still stretch before it (a share f of it), so that it is never a jump
 const early = (list, f = 0.32) => list.map((k, i) => {
@@ -550,63 +550,68 @@ export const SCENES = [
     };
   })(),
 
-  // CHAPTER VIII · FORMATS AND THE FREE DEMONSTRATION: a banquet table of the early 1950s seen from straight above, in
-  // the manner of a joyful magazine gouache. A lazy Susan turns a quarter for each course and brings it to the guest;
-  // its silver cloche rises off it. The open menu reads the course that has just arrived; the bill costs nothing.
+  // CHAPTER VIII · FORMATS AND THE FREE DEMONSTRATION (the owner's idea): a joyful seaside world of the early 1950s,
+  // in the manner of a magazine gouache. We sail into its marina past the three formats, three ships, each with its
+  // words on a flag pick; then the world is pulled back and turns out to be a dessert served on a silver tray: the
+  // menu says "don't take our word for it", and the bill costs nothing.
   (() => {
-    const TU = 0.565, TS = 0.78;                          // where the turntable stands (share of the frame's width) and how tall it is (share of its height)
-    const tx = (TU - 0.5) * 2;
-    // the four courses on the turntable, where its picture holds them (from its top left), and the turn that brings each to the guest
-    const COURSES = [[0.492, 0.796], [0.202, 0.495], [0.503, 0.205], [0.799, 0.5]];
-    const TURN = [[7530, 7570], [7660, 7700], [7790, 7830]];
-    const rot = [[7000, 0]];
-    TURN.forEach(([a, b], i) => rot.push([a, (Math.PI / 2) * i, 'linear'], [b, (Math.PI / 2) * (i + 1)]));
-    const LIFT = [7420, 7570, 7700, 7830];
-    // a cloche: it keeps its own light (it turns back against the turntable), and rises toward us and is gone when its course arrives
-    const cloche = (i) => {
-      const [u, v] = COURSES[i], L = LIFT[i];
-      return [
-        { src: A + 'feast-shadow.webp', fit: 'sprite', alpha: true, attach: { to: 'tray', u, v: v + 0.012 }, size: 0.42, aspect: 1, opacity: keys(J, [[L, 0.55], [L + 14, 0]]) },
-        { src: A + 'feast-cloche.webp', fit: 'sprite', alpha: true, attach: { to: 'tray', u, v }, size: 0.405, aspect: 1,
-          rot: keys(J, rot.map(([y, r, e]) => [y, -r, e])), scale: keys(J, [[L, 1], [L + 34, 1.75, 'in']]), opacity: keys(J, [[L, 1], [L + 22, 1], [L + 34, 0]]) },
-      ];
+    const Z0 = 8.5, LEG = 30, EYE = 1.7;
+    // the flags (words) and the ships beside them: side, metres aside, the picture, its height in metres, how deep its foot sinks
+    const STOPS = [
+      { side: 1, flag: 9.5 },
+      { side: -1, flag: 7, ship: { src: 'sail', x: -8.5, ahead: 5, h: 6, sink: 0.11 } },
+      { side: 1, flag: 7, ship: { src: 'yacht', x: 11, ahead: 7, h: 7.5, sink: 0.11 } },
+      { side: -1, flag: 7.5, ship: { src: 'liner', x: -23, ahead: 16, h: 24, sink: 0.2 } },
+    ];
+    const FX = 3.4;                                       // the flags stand this far from the middle of the way
+    const LEAVE = [7400, 7520, 7650, 7790], ARRIVE = [7470, 7600, 7730, 7850];
+    const ride = [[J(7000), -1.5]];
+    LEAVE.forEach((y, i) => { ride.push([J(y), LEG * i + 0.5, 'linear'], [J(ARRIVE[i]), i < 3 ? LEG * (i + 1) - 1 : LEG * 3 + 12, 'inOut']); });
+    ride.push([J(8160), LEG * 3 + 13, 'linear']);
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const walk = (r, mode) => {
+      const n = mode === 'narrow', off = n ? 1.5 : 0;
+      let tx = 0;
+      STOPS.forEach((st, i) => { const d = Z0 + LEG * i - r - off; tx += st.side * (n ? (FX + 0.8) / Math.max(d, 4) : 0.3) * sm(24, 13, d) * sm(1.2, 6, d); });
+      // after the last flag the view settles straight ahead, aimed as on a wide screen, ready for the tray
+      const end = sm(LEG * 3 + 2, LEG * 3 + 9, r);
+      return { tan: n ? 0.5 : T, tx, ty: n ? 0.12 + (0.0687 - 0.12) * end : 0.05, z: -off };
     };
-    // the words: the menu's left page holds the chapter; its right page reads the course that has arrived; the receipt in the bill folder
-    const page = (el, x, from, to) => ({ kind: 'type', block: true, el, depth: 10, at: [x, 0.02], wide: 0.104,
-      opacity: from == null ? 0.95 : keys(J, [[from, 0], [from + 10, 0.95], [to - 10, 0.95], [to, 0]]) });
+    const layers = [];
+    // flags with their words, ships at their berths
+    STOPS.forEach((st, i) => {
+      const s = Z0 + LEG * i;
+      if (st.ship) { const sh = st.ship; layers.push({ id: 'ship' + i, src: A + 'feast-' + sh.src + '.webp', depth: 10, fit: 'sprite', alpha: true, run: { s: s + sh.ahead, x: sh.x, h: sh.h, sink: sh.sink }, bob: 0.004, bobSpeed: 0.9 + i * 0.2 }); }
+      layers.push({ id: 'flag' + i, src: A + 'feast-flag.webp', depth: 10, fit: 'sprite', alpha: true, run: { s, x: st.side * FX, h: st.flag, sink: 0.05 },
+        warp: [{ wave: true, box: [0.14, 0.0, 1.0, 0.42], amp: 0.006, freq: 9, speed: 2.2, feather: 0.05 }] });
+    });
+    const flagText = (i, el) => ({ kind: 'type', block: true, el, attach: { to: 'flag' + i, u: 0.52, v: 0.205, wide: 0.62, narrowWide: 0.62 }, size: 0.2, opacity: 0.94 });
+    // the reveal: the whole table, pulled back from the tray; then the menu, then the bill
+    const R0 = 7850, R1 = 7930;
+    const S = (v) => keys(J, v);
+    const reveal = { id: 'reveal', src: A + 'feast-reveal.webp', depth: 1.2, fit: 'sprite', alpha: true,
+      size: S([[R0, 2.5], [R1, 1, 'out'], [7965, 1], [8005, 1.7], [8045, 1.7], [8085, 2.4], [8160, 2.45, 'linear']]),
+      x: S([[R0, 0.265], [R1, 0, 'out'], [7965, 0], [8005, 0.986], [8045, 0.986], [8085, -2.064], [8160, -2.09, 'linear']]),
+      y: S([[R0, 0.3 + 0.137], [R1, 0.137, 'out'], [7965, 0.137], [8005, -0.867 + 0.137], [8045, -0.867 + 0.137], [8085, 1.114 + 0.137], [8160, 1.13 + 0.137, 'linear']]),
+      opacity: S([[R0, 0], [R0 + 22, 1]]) };
     return {
       id: 'feast',
       frame: 'design',
       textAlpha: 0.95,
-      ext: { side: 1, top: 1, bottom: 1 },
-      stops: {
-        all: { at: [0, 0], depth: 10, box: [1.78, 1], slide: 1, rise: 1 },
-        // the menu, to read the chapter; on a narrow screen its left page alone
-        menu: { at: [-0.62, 0], depth: 10, box: [0.78, 0.86], slide: 1, rise: 1, narrow: { at: [-0.8, 0.02], box: [0.24, 0.82] } },
-        // the turntable and the menu's right page together; on a narrow screen the turntable alone
-        turn: { at: [-0.12, 0], depth: 10, box: [1.44, 0.9], slide: 1, rise: 1, narrow: { at: [tx, 0], box: [0.84, 0.84] } },
-        // the same view on a wide screen; on a narrow screen the menu's right page, where the course is read
-        read: { at: [-0.12, 0], depth: 10, box: [1.44, 0.9], slide: 1, rise: 1, narrow: { at: [-0.536, 0.02], box: [0.24, 0.82] } },
-        bill: { at: [0.852, -0.4], depth: 10, box: [0.34, 0.62], slide: 1, rise: 1, narrow: { at: [0.852, -0.4], box: [0.2, 0.58] } },
-      },
-      route: [[J(7000), 'all', null, { zoom: 0.92 }], [J(7210), 'all', 'linear'], [J(7260), 'menu'], [J(7380), 'menu', 'linear'], [J(7420), 'turn'],
-        [J(7450), 'turn', 'linear'], [J(7470), 'read'], [J(7520), 'read', 'linear'],
-        [J(7540), 'turn'], [J(7600), 'turn', 'linear'], [J(7615), 'read'], [J(7650), 'read', 'linear'],
-        [J(7670), 'turn'], [J(7730), 'turn', 'linear'], [J(7745), 'read'], [J(7780), 'read', 'linear'],
-        [J(7800), 'turn'], [J(7860), 'turn', 'linear'], [J(7875), 'read'], [J(7915), 'read', 'linear'],
-        [J(7960), 'bill'], [J(8090), 'bill', 'linear', { zoom: 0.97 }]],
+      room: { horizon: 0, base: -EYE / (T * 10), depth: 10 },
+      ext: { side: 1.66, top: 2.4, bottom: 3 },
+      fog: [60, 220],
+      ride,
+      walk,
       layers: [
-        { id: 'table', src: A + 'feast-table.webp', depth: 10, fit: 'cover', over: 1 },
-        { id: 'tray', src: A + 'feast-tray.webp', depth: 10, fit: 'sprite', alpha: true, size: TS, x: tx, y: 0, rot: keys(J, rot),
-          shadow: null },
-        ...cloche(3), ...cloche(2), ...cloche(1), ...cloche(0),
-        page('#feast .s-word .page', -0.8),
-        page('#feast .s-one .page', -0.536, 7440, 7535),
-        page('#feast .s-two .page', -0.536, 7590, 7665),
-        page('#feast .s-three .page', -0.536, 7720, 7795),
-        page('#feast .s-four .page', -0.536, 7850, 7930),
-        { kind: 'type', block: true, el: '#feast .s-end .receipt', depth: 10, at: [0.852, -0.36], wide: 0.05, opacity: keys(J, [[7930, 0], [7955, 0.95]]) },
-        { kind: 'type', block: true, el: '#feast .s-end .fin', depth: 10, at: [0.852, -0.62], wide: 0.052, opacity: keys(J, [[7990, 0], [8020, 0.95]]) },
+        { id: 'world', src: A + 'feast-world.webp', depth: 10, fit: 'sprite', size: 1.3, x: 0, y: 2 * (0.815 - 0.5) * 1.3, scale: S([[7000, 1], [7850, 1.12, 'linear']]) },
+        { id: 'sea', kind: 'ground', src: A + 'feast-sea.webp', tile: 9, haze: 0x8fd3cf, fog: [20, 260] },
+        ...layers.reverse(),
+        flagText(0, '#feast .s-word .page'), flagText(1, '#feast .s-one .page'), flagText(2, '#feast .s-two .page'), flagText(3, '#feast .s-three .page'),
+        reveal,
+        { kind: 'type', block: true, el: '#feast .s-four .page', attach: { to: 'reveal', u: 0.21, v: 0.245, wide: 0.12 }, size: 0.28, opacity: S([[7985, 0], [8000, 0.95], [8050, 0.95], [8065, 0]]) },
+        { kind: 'type', block: true, el: '#feast .s-end .receipt', attach: { to: 'reveal', u: 0.928, v: 0.69, wide: 0.075 }, size: 0.15, opacity: S([[8075, 0], [8092, 0.95]]) },
+        { kind: 'type', block: true, el: '#feast .s-end .fin', attach: { to: 'reveal', u: 0.928, v: 0.8, wide: 0.07 }, size: 0.05, opacity: S([[8095, 0], [8115, 0.95]]) },
       ],
     };
   })(),

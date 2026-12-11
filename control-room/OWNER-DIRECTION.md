@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER VIII: ONLY BOATS, 19TH-CENTURY STYLE (11 Dec 2026, night)
+
+On seeing the marina parts (villas, hill, lighthouse) he wrote: "Do not make houses or something like that. It must be all within the same mood of boats. And the style must be from an era of the 19th century." So: the world we sail into is sea, sky and ships only (no houses, no land with buildings, no lighthouse); the manner is 19th-century Romantic marine oil painting; the reveal stays (the sea world served on a silver tray at a 19th-century dinner table). Note: this goes back in time from chapter VII's 1936, on his word.
+
 ### CHAPTER VIII: HIS IDEA REPLACES MINE (11 Dec 2026, night)
 
 He saw that my flat table seen from above would not match the chapter before it, and proposed: "Maybe we make a real mansion with that style of ships that you did, and fuse them with a concept of a world, sea and marina that is held on a tray, and we move into this world. Like switching the idea from a flat image to a whole mini city and world that we move through, and at the end it reveals that it's a tray." So chapter VIII is: a joyful 1950s seaside marina world (villas on the hill, a lighthouse, the three ships of the formats at their berths); we travel INTO it in depth and past the ships; at the end the camera pulls back and the whole world turns out to be a miniature served on a silver tray at a dinner table (the menu, the bill at 0 ₽: the free demonstration, a tasting before the contract). The flat top-down table is set aside.
