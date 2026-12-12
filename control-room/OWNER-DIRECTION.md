@@ -4,6 +4,11 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER IX: THE SPHERE REFUSED (12 Dec 2026)
+
+His words on the sphere arena with the card-stunt crowd: "no brother that's so bad, it's so cliché bad AI and not good at all, and the positioning of everything is bad really, maybe we can think about a different idea because this is not good and not matching with our website mood at all." Lesson: a big happy multicultural crowd, a glossy saturated "epic" arena, a lined-up cast = stock AI imagery, not our mood. Our mood is: ONE period art manner done seriously, few deadly serious figures, ONE absurd modern pink thing, a true story hidden inside, careful composition. Stay in that mood; walk on from 1936 by a small step.
+Next proposal: 1946-52, the first giant computer hall (precisionist painting manner), the numbers on its lamp panels and printed on the paper tape the camera follows; the pink thing a computer mouse; hidden: the 1952 election forecast nobody believed (= x200); the boarding pass as a punched card (airline tickets really were punched cards); the deck's seven office codes on seven switches.
+
 ### CHAPTER IX: HIS IDEA REPLACES THE PLANETARIUM (12 Dec 2026)
 
 On seeing the 1957 planetarium concept he wrote: "imagine this and let's try: that stage is the sphere stage [the giant immersive sphere arena], and it has that Atlas, and the stage has a lot of people and audience from different parts of the world, like the branches of NJO, and we can find a more interesting way, and not cliché, for the numbers to appear. Generate the concept first and then we can work on it." So: Atlas with the pink disco ball stays; the place becomes a giant spherical arena of today (his word overrides "walk slowly in time" for this chapter); the audience comes from NJO's seven countries; the numbers appear in a new, non-cliché way. My proposal: the crowd itself makes each number as a stadium card stunt ("behind every big number, people"). Never name or show a real venue's brand. Concept picture first; nothing built before his yes.
