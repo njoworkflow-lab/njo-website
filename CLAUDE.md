@@ -6,6 +6,10 @@ Owner: Jalal (NJO Business Solutions). He approves direction, tests as a visitor
 
 Repository: `njoworkflow-lab/njo-website` (private).
 
+## Read first, every session and after every compaction
+
+**`control-room/OWNER-DIRECTION.md`**: the owner's direction in his own priorities (the reference first, full coverage of `sources/`, the ideas to fuse in, his standing rules, the workflow). Then `control-room/STATE.md`.
+
 ## How we work here: the control room
 
 A control-room session plans, decides, writes briefs, routes work and checks quality. Execution goes to workers (Codex, worker sessions, subagents). Read `control-room/README.md` once per new session if the task is more than a small edit.

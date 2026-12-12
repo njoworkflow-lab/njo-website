@@ -1,0 +1,389 @@
+/* NJO proof scene: the brand's own lettering (brand/visual-world.md, section 2) painted inside the scenes.
+   The page in screen heights: opening 0–460, melt 460–630, chapter I 630–1260, melt 1260–1430, chapter II 1430–2210
+   (the same numbers as in js/scenes.js). */
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* the pace of the whole page: every beat and melt is this share of its designed height (the owner: too much scrolling) */
+  --pace: .6;
+  --ink: #14110f; --pink: #EF3067; --paper: #F7F7EE; --blush: #FFE4E8;
+  --display: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --text: "Manrope", Arial, sans-serif;
+  /* the colour of the lettering: a light pink taken from the paintings, never black; --mark is the small square of an eyebrow */
+  --c: var(--blush); --mark: var(--pink);
+  /* one grid for every text: the same sizes and edges all the way down */
+  --head: 3.3vw; --lead: 2.05vw; --eyebrow: max(12px, .95vw); --gap: 1.1vw; --foot: max(11px, .86vw);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--blush); font-family: var(--text); font-size: 16px; line-height: 1.4; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p, h1, h2 { margin: 0; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink); padding: 10px 14px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* the stage */
+#stage, #stills { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+#stage { height: 100lvh; }
+#stills { display: none; background: var(--ink); height: 100lvh; }
+#stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+#stills i { position: absolute; inset: 0; z-index: 3; opacity: 0; background: radial-gradient(circle at 60% 46%, #fff8ea 0, rgba(255,248,234,.5) 22%, rgba(255,248,234,0) 60%); }
+.is-stills #stage { display: none; }
+.is-stills #stills { display: block; }
+.is-ready #stage, .is-ready #stills { opacity: 1; }
+.veil { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--ink); transition: opacity .9s ease .1s, visibility 0s linear 1s; }
+.veil img { width: 56px; animation: breathe 1.6s ease-in-out infinite; }
+.is-ready .veil { opacity: 0; visibility: hidden; }
+@keyframes breathe { 50% { opacity: .35; } }
+
+/* top bar: the mark, where you are, the language. Nothing else. */
+.bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 20px; padding: 16px clamp(16px, 2vw, 30px); font: 500 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blush); }
+.bar .logo img { width: 40px; height: auto; }
+.bar .grow { flex: 1; }
+.lang { display: flex; gap: 16px; }
+.lang button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 10px 0 8px; cursor: pointer; opacity: .6; border-bottom: 1px solid transparent; }
+.lang button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
+.lang button:hover { opacity: 1; }
+
+main { position: relative; z-index: 1; overflow-x: clip; }
+.scene { position: relative; }
+.melt { height: calc(170vh * var(--pace)); }
+
+/* every text holds a designed place on the screen while its part of the scene acts */
+.beat { height: calc(130vh * var(--pace)); }
+.say { position: sticky; top: var(--top, 30vh); margin-left: var(--left, 8vw); width: var(--w, 30vw); }
+.say * { color: var(--c); }
+/* with the script running, a text stays where it is and only appears and leaves */
+.is-live .say, .is-stills .say { position: fixed; left: var(--left, 8vw); margin-left: 0; opacity: 0; pointer-events: none; }
+.eyebrow { display: flex; align-items: center; gap: .9em; font: 600 var(--eyebrow)/1 var(--display); letter-spacing: .24em; text-transform: uppercase; margin-bottom: var(--gap); }
+.eyebrow::before { content: ""; width: .8em; height: .8em; background: var(--mark); flex: none; }
+.head { font: 700 var(--head)/1.02 var(--display); text-transform: uppercase; letter-spacing: -.004em; text-wrap: balance; }
+.lead { font: 500 var(--lead)/1.14 var(--display); text-transform: uppercase; letter-spacing: .004em; text-wrap: pretty; }
+/* the small line that says what a number counts */
+.foot { font: 500 var(--foot)/1.45 var(--text); margin-top: var(--gap); max-width: 34ch; opacity: .9; }
+.note { font: 500 13px/1.45 var(--text); max-width: 46ch; margin-top: calc(var(--gap) * 1.6); }
+/* a line set to an exact width, so two lines make one block with straight edges */
+.fit + .fit { margin-top: .16em; }
+.fit { display: block; width: max-content; white-space: nowrap; font: 700 10vw/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.pk { --c: var(--pink); }
+
+/* in the moving version every word is painted into the scene itself, so it takes the scene's light and grain
+   and melts with it; the page keeps the same words in the same places for readers that do not see pictures */
+.is-live .say, .is-live .say * { color: transparent; }
+.is-live .say [data-dom] { color: var(--c); }
+.is-live .eyebrow::before { background: transparent; }
+
+/* opening */
+.b-title { height: calc(220vh * var(--pace)); }
+.b-cap { height: calc(240vh * var(--pace)); }
+.s-title { --top: 10vh; --w: 50vw; --left: 25vw; }
+.hint { position: absolute; left: 50%; top: 78svh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font: 600 var(--eyebrow)/1 var(--display); letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; opacity: .82; }
+.hint::after { content: ""; width: 1px; height: 30px; background: currentColor; animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.s-cap { --top: 33vh; --left: 58vw; --w: 33vw; }
+
+/* the chapters */
+.b-word { height: calc(240vh * var(--pace)); }
+.b-last { height: calc(150vh * var(--pace)); }
+/* chapter I: the word stands in the sky under the arch, its line of text lies on the floor in front */
+#approach .s-word { --top: 9vh; --left: 32vw; --w: 36vw; }
+#approach .s-word .lead { position: absolute; top: 76vh; left: -6vw; width: 48vw; text-align: center; }
+#approach .s-one { --top: 30vh; --left: 39vw; --w: 21vw; }
+#approach .s-two { --top: 28vh; --left: 8vw; --w: 28vw; }
+#approach .s-three { --top: 26vh; --left: 35vw; --w: 22vw; }
+/* chapter II: the title is written on the wall; each text stands beside its group, over the ones left in the dark */
+#strategy .s-word { --top: 20vh; --left: 24vw; --w: 60vw; }
+#strategy .s-word .lead { margin-top: 1.6vw; max-width: 46vw; }
+#strategy .s-one { --top: 30vh; --left: 58vw; --w: 28vw; }
+#strategy .s-two { --top: 30vh; --left: 6vw; --w: 26vw; }
+#strategy .s-three { --top: 30vh; --left: 13vw; --w: 28vw; }
+#strategy .b-last { height: calc(70vh * var(--pace)); }
+/* chapter III: the same grammar as chapter II, in a barn */
+.s-end { --top: 16vh; --left: 8vw; --w: 30vw; }
+#product .s-word { --top: 9vh; --left: 4vw; --w: 39vw; }
+#product .s-word .lead { margin-top: 2.6vw; max-width: none; }
+#product .head { line-height: 1.06; }
+#product .s-one { --top: 5vh; --left: 56vw; --w: 30vw; }
+#product .s-two { --top: 24vh; --left: 5vw; --w: 30vw; }
+#product .s-three { --top: 26vh; --left: 6vw; --w: 28vw; }
+#product .b-last { height: calc(70vh * var(--pace)); }
+/* chapter IV: a poster. The words sit in its own gold plaques; these places serve the no-motion version */
+#brand .s-word { --top: 8vh; --left: 6vw; --w: 30vw; }
+#brand .s-word .lead { margin-top: 2vw; max-width: none; }
+#brand .head { line-height: 1.06; }
+/* the camera leaves a stop before its words do, so these two beats are cut short and a silent stretch follows */
+#brand .b-two { height: calc(85vh * var(--pace)); }
+#brand .g-two { height: calc(45vh * var(--pace)); }
+#brand .b-three { height: calc(75vh * var(--pace)); }
+#brand .g-three { height: calc(55vh * var(--pace)); }
+#brand .s-one { --top: 16vh; --left: 68vw; --w: 20vw; }
+#brand .s-two { --top: 52vh; --left: 5vw; --w: 20vw; }
+#brand .s-three { --top: 58vh; --left: 5vw; --w: 20vw; }
+#brand .s-more { --top: 16vh; --left: 68vw; --w: 20vw; }
+/* not a closing beat: its line must leave with the chapter */
+#brand .b-more { height: calc(100vh * var(--pace)); }
+/* chapter V: a cinema. Every word is a silent-film title card on its screen */
+#film .say { --top: 30vh; --left: 35vw; --w: 30vw; text-align: center; }
+#film .say .eyebrow { justify-content: center; }
+#film .s-word .lead { margin-top: 1.6vw; max-width: none; text-wrap: balance; }
+#film .head { line-height: 1.08; }
+#film .b-tail { height: calc(70vh * var(--pace)); }
+/* chapter VI: a constructivist poster. The words stand on its printed bars, set on the tilt */
+#promo .s-word { --top: 6vh; --left: 4vw; --w: 44vw; }
+#promo .s-word .lead { margin-top: 2.4vw; max-width: none; }
+#promo .head { line-height: 1.06; }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .is-live #promo .s-word .eyebrow { display: none; }
+  /* the painted words take their colour from --c: black on the pink bars and on the lead's bar */
+  .is-live #promo .s-word .lead { white-space: nowrap; width: max-content; }
+  .is-live #promo .b-visit { --head: 2.3vw; --gap: .8vw; }
+  .is-live #promo .b-visit .say { --w: 21vw; }
+  .is-live #promo .s-one { --head: 1.9vw; }
+  .is-live #promo .s-four, .is-stills #promo .s-four { --c: #1c0d06; --mark: #1c0d06; }
+  /* without motion the same words are set over the still pictures, on the same bars */
+  .is-stills #promo .s-word { --top: 12vh; --left: 5vw; --w: 27vw; }
+  .is-stills #promo .s-word .eyebrow { display: none; }
+  .is-stills #promo .s-word .lead { margin-top: .5vw; white-space: nowrap; font-size: 1.35vw; }
+  .is-stills #promo .b-visit { --head: 2.1vw; --gap: .7vw; }
+  .is-stills #promo .s-one { --top: 13vh; --left: 62.5vw; --w: 21vw; --head: 1.9vw; }
+  /* an ordinary place in the scroll, so its timing matches its picture; the lines themselves are set lower, on the bar */
+  .is-stills #promo .s-two { --top: 12vh; --left: 63vw; --w: 21vw; }
+  .is-stills #promo .s-two p { position: relative; top: 68vh; }
+  .is-stills #promo .s-three { --top: 12vh; --left: 67vw; --w: 21vw; }
+  .is-stills #promo .s-four { --top: 19vh; --left: 64.5vw; --w: 21vw; }
+  .is-stills #promo .s-end { --top: 40vh; --left: 63.5vw; --w: 22vw; }
+}
+/* the closing words on the card: both lines one size (the page's fitting would make a short English line huge) */
+#film .fin .fit { font-size: 4.2vw !important; margin-left: auto; margin-right: auto; }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* on the stage the words are printed on the poster: the word in its title band, the lines in its plaques */
+  .is-live #brand .s-word .eyebrow { display: none; }
+  .is-live #brand .word { letter-spacing: .9em; }
+  .is-live #brand .s-word .lead { width: 21vw; font-size: 1.95vw; line-height: 1.16; text-wrap: balance; }
+  .is-live #brand .b-visit { --head: 2.25vw; --gap: .8vw; }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* without motion the same words are set over the still pictures, in the same plaques */
+  .is-stills #brand .s-word { --top: 1.2vh; --left: 40vw; --w: 20vw; }
+  .is-stills #brand .s-word .eyebrow { display: none; }
+  .is-stills #brand .word { letter-spacing: .5em; }
+  .is-stills #brand .s-word .lead { position: absolute; top: 39vh; left: 38.5vw; width: 17vw; margin: 0; font-size: 1.65vw; line-height: 1.16; }
+  .is-stills #brand .b-visit { --head: 1.75vw; --gap: .7vw; }
+  .is-stills #brand .s-one { --top: 13vh; --left: 67vw; --w: 26vw; --head: 2.9vw; --gap: 1vw; }
+  .is-stills #brand .s-more { --top: 15vh; --left: 67.5vw; --w: 24vw; --head: 2.9vw; }
+  /* these two keep an ordinary place in the scroll, so their timing matches their picture; the lines themselves are set lower, in the plaque */
+  .is-stills #brand .s-two { --top: 13vh; --left: 2.4vw; --w: 16vw; }
+  .is-stills #brand .s-three { --top: 13vh; --left: 1.8vw; --w: 16vw; }
+  .is-stills #brand .s-two p, .is-stills #brand .s-three p { position: relative; top: 73vh; }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  /* chapter V without motion: each line is set on the title card of its own still picture */
+  .is-stills #film .s-word { --top: 21vh; --left: 25vw; --w: 22vw; }
+  .is-stills #film .s-word .lead { font-size: 1.5vw; margin-top: 1vw; }
+  .is-stills #film .s-one { --top: 30vh; --left: 34vw; --w: 32vw; }
+  .is-stills #film .s-two { --top: 30vh; --left: 33vw; --w: 34vw; }
+  .is-stills #film .s-three { --top: 31vh; --left: 28vw; --w: 44vw; }
+  .is-stills #film .s-end { --top: 33vh; --left: 32vw; --w: 36vw; }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* sizes follow the width of the screen, but never grow past what its height can hold */
+  :root { --head: min(7.6vw, 4.3vh); --lead: min(5vw, 2.9vh); --eyebrow: 12px; --gap: 12px; --foot: 12px; }
+  .bar { gap: 14px; padding: 12px 16px; font-size: 12px; }
+  .bar .marker { display: none; }
+  .bar .logo img { width: 34px; }
+  .scene .say, #approach .say, #strategy .say, #product .say, #brand .say, #film .say, #promo .say { --top: 11vh; --left: 20px; --w: min(100vw - 40px, 46vh); }
+  .scene .s-title { --top: 12vh; --left: max(7vw, 50vw - 26vh); --w: min(86vw, 52vh); }
+  .scene .s-cap { --top: 12vh; }
+  #approach .s-word .lead { position: static; width: auto; text-align: left; margin-top: 14px; }
+  #strategy .s-word .lead, #product .s-word .lead { margin-top: 14px; max-width: none; }
+  /* the closing words stand on the door's dark wood, clear of the balloon */
+  #brand .s-word .lead { margin-top: 14px; }
+  /* chapter IV on a narrow screen: the poster hangs on a dark wall and the words stand on the wall, above it or below */
+  #brand .s-word { --w: 60vw; }
+  #brand .s-three p { position: relative; top: 62vh; }
+  /* chapter VI on a narrow screen: the poster lies on its sheet of paper and the words are printed on the paper above it */
+  #promo .say { --c: #1c0d06; }
+  #promo .s-word { --w: 86vw; }
+  #promo .b-visit { --head: min(6.2vw, 3.5vh); }
+  #promo .s-end { --w: 70vw; }
+  /* chapter V without motion on a narrow screen: the card fills the width, the line stands in its middle */
+  #film .fin .fit { font-size: 14vw !important; }
+  .is-stills #film .say { --left: 10vw; --w: 80vw; }
+  .is-stills #film .s-word { --top: 29vh; --left: 18vw; --w: 64vw; }
+  .is-stills #film .s-word .lead { font-size: 3.4vw; }
+  .is-stills #film .s-one { --top: 28.5vh; }
+  .is-stills #film .s-two { --top: 31vh; }
+  .is-stills #film .s-three { --top: 27.5vh; }
+  .is-stills #film .s-end { --top: 29.5vh; }
+  .is-stills #film .fin .fit { font-size: 11vw !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint::after, .veil img { animation: none; }
+  #stage, #stills, #stills img, .veil { transition: none; }
+}
+
+/* CHAPTER VII: the words are the name boards of the halts and the lines painted on the platform edges */
+#promo .b-tail { height: calc(70vh * var(--pace)); }
+/* room after the last chapter, so that its end can be reached */
+.page-end { height: 100lvh; }
+#ride .b-word { height: calc(120vh * var(--pace)); }
+#ride .b-routes { height: calc(180vh * var(--pace)); }
+#ride .say { --w: 60vw; --c: #f3ead9; }
+#ride .head, #ride .note, #ride .fin, #ride .plate { width: max-content; white-space: nowrap; margin: 0; }
+#ride .head, #ride .fin { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+/* the line on the platform edge: dark paint on the stone, in the same condensed face as the name above it */
+#ride .note { font: 700 3.4vw/1 var(--display); text-transform: uppercase; letter-spacing: .03em; --c: #120f10; }
+#ride .plate { text-align: center; }
+#ride .plate .eyebrow { display: none; }
+#ride .plate .word { font-size: 7vw; line-height: 1; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+#ride .plate .lead { font-size: 2.9vw; margin: 1.4vw auto 0; width: 17em; white-space: normal; line-height: 1.2; max-width: none; text-transform: uppercase; letter-spacing: .06em; }
+/* the six routes: one column, like the lines of a departures board */
+#ride .routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1vw; text-align: left; font-size: 3.4vw; line-height: 1; }
+#ride .routes b { --c: #ef3067; font-weight: 700; margin-right: .6em; }
+#ride .b-visit .eyebrow { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #ride .note { letter-spacing: .035em; }
+  /* the line under the chapter's name takes two lines on a narrow screen, so that it can be larger */
+  #ride .s-word .lead { white-space: normal; width: 11.5em; margin: 1.2vw auto 0; line-height: 1.2; font-size: 2.7vw; }
+}
+/* CHAPTER VIII: the words are printed on the menu's pages and on the receipt */
+#feast .b-word { height: calc(200vh * var(--pace)); }
+#feast .b-table { height: calc(100vh * var(--pace)); } #feast .b-menu { height: calc(80vh * var(--pace)); } #feast .b-last { height: calc(60vh * var(--pace)); }
+#feast .say { --w: 60vw; --c: #3b2b22; --mark: #ef3067; }
+/* the words are laid out in their own unit: on a phone they are laid out large, so that they paint sharp */
+#feast { --u: 1vw; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { #feast { --u: 3vw; } }
+#feast .page { width: calc(26 * var(--u)); margin: 0; text-align: center; }
+#feast .receipt { width: calc(19 * var(--u)); margin: 0; text-align: center; }
+#feast .page .small { font-size: calc(1.6 * var(--u)); }
+#feast .page .eyebrow { justify-content: center; font-size: calc(1.15 * var(--u)); letter-spacing: .18em; margin: 0 0 calc(1.6 * var(--u)); }
+#feast .page .word { font: 700 calc(5.2 * var(--u))/1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+#feast .page .head { font: 700 calc(3.1 * var(--u))/1.02 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+#feast .page .lead { font: 500 calc(1.75 * var(--u))/1.22 var(--display); text-transform: uppercase; margin: calc(1.8 * var(--u)) 0 0; max-width: none; }
+#feast .page .note { font: 500 calc(1.9 * var(--u))/1.3 var(--text, 'Manrope'), sans-serif; margin: calc(1.4 * var(--u)) 0 0; text-transform: none; }
+#feast .receipt .eyebrow { justify-content: center; font-size: calc(1.05 * var(--u)); letter-spacing: .1em; margin: 0 0 calc(1.4 * var(--u)); text-transform: uppercase; }
+#feast .receipt .line { display: flex; justify-content: space-between; gap: calc(1 * var(--u)); font: 500 calc(1.5 * var(--u))/1.5 var(--display); text-transform: uppercase; margin: 0; }
+#feast .receipt .line b, #feast .bill .line b { --c: #ef3067; }
+#feast .receipt .total { margin-top: calc(1 * var(--u)); font-weight: 700; border: 0; }
+#feast .receipt .small { font: 400 calc(1 * var(--u))/1.3 var(--text, 'Manrope'), sans-serif; margin: calc(1.2 * var(--u)) 0 0; }
+#feast .receipt .chef { margin: calc(1.6 * var(--u)) 0 0; }
+#feast .bill { width: calc(18 * var(--u)); text-align: center; }
+#feast .bill .line { justify-content: center; gap: calc(1.2 * var(--u)); font-size: calc(2.2 * var(--u)); }
+#feast .fin { text-align: center; font: 700 calc(2.4 * var(--u))/1.05 var(--display); text-transform: uppercase; margin: calc(1.2 * var(--u)) 0 0; }
+/* ride-stills:begin (written by control-room/tools/ride_words.js; do not edit by hand) */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #ride .s-word { --top: 20vh; }
+  .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
+  .is-stills #ride .s-word .plate { left: 34.41vw; top: 11.84vh; transform: translate(-50%, -50%) scale(0.2895); }
+  .is-stills #ride .s-routes .plate { left: 34.41vw; top: 30.51vh; transform: translate(-50%, -50%) scale(0.2731); }
+  .is-stills #ride .s-routes .note { left: 34.41vw; top: 39.27vh; transform: translate(-50%, -50%) scale(0.224); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 34.41vw; top: 11.84vh; transform: translate(-50%, -50%) scale(0.3702); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 34.41vw; top: 30.51vh; transform: translate(-50%, -50%) scale(0.2731); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 34.41vw; top: 39.27vh; transform: translate(-50%, -50%) scale(0.2364); --c: #f3ead9; }
+  .is-stills #ride .s-one .head { left: 64.62vw; top: 16.46vh; transform: translate(-50%, -50%) scale(0.4769); }
+  .is-stills:lang(en) #ride .s-one .head { left: 64.62vw; top: 16.46vh; transform: translate(-50%, -50%) scale(0.4769); }
+  .is-stills #ride .s-one .note { left: 64.64vw; top: 79.44vh; transform: translate(-50%, -50%) scale(0.5504); }
+  .is-stills:lang(en) #ride .s-one .note { left: 64.64vw; top: 79.44vh; transform: translate(-50%, -50%) scale(0.5801); }
+  .is-stills #ride .s-two .head { left: 35.35vw; top: 16.8vh; transform: translate(-50%, -50%) scale(0.3286); }
+  .is-stills:lang(en) #ride .s-two .head { left: 35.35vw; top: 16.8vh; transform: translate(-50%, -50%) scale(0.3953); }
+  .is-stills #ride .s-two .note { left: 35.29vw; top: 78.91vh; transform: translate(-50%, -50%) scale(0.5703); }
+  .is-stills:lang(en) #ride .s-two .note { left: 35.29vw; top: 78.91vh; transform: translate(-50%, -50%) scale(0.5019); }
+  .is-stills #ride .s-three .head { left: 64.78vw; top: 17.07vh; transform: translate(-50%, -50%) scale(0.4163); }
+  .is-stills:lang(en) #ride .s-three .head { left: 64.78vw; top: 17.07vh; transform: translate(-50%, -50%) scale(0.3427); }
+  .is-stills #ride .s-three .note { left: 64.74vw; top: 78.86vh; transform: translate(-50%, -50%) scale(0.6589); }
+  .is-stills:lang(en) #ride .s-three .note { left: 64.74vw; top: 78.86vh; transform: translate(-50%, -50%) scale(0.6845); }
+  .is-stills #ride .s-four .head { left: 35.34vw; top: 17.56vh; transform: translate(-50%, -50%) scale(0.4272); }
+  .is-stills:lang(en) #ride .s-four .head { left: 35.34vw; top: 17.56vh; transform: translate(-50%, -50%) scale(0.4272); }
+  .is-stills #ride .s-four .note { left: 35.38vw; top: 79.89vh; transform: translate(-50%, -50%) scale(0.5478); }
+  .is-stills:lang(en) #ride .s-four .note { left: 35.38vw; top: 79.89vh; transform: translate(-50%, -50%) scale(0.5306); }
+  .is-stills #ride .s-five .head { left: 64.79vw; top: 15.61vh; transform: translate(-50%, -50%) scale(0.3505); }
+  .is-stills:lang(en) #ride .s-five .head { left: 64.79vw; top: 15.61vh; transform: translate(-50%, -50%) scale(0.4701); }
+  .is-stills #ride .s-five .note { left: 64.79vw; top: 79.85vh; transform: translate(-50%, -50%) scale(0.5221); }
+  .is-stills:lang(en) #ride .s-five .note { left: 64.79vw; top: 79.85vh; transform: translate(-50%, -50%) scale(0.5608); }
+  .is-stills #ride .s-end .fin { left: 18.18vw; top: 48.44vh; transform: translate(-50%, -50%) scale(0.0654); }
+  .is-stills:lang(en) #ride .s-end .fin { left: 18.18vw; top: 48.44vh; transform: translate(-50%, -50%) scale(0.0932); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .is-stills #ride .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #ride .s-word { --top: 20vh; }
+  .is-stills #ride .head, .is-stills #ride .note, .is-stills #ride .fin, .is-stills #ride .plate { position: absolute; }
+  .is-stills #ride .s-word .plate { left: 49.89vw; top: 19.73vh; transform: translate(-50%, -50%) scale(0.9833); }
+  .is-stills #ride .s-routes .plate { left: 49.89vw; top: 38.55vh; transform: translate(-50%, -50%) scale(0.9275); }
+  .is-stills #ride .s-routes .note { left: 49.89vw; top: 46.29vh; transform: translate(-50%, -50%) scale(0.7547); --c: #f3ead9; }
+  .is-stills:lang(en) #ride .s-word .plate { left: 49.89vw; top: 19.73vh; transform: translate(-50%, -50%) scale(1.2575); }
+  .is-stills:lang(en) #ride .s-routes .plate { left: 49.89vw; top: 38.55vh; transform: translate(-50%, -50%) scale(0.9275); }
+  .is-stills:lang(en) #ride .s-routes .note { left: 49.89vw; top: 46.29vh; transform: translate(-50%, -50%) scale(0.8025); --c: #f3ead9; }
+  .is-stills #ride .s-one .head { left: 49.99vw; top: 26.3vh; transform: translate(-50%, -50%) scale(1.6128); }
+  .is-stills:lang(en) #ride .s-one .head { left: 49.99vw; top: 26.3vh; transform: translate(-50%, -50%) scale(1.6128); }
+  .is-stills #ride .s-one .note { left: 50vw; top: 81.65vh; transform: translate(-50%, -50%) scale(1.266); }
+  .is-stills:lang(en) #ride .s-one .note { left: 50vw; top: 81.65vh; transform: translate(-50%, -50%) scale(1.3332); }
+  .is-stills #ride .s-two .head { left: 50.42vw; top: 26.67vh; transform: translate(-50%, -50%) scale(1.1102); }
+  .is-stills:lang(en) #ride .s-two .head { left: 50.42vw; top: 26.67vh; transform: translate(-50%, -50%) scale(1.3355); }
+  .is-stills #ride .s-two .note { left: 50vw; top: 81.22vh; transform: translate(-50%, -50%) scale(1.3117); }
+  .is-stills:lang(en) #ride .s-two .note { left: 50vw; top: 81.22vh; transform: translate(-50%, -50%) scale(1.1538); }
+  .is-stills #ride .s-three .head { left: 50.42vw; top: 26.96vh; transform: translate(-50%, -50%) scale(1.4073); }
+  .is-stills:lang(en) #ride .s-three .head { left: 50.42vw; top: 26.96vh; transform: translate(-50%, -50%) scale(1.1585); }
+  .is-stills #ride .s-three .note { left: 50vw; top: 81.25vh; transform: translate(-50%, -50%) scale(1.5148); }
+  .is-stills:lang(en) #ride .s-three .note { left: 50vw; top: 81.25vh; transform: translate(-50%, -50%) scale(1.5731); }
+  .is-stills #ride .s-four .head { left: 50.15vw; top: 27.45vh; transform: translate(-50%, -50%) scale(1.445); }
+  .is-stills:lang(en) #ride .s-four .head { left: 50.15vw; top: 27.45vh; transform: translate(-50%, -50%) scale(1.445); }
+  .is-stills #ride .s-four .note { left: 50vw; top: 82.25vh; transform: translate(-50%, -50%) scale(1.2602); }
+  .is-stills:lang(en) #ride .s-four .note { left: 50vw; top: 82.25vh; transform: translate(-50%, -50%) scale(1.2192); }
+  .is-stills #ride .s-five .head { left: 50.21vw; top: 25.84vh; transform: translate(-50%, -50%) scale(1.1847); }
+  .is-stills:lang(en) #ride .s-five .head { left: 50.21vw; top: 25.84vh; transform: translate(-50%, -50%) scale(1.5888); }
+  .is-stills #ride .s-five .note { left: 50vw; top: 82.28vh; transform: translate(-50%, -50%) scale(1.2009); }
+  .is-stills:lang(en) #ride .s-five .note { left: 50vw; top: 82.28vh; transform: translate(-50%, -50%) scale(1.2885); }
+  .is-stills #ride .s-end .fin { left: 12.92vw; top: 55.65vh; transform: translate(-50%, -50%) scale(0.1904); }
+  .is-stills:lang(en) #ride .s-end .fin { left: 12.92vw; top: 55.65vh; transform: translate(-50%, -50%) scale(0.2715); }
+}
+/* ride-stills:end */
+/* feast-stills:begin (written by control-room/tools/feast_words.js; do not edit by hand) */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .is-stills #feast .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #feast .page, .is-stills #feast .receipt, .is-stills #feast .bill { position: absolute; margin: 0; }
+  .is-stills #feast .s-word .page { left: 61.85vw; top: 19.4vh; transform: translate(-50%, -50%) scale(0.5735); }
+  .is-stills:lang(en) #feast .s-word .page { left: 61.85vw; top: 19.4vh; transform: translate(-50%, -50%) scale(0.5735); }
+  .is-stills #feast .s-one .page { left: 45.54vw; top: 29.84vh; transform: translate(-50%, -50%) scale(0.379); }
+  .is-stills:lang(en) #feast .s-one .page { left: 45.54vw; top: 29.84vh; transform: translate(-50%, -50%) scale(0.379); }
+  .is-stills #feast .s-two .page { left: 59.17vw; top: 29.64vh; transform: translate(-50%, -50%) scale(0.507); }
+  .is-stills:lang(en) #feast .s-two .page { left: 59.17vw; top: 29.64vh; transform: translate(-50%, -50%) scale(0.507); }
+  .is-stills #feast .s-three .page { left: 45.52vw; top: 28.01vh; transform: translate(-50%, -50%) scale(0.3493); }
+  .is-stills:lang(en) #feast .s-three .page { left: 45.52vw; top: 28.01vh; transform: translate(-50%, -50%) scale(0.3493); }
+  .is-stills #feast .s-four .page { left: 59.1vw; top: 29.67vh; transform: translate(-50%, -50%) scale(0.3543); }
+  .is-stills:lang(en) #feast .s-four .page { left: 59.1vw; top: 29.67vh; transform: translate(-50%, -50%) scale(0.3543); }
+  .is-stills #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(34.31vw, 33.68vh) matrix3d(0.78218, -0.160939, 0, -0.000008, 0.4537, 0.803099, 0, -0.000276, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(34.48vw, 34.2vh) matrix3d(0.78347, -0.161159, 0, -0.000008, 0.543963, 0.962874, 0, -0.000331, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(52.13vw, 38.08vh) matrix3d(0.742028, 0.160295, 0, -0.000188, -0.242515, 0.823851, 0, -0.000109, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(52.02vw, 38.73vh) matrix3d(0.742282, 0.161533, 0, -0.000188, -0.30091, 1.022225, 0, -0.000136, 0, 0, 1, 0, 0, 0, 0, 1); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .is-stills #feast .say { --left: 0px; --top: 0px; --w: 100vw; height: 0; }
+  .is-stills #feast .page, .is-stills #feast .receipt, .is-stills #feast .bill { position: absolute; margin: 0; }
+  .is-stills #feast .s-word .page { left: 49.98vw; top: 28.17vh; transform: translate(-50%, -50%) scale(0.8087); }
+  .is-stills:lang(en) #feast .s-word .page { left: 49.98vw; top: 28.17vh; transform: translate(-50%, -50%) scale(0.8087); }
+  .is-stills #feast .s-one .page { left: 48.97vw; top: 38.14vh; transform: translate(-50%, -50%) scale(0.5267); }
+  .is-stills:lang(en) #feast .s-one .page { left: 48.97vw; top: 38.14vh; transform: translate(-50%, -50%) scale(0.5267); }
+  .is-stills #feast .s-two .page { left: 49.13vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.6923); }
+  .is-stills:lang(en) #feast .s-two .page { left: 49.13vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.6923); }
+  .is-stills #feast .s-three .page { left: 49.53vw; top: 36.43vh; transform: translate(-50%, -50%) scale(0.4879); }
+  .is-stills:lang(en) #feast .s-three .page { left: 49.53vw; top: 36.43vh; transform: translate(-50%, -50%) scale(0.4879); }
+  .is-stills #feast .s-four .page { left: 49.25vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.4937); }
+  .is-stills:lang(en) #feast .s-four .page { left: 49.25vw; top: 37.9vh; transform: translate(-50%, -50%) scale(0.4937); }
+  .is-stills #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(38.86vw, 61.34vh) matrix3d(0.474078, -0.097506, 0, -0.000011, 0.276659, 0.487464, 0, -0.000357, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-menu .receipt { left: 0; top: 0; transform-origin: 0 0; transform: translate(39.25vw, 61.65vh) matrix3d(0.475017, -0.097667, 0, -0.000011, 0.328088, 0.57808, 0, -0.000423, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(48.55vw, 57.98vh) matrix3d(0.421452, 0.091711, 0, -0.000234, -0.136373, 0.465457, 0, -0.000136, 0, 0, 1, 0, 0, 0, 0, 1); }
+  .is-stills:lang(en) #feast .s-end .bill { left: 0; top: 0; transform-origin: 0 0; transform: translate(48.33vw, 58.33vh) matrix3d(0.421612, 0.092482, 0, -0.000235, -0.165462, 0.564743, 0, -0.000165, 0, 0, 1, 0, 0, 0, 0, 1); }
+}
+/* feast-stills:end */
