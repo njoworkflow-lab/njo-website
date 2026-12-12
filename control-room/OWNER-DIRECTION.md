@@ -4,6 +4,11 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER IX: THE MACHINE ROOM, HIS NOTES (12 Dec 2026)
+
+His words on the 1947 computer hall: "the idea is nice, but it needs way much better setting to make more room for animation, and make creative positions for the numbers to appear: maybe a screen if there was a screen at the time, or maybe papers that can be animated by stop-motion technique to appear one by one while the papers appear, or maybe something else. Also the pink mouse is very cliché; it needs more deeper thinking and a more creative way to position NJO elements and give a joyful sarcastic hint. As a whole concept idea it's good, but it needs a lot of work." So: keep the machine idea; widen the setting for movement; numbers on period screens and on paper appearing sheet by sheet (stop motion); NJO elements placed with meaning and wit, not a random pink gadget.
+Rework: a 1952 live television results studio (the computer forecast was shown live on TV that year): the electronic brain, a teletype dropping sheets one by one, a giant hand-updated results board (the deck's boarding-pass fields as its columns), 1950s TV monitors, and the anchorman is NJO's own fish-headed captain, lit by a pink LED ring light like an influencer.
+
 ### CHAPTER IX: THE SPHERE REFUSED (12 Dec 2026)
 
 His words on the sphere arena with the card-stunt crowd: "no brother that's so bad, it's so cliché bad AI and not good at all, and the positioning of everything is bad really, maybe we can think about a different idea because this is not good and not matching with our website mood at all." Lesson: a big happy multicultural crowd, a glossy saturated "epic" arena, a lined-up cast = stock AI imagery, not our mood. Our mood is: ONE period art manner done seriously, few deadly serious figures, ONE absurd modern pink thing, a true story hidden inside, careful composition. Stay in that mood; walk on from 1936 by a small step.
