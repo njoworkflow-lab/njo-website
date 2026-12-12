@@ -420,3 +420,8 @@ Steps: [ ] 1 master · [ ] 2 parts (table without turntable, turntable with cour
 - His requests answered: animated layers; menu text in the menu's angle and distortion; centring and alignment checked on laptop and phone (flags centred within 2 px; bill slightly right of centre, limited by the picture's edge).
 - Open: no blind check; no real phone or smoothness test; the EN menu in stills uses the RU sheet shape.
 - Side effects: chapter VII's last line now fades in stills; the eyebrow square now sits by centred words (chapter V too).
+
+### Chapter IX: concept first, on his word (12 Dec 2026)
+- His words after chapter VIII: "we still have errors and comments, but for now as a whole concept it's good. Let's continue… before you start working let's think about the concept and generate the main theme, and tell me in which concept it will be placed with which content, and then after approval you can continue the full theme and all layers." So: master picture + concept page to him; NO layers before his yes.
+- Proposal: the numbers (C4, K1, K30, M4) in a 1950s planetarium (about 1957, a small step on from chapter VII's 1936). Atlas (the myths deck's own picture, M4) holds a pink disco ball instead of the sky; its light spots are the stars; the numbers are drawn as constellations; the twelve industries of K30 are the twelve signs of the zodiac round the dome; the ticket is the deck's boarding pass (C4). Hidden: Sputnik crossing the dome (1957). Manner: Hopper-like 1950s realism. Camera: tilts up and turns across the dome (new direction), comes down to Atlas.
+- Master jobs: `381c5a31-bdf2-4046-95fb-fa180dfe94ae`, `3765cbf5-5422-40b9-a75c-c4657de81ea6`.
