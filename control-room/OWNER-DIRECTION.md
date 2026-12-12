@@ -4,6 +4,11 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER IX: THE STUDIO REFUSED; THINK DEEPER, BRAINSTORM (12 Dec 2026)
+
+His words on the 1952 TV studio with the fish anchor: "let's not burn the fish idea now at all, it will be for the intro and outro. And still bro a lot of cliché, and you move too shallow and safe, and very few layers and details really. Would you focus more and go farther and give more creativity and joy. And think how we gonna connect this with the journey concept: remember we are coming from the train station and the ships mansion. Just take better time and think more, and do not think alone: make a brainstorming with crazy subagents who can review the whole trip of the website and see with us how we gonna connect it with that chapter. Do not just act like something that takes from me an idea and writes a prompt and generates it. Help me really."
+Rules from this: (1) THE FISH CAPTAIN IS RESERVED for the intro and the outro only. (2) Before any new chapter: a real brainstorm with several independent helpers reading the whole trip, then my own hard judgement, then the owner sees directions; only then a master picture. (3) More layers, more detail, more joy; no safe, shallow, stock scenes. (4) Every chapter must connect to the journey: where we come from (VII the railway, VIII the dessert sea on the tray) and where we go.
+
 ### CHAPTER IX: THE MACHINE ROOM, HIS NOTES (12 Dec 2026)
 
 His words on the 1947 computer hall: "the idea is nice, but it needs way much better setting to make more room for animation, and make creative positions for the numbers to appear: maybe a screen if there was a screen at the time, or maybe papers that can be animated by stop-motion technique to appear one by one while the papers appear, or maybe something else. Also the pink mouse is very cliché; it needs more deeper thinking and a more creative way to position NJO elements and give a joyful sarcastic hint. As a whole concept idea it's good, but it needs a lot of work." So: keep the machine idea; widen the setting for movement; numbers on period screens and on paper appearing sheet by sheet (stop motion); NJO elements placed with meaning and wit, not a random pink gadget.
