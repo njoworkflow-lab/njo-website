@@ -4,6 +4,10 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### CHAPTER IX: HIS IDEA REPLACES THE PLANETARIUM (12 Dec 2026)
+
+On seeing the 1957 planetarium concept he wrote: "imagine this and let's try: that stage is the sphere stage [the giant immersive sphere arena], and it has that Atlas, and the stage has a lot of people and audience from different parts of the world, like the branches of NJO, and we can find a more interesting way, and not cliché, for the numbers to appear. Generate the concept first and then we can work on it." So: Atlas with the pink disco ball stays; the place becomes a giant spherical arena of today (his word overrides "walk slowly in time" for this chapter); the audience comes from NJO's seven countries; the numbers appear in a new, non-cliché way. My proposal: the crowd itself makes each number as a stadium card stunt ("behind every big number, people"). Never name or show a real venue's brand. Concept picture first; nothing built before his yes.
+
 ### CHAPTER VIII: THE FOOD-BOATS AS A WHOLE WORLD (11 Dec 2026, night)
 
 He sent back three of my pictures (the turntable with the canapé sailboat, the melon yacht, the cake liner and the pink spoon; the empty table with the cloche; the first top-down table) and wrote: "I meant that sarcastic style of elements, but in a whole world." So: the witty food-boats are the heart; they become life-size and sail a whole world: a sea of jelly with whipped-cream waves under a Romantic sunset, painted in the 19th-century manner he asked for; only boats, no houses; dessert picks carry the words; at the end the world is revealed on a silver tray at a 19th-century dinner table (menu, bill at 0 ₽).

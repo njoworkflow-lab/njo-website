@@ -427,3 +427,4 @@ Steps: [ ] 1 master · [ ] 2 parts (table without turntable, turntable with cour
 - Master jobs: `381c5a31-bdf2-4046-95fb-fa180dfe94ae`, `3765cbf5-5422-40b9-a75c-c4657de81ea6`.
 - Master chosen: `3765cbf5-5422-40b9-a75c-c4657de81ea6` (the other was refused by the generator's filter). Hands and faces checked at full size. Raw file: `/home/user/njo-inputs/art-raw/ch9/m1.png` (container only; a viewing copy is `control-room/plans/ch9-master-view.jpg`).
 - Concept page to him: https://claude.ai/artifact/9TycmBBdbRLYAqcs2XGdrv (slug 448d56a8-6726-4eb9-80d7-a44f3c10e037). Waiting for his yes, and keep/drop for the Atlas plaque. Build NOTHING before it.
+- His idea replaces the planetarium (see OWNER-DIRECTION): the sphere arena. Concept jobs `8d6a1fa6-ebd2-4f0a-9f79-1459999b3dd7` (close, mixed audience, card stunt 700+), `8b2834b1-b8b8-45ee-aa81-729d6c9e7a00` (wide, two card stunts).
