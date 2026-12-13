@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="en">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NJO New Journey Onward</title>
@@ -71,7 +74,7 @@
 </section>
 
 <!-- 02 · Shopify hero swap: living painting → engraving → dive through the eye -->
-<section class="scene" id="edition" data-scene="edition" style="--h:820vh">
+<section class="scene joined" id="edition" data-scene="edition" style="--h:820vh">
   <div class="stage ink-bg">
     <div class="ed-zoom" id="edZoom">
       <canvas class="seq" id="liveSeq" data-seq="a/v4/live/" data-n="49" aria-label="Renaissance painting of two flying youths reaching for each other, with a pink skateboard, paper boat and shopping bags"></canvas>
@@ -91,7 +94,7 @@
 </section>
 
 <!-- 03 · Monolith act card + Neue clay globe + Leonardo curved numbers -->
-<section class="scene" id="numbers" data-scene="numbers" style="--h:900vh">
+<section class="scene joined" id="numbers" data-scene="numbers" style="--h:900vh">
   <div class="stage num-stage">
     <img class="num-bg" id="numBg" src="a/v4/dive/073.webp" alt="">
     <canvas class="burn" id="burn" aria-hidden="true"></canvas>
@@ -112,7 +115,7 @@
 </section>
 
 <!-- 04 · Shopify Agentic swap: the casebook → paper rip → Grids -->
-<section class="scene" id="casebook" data-scene="casebook" style="--h:420vh">
+<section class="scene joined" id="casebook" data-scene="casebook" style="--h:420vh">
   <div class="stage ink-bg">
     <div class="cb-pic" id="cbPic"><img src="a/v4/paint_cases.webp" alt="Renaissance painting of a woman beside a pink casebook whose stamped cards fly up like birds"></div>
     <div class="cb-cards" id="cbCards"></div>
@@ -123,7 +126,7 @@
 </section>
 
 <!-- 05 · Grids: square kicks the letters, then the index -->
-<section class="scene" id="cases" data-scene="kick" style="--h:420vh">
+<section class="scene joined" id="cases" data-scene="kick" style="--h:420vh">
   <div class="stage kick-stage">
     <div class="kick-top mono"><span data-t="kt_1">Cases</span><span data-t="kt_2">15 receipts</span></div>
     <div class="kick" id="kick"></div>
@@ -306,8 +309,8 @@
 </section>
 
 <!-- 15 · Sidekick swap → USHA conversation (LISA) -->
-<section class="scene" id="ushaOpen" data-scene="ushaOpen" style="--h:300vh">
-  <div class="stage uo">
+<section class="scene joined" id="ushaOpen" data-scene="ushaOpen" style="--h:300vh">
+  <div class="stage uo"><div class="uo-dark" id="uoDark"></div>
     <div class="uo-pic" id="uoPic"><img src="a/v4/paint_usha.webp" alt="Renaissance portrait of a masked man typing on a laptop whose lid shows two glowing eyes"></div>
     <h2 class="ed-word uo-word" id="uoWord"><span>USHA</span></h2>
     <p class="ed-line uo-line" id="uoLine"><span class="sw">T</span><span data-t="uo_l">he algorithm that understands algorithms. She reads the market so you can make the move.</span></p>
@@ -345,3 +348,5 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="content.js"></script>
 <script src="v4.js"></script>
+
+</html>

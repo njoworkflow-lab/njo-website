@@ -400,3 +400,15 @@ body.mute .rail{opacity:0!important}
   .l4 .li-now{font-size:19px}
   .l4 .li-chips button{height:34px;font-size:11px}
 }
+
+/* ---------- round 3: real-browser fixes ---------- */
+.scene.joined{margin-top:-100vh;margin-top:-100svh}
+.rip svg path{fill:#fff}.rip-paper{background:#fff}
+.hd::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 34px);background:linear-gradient(rgba(250,249,247,.94) 58%,rgba(250,249,247,0));opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+body.lt .hd::before{opacity:1}
+.rebus{font-size:clamp(34px,4.8vw,86px);line-height:1.12}
+.rebus .rl{display:block}
+.rebus .rl.sm{font-size:.52em;margin-top:.5em;display:flex;align-items:center;flex-wrap:wrap;gap:.3em .5em}
+.rebus .rl.sm .rb{font-size:.42em}
+.scene.joined.pre>.stage{clip-path:inset(0 0 100% 0)}
+.uo-dark{position:absolute;inset:0;background:#1c1719;z-index:0;pointer-events:none}.uo .uo-pic{z-index:1}

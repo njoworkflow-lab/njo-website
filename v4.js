@@ -343,10 +343,8 @@ function buildBuro() {
   $('#buOffices').innerHTML = D.offices.map(o => `<div class="rv"><b>${esc(tr(o.city))}</b><span>${esc(tr(o.c))}</span><em data-tz="${o.tz}">--:--</em></div>`).join('');
 }
 function buildRebus() {
-  const ri = id => `<span class="ri">${icon(id, '')}</span>`;
-  $('#rebus').innerHTML = lang === 'ru'
-    ? `${ri('pin')} Каир<span class="ru">30.04°N 31.24°E</span> · Дубай · Доха ${ri('globe')} Эр-Рияд · Ломе · Тбилиси · Москва ${ri('anchor')} <span class="rb"><span>+7 927</span><span>882 83 27</span></span> ${ri('chat')}darina@njo<wbr>businesssolutions.com`
-    : `${ri('pin')} Cairo<span class="ru">30.04°N 31.24°E</span> · Dubai · Doha ${ri('globe')} Riyadh · Lomé · Tbilisi · Moscow ${ri('anchor')} <span class="rb"><span>+7 927</span><span>882 83 27</span></span> ${ri('chat')}darina@njo<wbr>businesssolutions.com`;
+  const ri = id => `<span class="ri">${icon(id, '')}</span>`, ru = lang === 'ru';
+  $('#rebus').innerHTML = `<span class="rl">${ri('pin')}${ru ? 'Каир · Дубай · Доха · Эр-Рияд' : 'Cairo · Dubai · Doha · Riyadh'}</span><span class="rl">${ru ? 'Ломе · Тбилиси · Москва' : 'Lomé · Tbilisi · Moscow'}${ri('globe')}</span><span class="rl sm">${ri('anchor')}<span class="rb"><span>+7 927</span><span>882 83 27</span></span>${ri('chat')}darina@njobusinesssolutions.com</span>`;
 }
 function render() {
   buildTunnel(); buildEdition(); buildCyl(); buildCards(); renderCases(); buildPassports(); buildBuro(); buildRebus(); globeTags();
@@ -428,7 +426,7 @@ function zoomXf(A, r, t, z) {
 }
 function measure() {
   vh = innerHeight;
-  scenes = $$('[data-scene]').map(el => ({el, name: el.dataset.scene, top: el.offsetTop, h: el.offsetHeight}));
+  scenes = $$('[data-scene]').map(el => ({el, name: el.dataset.scene, top: el.offsetTop, h: el.offsetHeight, join: el.classList.contains('joined')}));
   chapterEls = CHAPS.map(c => document.getElementById(c[0])?.offsetTop || 0);
   secEls = $$('main>section').map(el => ({id: el.id, top: el.offsetTop, h: el.offsetHeight}));
   for (const k in SEQ) SEQ[k].cur = -1;
@@ -492,7 +490,7 @@ const S = {
   },
   numbers(p) {
     const W = innerWidth, H = vh;
-    $('#numBg').style.transform = `scale(${(1 + seg(p, 0, .9) * .12).toFixed(4)}) translate(${(-$v.mx * 14).toFixed(1)}px,${(-$v.my * 9).toFixed(1)}px)`;
+    const nm = seg(p, 0, .08); $('#numBg').style.transform = `scale(${(1 + seg(p, 0, .9) * .12).toFixed(4)}) translate(${(-$v.mx * 14 * nm).toFixed(1)}px,${(-$v.my * 9 * nm).toFixed(1)}px)`;
     burnDraw(p);
     // clay globe rises with the offices
     const gr = eo(seg(p, .13, .24)), gx = 1 - seg(p, .44, .52);
@@ -523,7 +521,7 @@ const S = {
     ir.style.transform = `scale(${(1.25 - eo(io) * .25).toFixed(4)})`;
   },
   casebook(p) {
-    $('#cbPic').style.transform = `scale(${(1 + seg(p, 0, .7) * .06).toFixed(4)}) translate(${(-$v.mx * 10).toFixed(1)}px,${(-$v.my * 6).toFixed(1)}px)`;
+    const cm = seg(p, 0, .1); $('#cbPic').style.transform = `scale(${(1 + seg(p, 0, .7) * .06).toFixed(4)}) translate(${(-$v.mx * 10 * cm).toFixed(1)}px,${(-$v.my * 6 * cm).toFixed(1)}px)`;
     $$('#cbCards .cbc').forEach(c => {
       const t = ease(seg(p, .04 + c._d, .62 + c._d));
       c.style.opacity = t > 0 ? 1 - seg(t, .9, 1) : 0;
@@ -655,7 +653,7 @@ const S = {
     $('#uoPic').style.transform = `scale(${(1.02 + seg(p, 0, 1) * .14).toFixed(4)}) translate(${(-$v.mx * 10).toFixed(1)}px,${(-$v.my * 6).toFixed(1)}px)`;
     const w = $('#uoWord'), wo = bell(p, .1, .18, .55, .65); op(w, wo); w.style.filter = `blur(${((1 - wo) * 16).toFixed(1)}px)`;
     const l = $('#uoLine'), lo = bell(p, .16, .22, .55, .65); op(l, lo); l.style.transform = `translate(-50%,${((1 - lo) * 24).toFixed(0)}px)`;
-    op($('#uoPic'), 1 - seg(p, .78, .97));
+    op($('#uoPic'), seg(p, .02, .12) * (1 - seg(p, .78, .97))); $('#uoDark').style.opacity = 1 - seg(p, .08, .16);
   }
 };
 const NUM_NOTE = [L2('Since 2016 · Moscow, then the world', 'С 2016 · Москва, затем весь мир'), L2('Seven offices · three continents', 'Семь офисов · три континента'), L2('Strategy · brands · campaigns · production', 'Стратегия · бренды · кампании · продакшн'), L2('From car chemicals and cheese to heavy equipment', 'От автохимии и сыра до спецтехники'), L2("$1 of advertising → $200 of sales · one client's record", '$1 рекламы → $200 продаж · рекорд клиента')];
@@ -690,7 +688,7 @@ function burnCard(W, H) {
   return c;
 }
 function burnDraw(p) {
-  const cv = $('#burn'), vis = seg(p, 0, .025), thr = ease(seg(p, .06, .13)) * 1.15 - .08;
+  const cv = $('#burn'), vis = ease(seg(p, 0, .035)), thr = ease(seg(p, .07, .135)) * 1.15 - .08;
   if (vis <= 0 || thr >= 1.05) { if (cv._on) { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); cv._on = 0; } cv.style.opacity = 0; return; }
   if (!BURN.N) burnInit();
   const W = innerWidth, H = vh, d = Math.min(devicePixelRatio || 1, 1.5), key = W + 'x' + H + lang;
@@ -1065,6 +1063,7 @@ function frame(t) {
   $v.mx = lerp($v.mx, $v.tx, .08); $v.my = lerp($v.my, $v.ty, .08);
   const y = scrollY;
   scenes.forEach(s => {
+    if (s.join) s.el.classList.toggle('pre', y < s.top - 1);
     if (y + vh < s.top - vh * .3 || y > s.top + s.h + vh * .3) return;
     S[s.name]?.(clamp((y - s.top) / Math.max(1, s.h - vh)), s.el);
   });
