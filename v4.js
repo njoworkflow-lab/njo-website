@@ -257,6 +257,7 @@ const PILL = {
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 const LIGHT = ['cases', 'index', 'how', 'howBoard', 'why', 'usha', 'contact'];
+const HDBAND = ['cases', 'index', 'why'];
 const IND_D = [L2('Dealers, wholesale and the shelf. Chemicals that sell themselves once the system is right.', 'Дилеры, опт и полка. Химия, которая продаёт себя, когда выстроена система.'), L2('Rebrands, launches, stores and export. Food people pick twice.', 'Ребрендинги, запуски, магазины и экспорт. Еду, которую берут второй раз.'), L2('Doctors, shoppers and retail chains. Trust built one visit at a time.', 'Врачи, покупатели и сети. Доверие, собранное визит за визитом.'), L2('Dealer models, logistics in six countries, 30+ studios.', 'Дилерские модели, логистика в шести странах, 30+ студий.')];
 const FIELD_T = ['v01_2', 'v02_1', 'v03_1', 'v04_0', 'v05_0', 'v06_1', 'v07_2', 'v11_1', 'v12_1', 'v13_1', 'v15_2', 'v16_0', 'v19_2', 'v01_3', 'v02_3', 'v08_2', 'v11_3', 'v13_3', 'v17_0', 'v05_1', 'v07_3', 'v10_3', 'v12_0', 'v16_2'];
 const OFFICES_LL = [[31.24, 30.04], [55.27, 25.2], [51.53, 25.29], [46.68, 24.71], [1.22, 6.13], [44.79, 41.72], [37.62, 55.75]];
@@ -1089,7 +1090,7 @@ function chrome(y) {
   const a = chapterEls[ci], b = chapterEls[ci + 1] || document.body.scrollHeight - vh; $('#pillP').style.width = (clamp((y - a) / Math.max(1, b - a)) * 100).toFixed(1) + '%';
   const hy = y + 40; let sid = ''; secEls.forEach(s => { if (hy >= s.top && hy < s.top + s.h) sid = s.id; });
   if (sid !== 'os') document.body.classList.remove('os-live');
-  if (sid !== secI) { secI = sid; document.body.classList.toggle('lt', LIGHT.includes(sid)); document.body.classList.toggle('gr', sid === 'index'); }
+  if (sid !== secI) { secI = sid; document.body.classList.toggle('lt', LIGHT.includes(sid)); document.body.classList.toggle('band', HDBAND.includes(sid)); document.body.classList.toggle('gr', sid === 'index'); }
   $('#rail').classList.toggle('on', y > vh * .9 && ['edition', 'numbers', 'casebook', 'how', 'formats'].includes(sid));
   $('#pill').classList.toggle('hide', y < vh * .5);
 }

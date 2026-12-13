@@ -405,7 +405,7 @@ body.mute .rail{opacity:0!important}
 .scene.joined{margin-top:-100vh;margin-top:-100svh}
 .rip svg path{fill:#fff}.rip-paper{background:#fff}
 .hd::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 34px);background:linear-gradient(rgba(250,249,247,.94) 58%,rgba(250,249,247,0));opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
-body.lt .hd::before{opacity:1}
+body.band .hd::before{opacity:1}
 .rebus{font-size:clamp(34px,4.8vw,86px);line-height:1.12}
 .rebus .rl{display:block}
 .rebus .rl.sm{font-size:.52em;margin-top:.5em;display:flex;align-items:center;flex-wrap:wrap;gap:.3em .5em}
