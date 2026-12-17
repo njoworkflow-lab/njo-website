@@ -1,0 +1,8 @@
+# Private handover materials: never publish (brand PDFs, client videos, feedback screenshots, references)
+_private/
+# local QA output
+*.qa.jpg
+qa*.jpg
+sheet*.jpg
+.DS_Store
+__pycache__/

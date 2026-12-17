@@ -1,0 +1,347 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NJO New Journey Onward</title>
+<meta name="claude:search" content="The website of NJO Business Solutions told as one continuous voyage: a warped type tunnel, a gallery of real NJO footage flying past, a living Renaissance painting that turns into an engraving and dives through an eye into the stars, a clay globe and a curved wall of numbers, a casebook that tears open into a grid index of cases, a fisheye wall of real projects, six passports full of client stamps, a retro NJO computer desktop with folders, chat and a game, the USHA conversation and a rebus footer. English and Russian.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&family=Archivo+Black&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="v4.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M3 12h13.5"/><path d="M12.5 7l5 5-5 5"/><path d="M17.5 12v3.2a3.3 3.3 0 0 0 6.5 0" transform="translate(-2.6 0)"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/><path d="M3.5 7.5l3-3M17.5 21.5l3-3M17.5 2.5l3 3M3.5 16.5l3 3"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M21 12H6"/><path d="M10 7l-6 5 6 5"/><path d="M21 9l-2 3 2 3"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h15"/><path d="M14 7l6 5-6 5"/><path d="M3 9l2 3-2 3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M4 15c1 3.5 4.3 6 8 6s7-2.5 8-6"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6M12 6l7 6-7 6"/><path d="M21 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.5h8"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8" cy="11" r="1"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+</svg>
+
+<!-- 00 · Monolith float + Locomotive scramble -->
+<div class="intro" id="intro">
+  <button class="float-btn" id="floatBtn" type="button" aria-label="Start the journey"><span class="float-stick"></span><span class="float-ball"></span><b data-t="in_click">Click on the float</b></button>
+  <p class="intro-scr mono" id="introScr" aria-hidden="true"></p>
+  <p class="intro-count"><span id="introN">000</span><i data-t="in_proj">/ 700+ projects</i></p>
+  <p class="intro-hint mono" data-t="in_hint">Sound off · scroll or tap to enter</p>
+</div>
+
+<header class="hd" id="hd">
+  <a class="hd-logo" href="#top" aria-label="NJO home"><img src="a/njo_white.svg" alt="NJO"></a>
+  <button class="stub" id="chapBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="stub-no" id="chapNo">01</span><span class="stub-name" id="chapName">Departure</span><span class="stub-all">/ <i id="chapAll">13</i></span></button>
+  <div class="hd-r">
+    <button class="lng" id="langBtn" type="button"><b>EN</b><i>/</i><span>RU</span></button>
+    <a class="tk pk sm" href="#contact"><span data-t="nav_cta">Free demo</span><span class="tk-ic"><svg><use href="#i-hook"/></svg></span></a>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"><p class="rail-t">The New<br>J<i>o</i>urney<br>Edition</p><ol id="railList"></ol></nav>
+<div class="pill" id="pill"><img src="a/njo_white.svg" alt="" class="pill-lg"><span class="pill-t" id="pillT">We are NJO</span><i class="pill-p" id="pillP"></i><a href="#contact" class="pill-b"><span data-t="nav_cta">Free demo</span><b>+</b></a></div>
+<nav class="menu" id="menu" hidden><ol id="menuList"></ol></nav>
+<div class="cur" id="cur" aria-hidden="true"><i></i><b id="curT"></b></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="top">
+
+<!-- 01 · Leonardo tunnel → depth field of real footage -->
+<section class="scene" id="hero" data-scene="hero" style="--h:520vh">
+  <div class="stage ink-bg">
+    <div class="tun" id="tun"><div class="room" id="room">
+      <svg class="wall w-top" id="wTop" preserveAspectRatio="none"></svg><svg class="wall w-bot" id="wBot" preserveAspectRatio="none"></svg><svg class="wall w-l" id="wL" preserveAspectRatio="none"></svg><svg class="wall w-r" id="wR" preserveAspectRatio="none"></svg>
+    </div></div>
+    <div class="field" id="field"></div>
+    <div class="hero-c" id="heroC">
+      <p class="mono hero-k" data-t="h_k">NJO Business Solutions · since 2016</p>
+      <h1 class="h-leo"><span data-t="h_l1">Business is</span><br><span data-t="h_l2">an adventure</span></h1>
+      <p class="hero-sub" data-t="h_sub2">An international agency of business solutions. Strategy, technology and creativity that answer for sales.</p>
+      <div class="btns"><a class="tk cr" href="#cases"><span data-t="h_cta1">See the cases</span><span class="tk-ic"><svg><use href="#i-hook"/></svg></span></a><a class="tk ghost" href="#contact"><span data-t="nav_cta">Free demo</span><span class="tk-ic"><svg><use href="#i-hook"/></svg></span></a></div>
+    </div>
+    <p class="field-cap mono" id="fieldCap" data-t="fd_cap">700+ projects fly past. One of them is yours.</p>
+    <div class="grow" id="grow"><img src="a/v4/paint_hero.webp" alt=""></div>
+    <p class="scroll-hint" id="sHint"><span data-t="scroll">Scroll</span><i></i></p>
+  </div>
+</section>
+
+<!-- 02 · Shopify hero swap: living painting → engraving → dive through the eye -->
+<section class="scene joined" id="edition" data-scene="edition" style="--h:820vh">
+  <div class="stage ink-bg">
+    <div class="ed-zoom" id="edZoom">
+      <canvas class="seq" id="liveSeq" data-seq="a/v4/live/" data-n="49" aria-label="Renaissance painting of two flying youths reaching for each other, with a pink skateboard, paper boat and shopping bags"></canvas>
+      <img class="ed-engr" id="edEngr" src="a/v4/paint_engr.webp" alt="">
+      <img class="ed-face" id="edFace" src="a/v4/face_up.webp" alt="">
+    </div>
+    <div class="stars-tw" id="starsTw" aria-hidden="true"></div>
+    <canvas class="seq" id="diveSeq" data-seq="a/v4/dive/" data-n="73" aria-hidden="true"></canvas>
+    <div class="ed-box" id="edBox">
+      <p class="ed-title"><span data-t="ed_t1">The</span><br><span data-t="ed_t2">New J<i>o</i>urney</span><br><span data-t="ed_t3">Edition</span></p>
+      <p class="ed-sub" data-t="ed_sub">A new world of business. 700+ projects since 2016.</p>
+      <ol class="ed-list" id="edList"></ol>
+    </div>
+    <h2 class="ed-word" id="edWord"><span data-t="ed_w">Strategy</span></h2>
+    <p class="ed-line" id="edLine"><span class="sw">I</span><span data-t="ed_l">t starts with one look. The look that notices what everyone else in the market missed.</span></p>
+  </div>
+</section>
+
+<!-- 03 · Monolith act card + Neue clay globe + Leonardo curved numbers -->
+<section class="scene joined" id="numbers" data-scene="numbers" style="--h:900vh">
+  <div class="stage num-stage">
+    <img class="num-bg" id="numBg" src="a/v4/dive/073.webp" alt="">
+    <canvas class="burn" id="burn" aria-hidden="true"></canvas>
+    <div class="globe-wrap" id="globeWrap" data-cursor="Drag">
+      <canvas id="globe" aria-label="A clay globe with NJO's seven offices pinned"></canvas>
+      <div class="gtags" id="gtags"></div>
+    </div>
+    <div class="join" id="join">
+      <span class="chip-k" data-t="jn_k">Offices</span>
+      <h2 class="join-h"><span data-t="jn_h1">Join 700+ brands</span><br><span data-t="jn_h2">that went onward.</span></h2>
+      <p class="join-p" data-t="jn_p">Seven offices, 22 countries. Wherever your market is, one of us has already been there.</p>
+      <a class="tk cr sm" href="#contact"><span data-t="nav_cta">Free demo</span><span class="tk-ic"><svg><use href="#i-hook"/></svg></span></a>
+    </div>
+    <div class="cyl" id="cyl"><div class="cyl-in" id="cylIn"></div></div>
+    <p class="num-note mono" id="numNote"></p>
+    <img class="num-iris" id="numIris" src="a/v4/paint_cases.webp" alt="">
+  </div>
+</section>
+
+<!-- 04 · Shopify Agentic swap: the casebook → paper rip → Grids -->
+<section class="scene joined" id="casebook" data-scene="casebook" style="--h:420vh">
+  <div class="stage ink-bg">
+    <div class="cb-pic" id="cbPic"><img src="a/v4/paint_cases.webp" alt="Renaissance painting of a woman beside a pink casebook whose stamped cards fly up like birds"></div>
+    <div class="cb-cards" id="cbCards"></div>
+    <h2 class="ed-word cb-word" id="cbWord"><span data-t="cb_w">Cases</span></h2>
+    <p class="ed-line cb-line" id="cbLine"><span class="sw">E</span><span data-t="cb_l">very card that flies out of this book is a business that grew. Fifteen of them have receipts.</span></p>
+    <div class="rip" id="rip" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path id="ripPath"/></svg><div class="rip-paper"></div></div>
+  </div>
+</section>
+
+<!-- 05 · Grids: square kicks the letters, then the index -->
+<section class="scene joined" id="cases" data-scene="kick" style="--h:420vh">
+  <div class="stage kick-stage">
+    <div class="kick-top mono"><span data-t="kt_1">Cases</span><span data-t="kt_2">15 receipts</span></div>
+    <div class="kick" id="kick"></div>
+    <i class="kick-sq" id="kickSq"></i>
+    <div class="kick-bar" id="kickBar"></div>
+    <p class="kick-hint mono">Scroll to explore</p>
+  </div>
+</section>
+<section class="grids g4" id="index">
+  <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="g-pin"><span>CASES</span><span>2016—26</span></div>
+  <i class="g-strip" aria-hidden="true"></i>
+  <svg class="blockword" id="blockword" viewBox="0 0 100 20" preserveAspectRatio="none" aria-label="Cases"></svg>
+  <div class="g-meta">
+    <p data-t="g_m1">New Journey Onward® × Cases with receipts</p>
+    <p data-t="g_m2">Pick an industry. Every case has the number that matters, and 17 of 18 clients from this list still work with us.</p>
+    <p class="mono g-count"><span data-count="15">0</span> <i data-t="g_cases">cases</i> · <span data-count="4">0</span> <i data-t="g_inds">industries</i></p>
+  </div>
+  <ol class="toc" id="toc"></ol>
+  <div class="gcap" aria-hidden="true"><b id="gcapL">4 INDUSTRIES</b><b id="gcapR">15 CASES</b></div>
+  <div class="g-sel" id="gSel"></div>
+  <div class="g-board" id="gBoard"></div>
+  <p class="g-foot" data-t="g_foot">¹ yearly sales ÷ yearly marketing budget · ² marketing share of revenue · ³ average yearly revenue growth</p>
+</section>
+
+<!-- 06 · Garcy: fisheye wall of real work -->
+<section class="scene" id="wall" data-scene="wall" style="--h:360vh">
+  <div class="stage gw-stage" id="gwStage" data-cursor="Drag">
+    <canvas id="gw" aria-label="A curved wall of 36 real NJO productions"></canvas>
+    <div class="gw-ui">
+      <p class="mono gw-k" data-t="gc_k">[ Work wall ]</p>
+      <p class="gw-h" data-t="gc_h">Frames from NJO productions: Orangina, Juhayna, Abu Auf, Axefeel, ЧЗЭО and more. Drag in any direction.</p>
+      <p class="gw-now mono" id="gwNow">—</p>
+      <div class="gw-nav"><button type="button" class="gw-pill" id="gwBack">Back</button><button type="button" class="gw-pill on" id="gwNext">Continue</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · statue → toy world → toy box on a record -->
+<section class="scene" id="clients" data-scene="clients" style="--h:560vh">
+  <div class="stage ink-bg">
+    <div class="frame-in" id="frameIn"><div class="apaint" id="alex"><img src="a/r_alex.webp" alt="Renaissance painting: a marble youth checks a glowing pink laptop"></div></div>
+    <canvas class="seq sc-seq" id="lapSeq" data-seq="a/v4/lap/" data-n="61" aria-hidden="true"></canvas>
+    <canvas class="seq sc-seq" id="boxSeq" data-seq="a/v4/box/" data-n="61" aria-hidden="true"></canvas>
+    <p class="museum" id="museum2"><i data-t="mu2_1">Fig. 02</i> <span data-t="mu2_2">He's checking who trusts us.</span> <em data-t="mu2_3">Follow the light in the screen.</em></p>
+    <div class="cl-world" id="clWorld">
+      <p class="mono" data-t="cl_k">[ Clients ]</p>
+      <h2 class="h-serif" data-split data-t="cl_h">Brands that stay on their own.</h2>
+      <div class="cl-nums"><div><b data-cnt="17">0</b><i>/18</i><span data-t="cl_s1">clients from the deck work with us now</span></div><div><b data-cnt="5">0</b><span data-t="cl_s2">years together on average</span></div><div><b data-cnt="10">0</b><span data-t="cl_s3">years — our longest partnership</span></div></div>
+    </div>
+    <p class="museum" id="museum3"><i data-t="mu3_1">Fig. 03</i> <span data-t="mu3_2">It was never a world. It's a toy box on a record. Every market is.</span></p>
+  </div>
+</section>
+
+<!-- 08 · Shopify Retail swap: the hall of passports → six passports -->
+<section class="scene" id="passport" data-scene="passport" style="--h:1100vh">
+  <div class="stage pass-stage p4">
+    <div class="hall" id="hall"><img src="a/v4/paint_hall.webp" alt="Renaissance hall whose damask wall displays framed passports full of pink stamps"></div>
+    <h2 class="ed-word hall-word" id="hallWord"><span data-t="hl_w">Clients</span></h2>
+    <p class="ed-line hall-line" id="hallLine"><span class="sw">T</span><span data-t="hl_l">en years of entry stamps. One passport was never going to be enough.</span></p>
+    <div class="pp-copy" id="ppCopy">
+      <p class="mono" data-t="ps_k">[ Passports of trust ]</p>
+      <h2 class="h-serif"><span data-t="ps_h">Six passports. 130+ stamps.</span></h2>
+      <p class="ps-p" data-t="ps_p">Every stamp is a brand that let us into its market. Most of them never asked us to leave.</p>
+      <div class="ps-count"><b id="psN">000</b><span data-t="ps_c">stamps so far</span></div>
+      <ol class="pp-dots" id="ppDots"></ol>
+    </div>
+    <div class="pp-shelf" id="ppShelf"></div>
+  </div>
+</section>
+
+<!-- 09 · Grail totems (seven tools) -->
+<section class="scene" id="tools" data-scene="tools" style="--h:760vh">
+  <div class="stage totem-stage">
+    <div class="tot-media" id="totMedia"></div>
+    <div class="tot-light" aria-hidden="true"></div>
+    <p class="tot-note" id="totNote"></p>
+    <p class="tot-count" id="totCount">(1)</p>
+    <h2 class="tot-title" id="totTitle"></h2>
+    <p class="tot-big" data-t="tt_big">Seven tools.<br>One number: revenue.</p>
+    <div class="tot-side"><p class="tot-desc" id="totDesc"></p><div class="chips" id="chips"></div></div>
+  </div>
+</section>
+
+<!-- 10 · Neue: the paper rip, folder tabs, the app window -->
+<section class="scene" id="how" data-scene="nrip" style="--h:300vh">
+  <div class="stage nrip">
+    <div class="nr-blue" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-20 200 C 300 60, 500 420, 760 260 S 1200 40, 1480 300"/><path d="M-40 760 C 300 620, 420 880, 700 760 S 1100 560, 1480 700"/><path d="M1100 120 l40 -30 l40 40 l50 -40"/></svg></div>
+    <img class="nr-stk s1" src="a/k/sticker_fish_in_boat.webp" alt=""><img class="nr-stk s2" src="a/k/sticker_statue_david.webp" alt=""><img class="nr-stk s3" src="a/k/sticker_flamingo.webp" alt="">
+    <div class="nr-paper" id="nrPaper"><div class="nr-edge l"></div><div class="nr-edge r"></div><div class="nr-clip"><h2 class="nr-h"><span data-t="nr_1">Your next</span><br><span data-t="nr_2">project</span><br><span data-t="nr_3">starts here</span></h2></div></div>
+  </div>
+</section>
+<section class="neue n4" id="howBoard">
+  <svg class="doodles" id="doodles" viewBox="0 0 1440 1900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 300 C 200 140, 380 460, 620 270 S 1000 80, 1180 320 S 1400 560, 1480 400"/>
+    <path d="M60 1050 C 260 920, 300 1260, 560 1130 S 900 900, 1100 1110 S 1320 1380, 1500 1190"/>
+    <path d="M1180 1560 c 40 -60 120 -60 140 0 c 20 60 -80 100 -120 60 c -40 -40 20 -120 90 -110"/>
+  </svg>
+  <div class="ne-layer" id="neLayer" aria-hidden="true">
+    <img class="stk" style="--x:4%;--y:180px;--r:-8deg;--d:.6" src="a/k/sticker_fish_hooks.webp" alt="">
+    <img class="stk" style="--x:86%;--y:140px;--r:9deg;--d:1" src="a/k/sticker_pigeon.webp" alt="">
+    <span class="note n1" style="--d:.5" data-t="ne_n1">Dive in first.</span>
+    <span class="note n2" style="--d:1.1" data-t="ne_n2">One number: revenue</span>
+    <span class="pencil" style="--d:.4"></span>
+  </div>
+  <div class="ne-head">
+    <p class="ne-k" data-t="ne_k">How we work</p>
+    <h2 class="ne-h" data-split data-t="ne_h">One team for strategy, technology and creativity. Five stops from brief to growth.</h2>
+    <img class="ne-brush" src="a/k/brush_stroke_pink.webp" alt="">
+  </div>
+  <div class="folders" id="folders"></div>
+  <div class="win" id="win">
+    <div class="win-bar"><i></i><i></i><i></i><span>app.njo.business / your-project</span><b class="win-live mono">● live</b></div>
+    <div class="win-body">
+      <aside class="win-side"><p class="ws-k" data-t="ne_proj">Project</p><ol id="stops"></ol><div class="win-prog"><i id="winProg"></i></div></aside>
+      <div class="win-main">
+        <div class="win-media" id="winMedia"><img src="a/tot6.webp" alt="A porcelain octopus with brass instruments in a rowing boat"><span class="tag" data-t="ne_pm">Project manager · eight arms, all on your project</span></div>
+        <div class="win-txt"><h3 id="stopH"></h3><p id="stopP"></p></div>
+      </div>
+      <aside class="win-list"><p class="ws-k" data-t="ne_get">What we can take on</p><ul id="tasks"></ul></aside>
+    </div>
+  </div>
+  <div class="bento" id="worlds"></div>
+</section>
+
+<!-- 11 · Format: shapes you dive through -->
+<section class="scene" id="formats" data-scene="formats" style="--h:900vh">
+  <div class="stage fmt">
+    <div class="fmt-bg" id="fmtBg"></div>
+    <svg class="fmt-word" viewBox="0 0 100 18" preserveAspectRatio="none" id="fmtWord" aria-label="Format"></svg>
+    <div class="fmt-meta"><span data-t="fm_m1">Formats → three ways to start</span><span data-t="fm_m2">Start with one project, judge the result, then choose the next step.</span><span class="mono" id="fmtNo">1.1</span></div>
+    <div class="fmt-roll" id="fmtRoll" aria-hidden="true"></div>
+    <div class="fmt-cards" id="fmtCards"></div>
+    <div class="shape" id="shape"><div class="shape-grid" aria-hidden="true"></div><svg class="shape-txt" id="shapeTxt" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="shape-in" id="shapeIn"></div></div>
+    <div class="portal" id="portal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="dial" id="dial"><svg viewBox="0 0 200 200" id="dialSvg"></svg></div>
+    <div class="sym" id="sym"></div>
+  </div>
+</section>
+
+<!-- 12 · Büro principles -->
+<section class="buro" id="why">
+  <h2 class="bu-h" id="buH"></h2>
+  <div class="bu-meta"><span id="buDays">3,640 days</span><span data-t="bu_m2">Every project, one number: revenue.</span><a class="tk ink sm" href="#contact"><span data-t="bu_m3">Start a project</span><span class="tk-ic"><svg><use href="#i-hook"/></svg></span></a></div>
+  <div class="bu-ten"><b class="bu-10">10</b><span class="bu-sticker">#!@&amp;</span><b class="bu-yrs" data-t="bu_yrs">f*n years</b><div class="bu-tl"><p class="mono" data-t="bu_cl">Clients, through the years.</p><ul id="buNames"></ul></div></div>
+  <div class="bu-cols"><div class="bu-big" id="buBig"></div></div>
+  <ol class="bu-rows" id="buRows"></ol>
+  <div class="bu-offices" id="buOffices"></div>
+</section>
+
+<!-- 13 · Lama Lama: dot-matrix banner, team -->
+<section class="lama l4" id="team">
+  <div class="la-hero" id="laHero">
+    <canvas class="dots" id="dots" aria-label="Dot-matrix film made from NJO productions"></canvas>
+    <div class="la-top mono"><span class="la-face" id="laFace">:)</span><span id="laTop">BRIEF US SOMETHING SHARP</span></div>
+    <div class="la-pip" id="laPip"><video src="a/v4/pip.mp4" muted loop playsinline autoplay preload="none"></video><span class="mono">ON SET · NOW</span></div>
+    <h2 class="la-big"><span data-t="la_b_1">A business agency</span><br><span data-t="la_b_2">that goes all in</span><br><span data-t="la_b_3">or not at all.</span></h2>
+    <p class="la-p2" data-t="la_p">Thirty-plus specialists across seven offices. Strategists, researchers, designers, producers and engineers on one team, so nothing gets lost between agencies.</p>
+    <div class="la-bottom"><span class="mono">[ <b data-count="30" data-suf="+">0</b> <i data-t="la_b1">specialists</i> ]</span><span class="mono">[ <b data-count="7">0</b> <i data-t="la_b2">offices</i> ]</span><span class="mono">[ <b data-count="22">0</b> <i data-t="la_b4">countries</i> ]</span><span class="mono" data-t="la_b3">[ Since 2016 ]</span></div>
+  </div>
+  <div class="la-mq" aria-label="Clients"><div class="la-mq-in" id="laMq"></div></div>
+  <div class="la-rows" id="laRows"></div>
+</section>
+
+<!-- 14 · Shopify Online swap → zoom into the pink computer → NJO·OS -->
+<section class="scene" id="os" data-scene="os" style="--h:640vh">
+  <div class="stage os-stage">
+    <div class="os-pic" id="osPic"><img src="a/v4/paint_os.webp" alt="Renaissance painting of a man drawing at a desk beside a pink vintage computer"></div>
+    <h2 class="ed-word os-word" id="osWord"><span>NJO·OS</span></h2>
+    <p class="ed-line os-line" id="osLine"><span class="sw">C</span><span data-t="os_l">ome inside. The whole agency fits on one desktop.</span></p>
+    <div class="desk" id="desk">
+      <div class="desk-bar"><b>✿</b><span>File</span><span>Edit</span><span>View</span><span>Special</span><em id="deskClock">--:--</em></div>
+      <div class="desk-wall" aria-hidden="true"></div><div class="desk-note"><b data-t="dn_h">To do</b><span data-t="dn_1">✓ one number: revenue</span><span data-t="dn_2">✓ free demo first</span><s data-t="dn_3">chase likes</s></div>
+      <div class="desk-icons" id="deskIcons"></div>
+      <div class="desk-wins" id="deskWins"></div>
+      <p class="desk-tip mono" data-t="os_tip">Double-click anything. Scroll on to leave the computer.</p>
+    </div>
+    <div class="mac" id="mac"><img src="a/v4/pink_mac.webp" alt=""><div class="mac-eyes" id="macEyes"><i></i><i></i></div></div>
+  </div>
+</section>
+
+<!-- 15 · Sidekick swap → USHA conversation (LISA) -->
+<section class="scene joined" id="ushaOpen" data-scene="ushaOpen" style="--h:300vh">
+  <div class="stage uo"><div class="uo-dark" id="uoDark"></div>
+    <div class="uo-pic" id="uoPic"><img src="a/v4/paint_usha.webp" alt="Renaissance portrait of a masked man typing on a laptop whose lid shows two glowing eyes"></div>
+    <h2 class="ed-word uo-word" id="uoWord"><span>USHA</span></h2>
+    <p class="ed-line uo-line" id="uoLine"><span class="sw">T</span><span data-t="uo_l">he algorithm that understands algorithms. She reads the market so you can make the move.</span></p>
+  </div>
+</section>
+<section class="lisa l4" id="usha">
+  <div class="li-stage">
+    <div class="li-tv" id="liTv"><img class="li-hero" id="liHero" src="a/usha_lisa.webp" alt="USHA, a glowing pearl character with ember eyes, in a turtleneck"><div class="li-scr" id="liScr"></div></div>
+    <div class="li-chat"><p class="li-prev" id="liPrev"></p><p class="li-now" id="liNow"></p><div class="li-chips" id="liChips"></div><form class="li-form" id="liForm" hidden><input id="liIn" autocomplete="off" aria-label="Your answer"><button type="submit" class="icb" aria-label="Send"><svg><use href="#i-next"/></svg></button></form></div>
+    <p class="li-tag mono" data-t="li_tag">USHA by NJO · our own product</p>
+  </div>
+</section>
+
+<!-- 16 · Locomotive banner + rebus footer + Neutomni wordmark -->
+<section class="neut n4" id="contact">
+  <div class="loco"><video src="a/v4/heads.mp4" muted loop playsinline autoplay preload="none" poster="a/v4/head1.webp"></video><h2 class="loco-h"><span data-t="lc_1">Let's talk</span><em data-t="lc_2">before your competitor does.</em></h2></div>
+  <div class="neut-steps" id="steps"></div>
+  <div class="rebus" id="rebus"></div>
+  <div class="neut-ct">
+    <a href="https://t.me/njo_manager" target="_blank" rel="noopener"><span class="mono">Telegram</span><b>@njo_manager</b></a>
+    <a href="https://wa.me/79278828327" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+7 927 882 83 27</b></a>
+    <button type="button" class="copy" data-copy="darina@njobusinesssolutions.com"><span class="mono">E-mail · <em data-t="ct_copy">Copy</em></span><b>darina@njobusinesssolutions.com</b></button>
+    <a href="https://njobusinesssolutions.com" target="_blank" rel="noopener"><span class="mono">Web</span><b>njobusinesssolutions.com</b></a>
+  </div>
+  <div class="phys" id="phys" aria-label="NJO Onward"></div>
+  <footer class="neut-ft"><span data-t="ft_line">NJO Business Solutions · New Journey Onward · since 2016</span><span data-t="ft_rights">Client logos belong to their owners. Painted scenes are AI concept art made for this preview.</span></footer>
+</section>
+</main>
+
+<div class="cv" id="cv" hidden role="dialog" aria-modal="true" aria-label="Case"><div class="cv-in" id="cvIn"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.0/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="content.js"></script>
+<script src="v4.js"></script>
