@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJO website: the whole road</title>
+<style>
+:root{--bg:#14110f;--card:#1e1a17;--ink:#f3ebe4;--mut:#b3a79c;--line:#35302b;--pink:#EF3067;--blush:#FFE4E8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:28px 18px 90px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:700;margin:0}
+h1{font-size:clamp(28px,5.6vw,46px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(21px,3.4vw,28px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h2 small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:6px}
+section{margin-top:54px}
+p{margin:0 0 10px}.lead{color:var(--mut);max-width:64ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font-size:clamp(30px,6.4vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.02em;color:var(--blush);margin:14px 0 12px;text-wrap:balance}
+.big b{color:var(--pink)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.three figure{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.three img{display:block;width:100%;height:auto}.three figcaption{font-size:13px;color:var(--mut);padding:8px 10px}
+ol.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+ol.rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+ol.rules li:first-child{border-top:0}
+ol.rules li::before{content:counter(r);width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.rules b{display:block}ol.rules span{color:var(--mut);font-size:15px}
+.wrong{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wrong div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.wrong h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.wrong .ok h3{color:#8fd19e}.wrong .no h3{color:var(--pink)}
+.wrong ul{margin:0;padding-left:18px;font-size:15px;color:#ddd3ca}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px}
+.flow b{display:block;color:var(--pink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:15px}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chain i{color:var(--pink);font-style:normal;font-weight:800}
+.road{display:grid;gap:10px;margin-top:16px}
+.ch{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ch .no{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
+.ch .no small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8fd19e;margin-top:8px;font-weight:700}
+.ch h3{margin:0;font-size:19px}.ch .place{color:var(--mut);font-size:15px;margin:2px 0 8px}
+.ch ul{margin:0;padding-left:18px;font-size:15px;color:#ddd3ca}.ch li{margin:3px 0}
+.ch .next{margin-top:8px;font-size:13.5px;color:var(--mut)}.ch .next b{color:var(--blush)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+td,th{text-align:left;padding:10px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-top:0}
+td:first-child{font-weight:700;width:42%}
+.ask{border-color:var(--pink)}
+.ask ol{margin:8px 0 0;padding-left:20px}.ask li{margin:8px 0}
+.small{font-size:13.5px;color:var(--mut)}
+@media(max-width:720px){.three{grid-template-columns:1fr}.wrong{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.ch{grid-template-columns:44px 1fr;padding:14px}.ch .no{font-size:20px}td:first-child{width:38%}}
+</style></head><body>
+<!-- SUPERSEDED on 11 Dec 2026 by voyage.html. Kept for history only. --><main>
+
+<p class="eyebrow">NJO website · the whole road on one page</p>
+<h1>One concept, one style, one way to build every chapter</h1>
+<p class="lead">You are right. After scene two I was painting pictures without a fixed idea behind them. This page fixes the idea. Nothing new is painted until you agree with it.</p>
+
+<section>
+<h2><small>1 · The concept</small>What the whole site says</h2>
+<p class="big">We have <b>always</b> been there.</p>
+<p>The site is a walk through old paintings. In each painting, people of the past are already doing NJO's work, each with one tool of today in NJO Pink. The captain sails from painting to painting.</p>
+<p class="lead">Hidden, for those who look: it is one journey, and that is your name, New Journey Onward. Nobody is told this. The captain is somewhere small in every painting.</p>
+<p class="small">This is not a new idea. It is what your two approved scenes already are, and it is the core idea of the reference you love.</p>
+</section>
+
+<section>
+<h2><small>2 · The style</small>Five rules, read off the scenes you approved</h2>
+<div class="three">
+<figure><img src="opening.jpg" width="1200" height="675" alt="Approved opening: a captain with a fish's head rows a small boat on a sunset sea, a pink balloon above."><figcaption>Opening · approved</figcaption></figure>
+<figure><img src="approach.jpg" width="1200" height="675" alt="Approved chapter one: a marble hall at sunset with three statues: one in a blazer with an abacus, one in a painter's apron, one with a pink laptop."><figcaption>I · Approach · approved</figcaption></figure>
+<figure><img src="strategy.jpg" width="1200" height="675" alt="Approved chapter two: a candle-lit study where two men in ruffs play chess with a pink piece."><figcaption>II · Strategy · approved</figcaption></figure>
+</div>
+<div class="box"><ol class="rules">
+<li><div><b>A real place of the past, in rich oil.</b><span>A hall, a study, a workshop. Never a fantasy.</span></div></li>
+<li><div><b>Grand and calm.</b><span>A lot of air. A few full-length figures standing apart. Never a crowd, never a pile of things.</span></div></li>
+<li><div><b>The figures really do the job the chapter is about.</b><span>The strategists play chess. The analyst looks through a telescope. The figure is the service.</span></div></li>
+<li><div><b>One tool of today per figure, in NJO Pink, never used twice.</b><span>The pink laptop, the pink chess piece. It is painted seriously, as if it were normal.</span></div></li>
+<li><div><b>Only the giant chapter word and three short lines on screen.</b><span>Painted inside the scene. No sheets, no lists, no buttons.</span></div></li>
+</ol></div>
+<div class="wrong">
+<div class="ok"><h3>Why scenes I and II work</h3><ul><li>They follow all five rules.</li><li>You understand each figure in one second.</li></ul></div>
+<div class="no"><h3>What I broke after scene two</h3><ul><li><b>Riddles instead of people at work:</b> fish for services, a ship for a product. That broke rule 3.</li><li><b>Crowded pictures:</b> that broke rule 2.</li><li><b>Sheets with deck text:</b> that broke rule 5.</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2><small>3 · The build</small>Every chapter is made the same way</h2>
+<div class="flow">
+<div><b>1 · Enter</b>We arrive in the painting. The giant chapter word stands in it.</div>
+<div><b>2 · First figure</b>The camera comes close. One short line.</div>
+<div><b>3 · Second figure</b>The camera moves on. One short line.</div>
+<div><b>4 · Third figure</b>The same. Three things said, no more.</div>
+<div><b>5 · The glowing thing</b>The camera ends on one object. Its light opens the next painting.</div>
+</div>
+</section>
+
+<section>
+<h2><small>4 · The connection</small>How the paintings are joined</h2>
+<p>One thing in each painting glows, and the next painting grows out of its light. This is already built twice, and you have seen it work.</p>
+<div class="chain"><span>The captain's lantern</span><i>→</i><span>the hall</span><i>→</i><span>the pink laptop</span><i>→</i><span>the study</span><i>→</i><span>the moon in the window</span><i>→</i><span>chapter III…</span></div>
+<p class="small" style="margin-top:12px">At the very end the camera pulls back out through every painting, fast, to the sea. The captain rows on.</p>
+</section>
+
+<section>
+<h2><small>5 · The road</small>Twelve chapters, in the order of your own decks</h2>
+<p class="lead">For each chapter: the painting, the three figures and what each one says. The services follow your deck's order, one to five.</p>
+<div class="road">
+
+<div class="ch"><div class="no">0<small>Built</small></div><div><h3>Opening</h3><p class="place">The sea at sunset. The captain rows with his lantern.</p><ul><li>“Business is an adventure.” Who NJO is.</li></ul><p class="next">Opens the next: <b>the lantern</b></p></div></div>
+
+<div class="ch"><div class="no">I<small>Built</small></div><div><h3>Approach</h3><p class="place">A marble hall. Three statues.</p><ul><li>Business: numbers and market first.</li><li>Creative: an image people remember.</li><li>Technology: tools that take the routine.</li></ul><p class="next">Opens the next: <b>the pink laptop</b></p></div></div>
+
+<div class="ch"><div class="no">II<small>Built</small></div><div><h3>Strategy and analytics <span class="small">· service 1</span></h3><p class="place">A candle-lit study at night.</p><ul><li>The researcher listens: six kinds of research.</li><li>Two strategists at chess: the points of growth.</li><li>The analyst at the telescope: one number, revenue.</li></ul><p class="next">Opens the next: <b>the moon in the window</b></p></div></div>
+
+<div class="ch"><div class="no">III</div><div><h3>Product and innovation <span class="small">· service 2</span></h3><p class="place">An inventor's workshop by daylight, tall windows.</p><ul><li>The inventor at the drawing desk: new product ideas.</li><li>The apprentice lines up one product in many sizes: the range.</li><li>The cloth is pulled off before the first buyers: the launch.</li></ul><p class="next">Opens the next: <b>the new product, still without a name</b></p></div></div>
+
+<div class="ch"><div class="no">IV</div><div><h3>Branding and design <span class="small">· service 3</span></h3><p class="place">A painter's atelier in north light. Your white vase stands in it.</p><ul><li>The scribe writes the name: naming.</li><li>The painter paints the sign and its colours: identity.</li><li>The packer wraps the vase: packaging. “We will package anything.”</li></ul><p class="next">Opens the next: <b>the finished sign</b></p></div></div>
+
+<div class="ch"><div class="no">V</div><div><h3>Creative and media production <span class="small">· service 4</span></h3><p class="place">A court theatre in rehearsal.</p><ul><li>The playwright with the script: ideas and scenarios.</li><li>A portrait sitting: photo.</li><li>The troupe is filmed on stage, and your real films play there: video and campaigns.</li></ul><p class="next">Opens the next: <b>the camera's lens</b></p></div></div>
+
+<div class="ch"><div class="no">VI</div><div><h3>Digital and promotion <span class="small">· service 5</span></h3><p class="place">A market square in the morning.</p><ul><li>The town crier: content and social media of old centuries (your idea).</li><li>The bill-poster and a pink billboard: advertising (the fusion you liked).</li><li>The clerk counts who came: analytics.</li></ul><p class="next">Opens the next: <b>the billboard</b></p></div></div>
+
+<div class="ch"><div class="no">VII</div><div><h3>Technology and USHA</h3><p class="place">A clockmaker's workshop on a storm night (your laboratory idea).</p><ul><li>The masters build a thinking machine. USHA wakes up.</li><li>It analyses, plans, creates and automates: the four things your deck says.</li></ul><p class="next">Opens the next: <b>USHA's glow</b></p></div></div>
+
+<div class="ch"><div class="no">VIII</div><div><h3>Diagnosis</h3><p class="place">An old doctor's consulting room. The patient is a merchant.</p><ul><li>The doctor examines him: the eleven symptoms from your deck, in three groups.</li><li>The prescription: one team, one number.</li></ul><p class="next">Opens the next: <b>the doctor's book</b></p></div></div>
+
+<div class="ch"><div class="no">IX</div><div><h3>Cases and clients</h3><p class="place">The great library (your idea).</p><ul><li>Every book is a case. Three open in turn, the rest can be opened by the visitor.</li><li>Client names on the spines, shelved by kind of business (your idea).</li></ul><p class="next">Opens the next: <b>the globe</b></p></div></div>
+
+<div class="ch"><div class="no">X</div><div><h3>The world</h3><p class="place">A harbour of tall ships (your idea).</p><ul><li>Seven ships for seven offices.</li><li>The numbers, on a boarding pass as in your deck.</li><li>The crew: the team.</li></ul><p class="next">Opens the next: <b>the quay</b></p></div></div>
+
+<div class="ch"><div class="no">XI</div><div><h3>How we start</h3><p class="place">The same quay at dawn.</p><ul><li>A boat, a yacht, a liner: the three ways to work, your deck's own picture.</li><li>A laid table marked “Reserved”: the free demonstration.</li><li>The gangway: contact.</li></ul><p class="next">The end: <b>the captain rows on, and the camera pulls back to the sea</b></p></div></div>
+</div>
+</section>
+
+<section>
+<h2><small>6 · The content</small>Where the rest of your documents go</h2>
+<div class="box" style="padding:6px 10px 10px">
+<table>
+<tr><th>From your documents</th><th>Its place</th></tr>
+<tr><td>The five services and their details</td><td>Chapters II to VI, one figure per detail</td></tr>
+<tr><td>The seven tools</td><td>Inside the same chapters, as lines and as case books</td></tr>
+<tr><td>The 26 cases</td><td>Books in the library. A book opens inside the painting, never as a sheet over it</td></tr>
+<tr><td>About 180 client names</td><td>The spines of the books, only names with approval</td></tr>
+<tr><td>The eleven owner symptoms</td><td>The doctor's room</td></tr>
+<tr><td>The 20 myths</td><td>One small marble statue hidden in each painting. Tap it to read the myth</td></tr>
+<tr><td>Numbers, countries, offices, team</td><td>The harbour</td></tr>
+<tr><td>Five steps, three formats, free demo, contacts</td><td>The last chapter</td></tr>
+<tr><td>USHA</td><td>Chapter VII</td></tr>
+<tr><td>The work in Russia</td><td>Decided when we reach the harbour</td></tr>
+<tr><td>The brand book</td><td>Not shown. It sets the look and the voice</td></tr>
+</table></div>
+<p class="small" style="margin-top:10px">Each chapter is checked page by page against your stored documents before I call it finished.</p>
+</section>
+
+<section>
+<h2><small>7 · Honest limits</small>What this page fixes, and what it does not</h2>
+<div class="box">
+<p><b>Fixed by your yes:</b> the concept, the five rules, the way a chapter is built, the connection, and the order.</p>
+<p><b>Still open:</b> the exact figures and pink tools in chapters III to XI. They are my drafts. We settle each one when we reach it, in words first, then one picture.</p>
+<p style="margin:0"><b>One part at a time.</b> No picture of a chapter before you agree to its idea. No next chapter before the current one is right.</p>
+</div>
+</section>
+
+<section>
+<h2><small>8 · What I need from you</small>Two answers, in our chat</h2>
+<div class="box ask"><ol>
+<li><b>Is this the road?</b> Write <b>yes</b>, or what to change.</li>
+<li><b>The shipyard picture: what was wrong?</b> Write <b>idea</b>, <b>look</b>, or <b>both</b>. It tells me what to fix in the next picture.</li>
+</ol></div>
+<p class="small" style="margin-top:12px">Nothing is built and nothing is live until you say yes.</p>
+</section>
+
+</main></body></html>

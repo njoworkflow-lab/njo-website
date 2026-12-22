@@ -45,6 +45,15 @@ python3 scripts/judge.py video clip.mp4          # or: frames <folder>
 7. In clips: a morph of a subject's identity, flicker, or a cut.
 8. A layer set that cannot be separated: the subject has no clean edge, or the background behind it was never painted.
 
+## Step 2b: the two checks the owner asked for by name (11 Dec 2026)
+
+He rejected a picture for "the angle is not nice and the table angle is wrong" and asked that every generated picture be reviewed and critiqued before he sees it. Any one of these is a REJECT:
+
+9. **Broken perspective.** One eye level for the whole picture: the horizon, the floor tiles, the table top and the figures must agree. A table seen from above beside a figure seen at eye level is a fail. Compare the camera height, distance and angle with the approved frame of the neighbouring scene; a new scene keeps that straight-on, standing-eye-level view unless the plan says otherwise.
+10. **Broken light continuity.** The hour of each scene follows the scene before it: sunset, dusk, night, deep night, first light, morning. A scene never jumps (a morning window straight after a night scene is a fail). Check the hour against `control-room/OWNER-DIRECTION.md` before generating, and again on the result.
+
+Write the critique down before choosing. Look at 100% at the hands, the face, every edge of the table, and where objects touch a surface. Never show the owner a picture with a named defect and a note about it: fix it or regenerate first.
+
 ## Step 3: score sheet (100 points)
 
 | Criterion | Points | Full marks when |
