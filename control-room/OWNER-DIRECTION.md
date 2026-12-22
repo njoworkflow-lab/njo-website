@@ -4,6 +4,23 @@ Written 11 Dec 2026 from the owner's own words. If anything else in the repo dis
 
 ## 0. The method that works, and the day it was lost (11 Dec 2026). Read before making anything.
 
+### DIRECTION CHANGED TOTALLY (22 Dec 2026): READ THIS FIRST
+
+His words: "i have changed the direction totally. i have tried some with a new chat and some with codex and honestly both are not good and have alot of errors."
+
+What he will send, in this order, and what I do with each:
+1. The history of the other assistant chat (his comments, references, everything). Study it.
+2. The history of the Codex chat. Study it.
+3. His decisions: what is edited or cancelled, which references we work with, and what he likes in each reference.
+4. The final website content reviewed by his team, plus open files for the cases.
+
+Then, and only then:
+- Study all of it very deeply.
+- Research engines, skills, plugins and GitHub repos that can do this work.
+- Deep research on the most current premium styles, advanced motion and transitions, so the site looks premium, "not something cheap and home made".
+
+Until his decisions arrive: build nothing, paint nothing, spend no credits. Chapter IX's three directions (question 1/2/3) are PARKED, not answered. Everything below this section may be superseded by his new direction; do not assume the painted-stage plan still stands.
+
 ### CHAPTER IX: THE STUDIO REFUSED; THINK DEEPER, BRAINSTORM (12 Dec 2026)
 
 His words on the 1952 TV studio with the fish anchor: "let's not burn the fish idea now at all, it will be for the intro and outro. And still bro a lot of cliché, and you move too shallow and safe, and very few layers and details really. Would you focus more and go farther and give more creativity and joy. And think how we gonna connect this with the journey concept: remember we are coming from the train station and the ships mansion. Just take better time and think more, and do not think alone: make a brainstorming with crazy subagents who can review the whole trip of the website and see with us how we gonna connect it with that chapter. Do not just act like something that takes from me an idea and writes a prompt and generates it. Help me really."
