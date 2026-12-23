@@ -133,7 +133,7 @@ function sceneNumbers() {
       m.font = FONT(fsS); const wPre = f.pre ? m.measureText(f.pre).width + fs * .012 : 0, wPlus = f.plus ? m.measureText('+').width + fs * .02 : 0;
       m.font = FONT(fs); const wMain = m.measureText(f.v).width, ink = wPre + wMain + wPlus, long = (f.l[1] || '').length > 34; m.font = FONT(100); const wl = m.measureText(f.l[0].toUpperCase()).width; const bw = Math.ceil(Math.max(ink, wl / 100 * LS, long ? Hn * .98 : 0)), ox = (bw - ink) / 2;
       Object.assign(g, { bw, ch: Math.ceil(Hn + pad * 2), xPre: ox, xMain: ox + wPre, xPlus: ox + wPre + wMain + fs * .02, base: pad + A * k, baseS: pad + A * k * .4, pre: f.pre || '', main: f.v, plus: !!f.plus, col: SET[i][1] });
-      g.cv.width = Math.round(bw * d); g.cv.height = Math.round(g.ch * d); g.cv.style.cssText = `width:${bw}px;height:${g.ch}px;margin:${-pad}px 0`;
+      g.cv.width = Math.round(bw * d); g.cv.height = Math.round(g.ch * d); if (!g.sc) { g.sc = document.createElement('canvas'); g.sx = g.sc.getContext('2d'); } g.sc.width = g.cv.width; g.sc.height = g.cv.height; g.cv.style.cssText = `width:${bw}px;height:${g.ch}px;margin:${-pad}px 0`;
       const ls = LS;
       lab.style.cssText = `font-size:${ls.toFixed(1)}px;margin-top:${(Hn * .05).toFixed(1)}px`; det.style.width = bw + 'px'; b.style.width = bw + 'px';
       const da = 2 * Math.atan(bw / 2 / R) * 180 / Math.PI, gap = Hn * .17 / R * 180 / Math.PI; a += da / 2; ang.push(a);
@@ -148,7 +148,8 @@ function sceneNumbers() {
     c.font = FONT(fs); c.fillText(g.main, g.xMain, g.base);
     if (g.plus) { c.font = FONT(fsS); c.fillText('+', g.xPlus, g.baseS); }
     c.globalCompositeOperation = 'source-in';
-    if (v && v.readyState >= 2 && v.videoWidth) { const z = Math.max(g.bw / v.videoWidth, g.ch / v.videoHeight), w = v.videoWidth * z, h = v.videoHeight * z; c.drawImage(v, (g.bw - w) / 2, (g.ch - h) / 2, w, h); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = .14; }
+    if (v && v.readyState >= 2 && v.videoWidth) { const z = Math.max(g.bw / v.videoWidth, g.ch / v.videoHeight), w = v.videoWidth * z, h = v.videoHeight * z; let okf = true; try { g.sx.drawImage(v, (g.bw - w) / 2 * d, (g.ch - h) / 2 * d, w * d, h * d); } catch (e) { okf = false; }
+      if (okf) { c.drawImage(g.sc, 0, 0, g.bw, g.ch); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = .14; } }
     c.fillStyle = g.col; c.fillRect(0, 0, g.bw, g.ch); c.globalAlpha = 1;
   }
   let lastP = 0, a0 = 0, a1 = 0;
