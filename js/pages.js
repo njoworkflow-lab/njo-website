@@ -66,7 +66,7 @@ function ig(m) {
   if (/per \$1/i.test(l) || /×/.test(v)) { const a = Math.min(240, Math.round(lo)), b = Math.min(240, Math.round(hi)); return `<div class="ig">${dots(b + 1, a + 1, b - a, true)}${cap(/per \$1/i.test(l) ? `1 IN · ${txt} OUT` : `1 BEFORE · ${txt} AFTER`)}</div>`; }
   if (/\$/.test(v)) { const mul = /BN/i.test(v) ? 1e9 : /M\b/.test(v) ? 1e6 : /K\b/.test(v) ? 1e3 : 1, val = hi * mul; if (val < 1e6) return '';
     const x = Math.max(0, Math.min(1, (Math.log10(val) - 6) / 3)), w = C * S; let o = ''; for (let i = 0; i <= 30; i++) o += `<circle cx="${4 + i * (w - 8) / 30}" cy="9" r="${i % 10 === 0 ? 2.4 : 1.3}" class="u"/>`;
-    return `<div class="ig"><svg viewBox="0 0 ${w} 18" width="${w}" height="18" aria-hidden="true">${o}<rect class="mk" x="${4 + x * (w - 8) - 5}" y="4" width="10" height="10"/></svg>${cap('$1M — $1BN')}</div>`; }
+    return `<div class="ig"><svg viewBox="0 0 ${w} 18" width="${w}" height="18" aria-hidden="true">${o}<rect class="mk" x="${4 + x * (w - 8) - 5}" y="4" width="10" height="10"/></svg>${cap('$1M to $1BN')}</div>`; }
   const mul = /M\b/.test(v) ? 1e6 : /K\b/.test(v) ? 1e3 : 1, a = lo * mul, b = hi * mul; if (b < 2) return '';
   if (b <= 240) return `<div class="ig">${dots(Math.round(b), Math.round(a), Math.round(b - a))}${cap(`ONE DOT EACH`)}</div>`;
   const unit = b / 100; return `<div class="ig">${dots(100, Math.round(a / unit), Math.round((b - a) / unit))}${cap(`1 DOT = ${fmt(unit)}`)}</div>`;
@@ -78,7 +78,7 @@ function pageCases(el) {
   el.innerHTML = `
     <section class="cz-hero">
       <video class="cz-bg" autoplay muted loop playsinline poster="media/ban-cases-p.webp" src="media/ban-cases.mp4"></video>
-      <div class="cz-top mono"><span>[ CASE STUDIES · ${z2(NJO.cases.length)} ]</span><span>[ 2016 — 2026 ]</span></div>
+      <div class="cz-top mono"><span>[ CASE STUDIES · ${z2(NJO.cases.length)} ]</span><span>[ 2016 to 2026 ]</span></div>
       <h1 class="cz-h"><span>Find</span><span>your case<i class="dot"></i></span></h1>
       <div class="cz-sum"><p>Twenty-one projects, each with its numbers. Filter them by industry, by tool or by objective.</p>
         <div class="cz-count"><b>${z2(list.length)}</b><span class="mono">/ ${z2(NJO.cases.length)} SHOWN</span></div></div>
@@ -170,24 +170,61 @@ function pzReveal(el) {   // rows light up as they come into view (numbers fill 
 }
 
 /* ---------- services and tools ---------- */
+// one sign per tool, each drawn for its meaning: strategy, analytics, packaging, performance, collaborations, events, exhibitions, production, websites, audit, management (also used by the tool cards on the home page)
+const NJO_SIGNS = ['M8 56V24h14v18h18v14zM30 8h26v26H46V25L30 41l-7-7 16-16H30z', 'M8 56V36h12v20zM26 56V22h12v34zM44 56V8h12v48z', 'M32 4l24 12v32L32 60 8 48V16zM32 15.5L19.5 22 32 28.5 44.5 22zM14 26.5v17.8l14 7V33.5zM50 26.5l-14 7v17.8l14-7z', 'M6 8h52L38 32v22l-12 6V32z',
+    'M24 12a20 20 0 1 0 0 40 20 20 0 0 0 0-40zM40 12a20 20 0 1 0 0 40 20 20 0 0 0 0-40z', 'M4 16h56v10a6 6 0 0 0 0 12v10H4V38a6 6 0 0 0 0-12z', 'M10 6h44v32H36v10h10v8H18v-8h10V38H10z', 'M12 6l44 26-44 26z', 'M4 10h56v44H4zM10 24v24h44V24zM10 15h5v4h-5zM18 15h5v4h-5z',
+    'M26 4a22 22 0 0 1 17.6 35.2L60 55.6 55.6 60 39.2 43.6A22 22 0 1 1 26 4zm0 9a13 13 0 1 0 0 26 13 13 0 0 0 0-26z', 'M29 2h6v9.2a21 21 0 0 1 9.3 3.9l6.5-6.5 4.3 4.2-6.6 6.6A21 21 0 0 1 52.8 29H62v6h-9.2a21 21 0 0 1-3.9 9.3l6.6 6.5-4.3 4.3-6.5-6.6A21 21 0 0 1 35 52.8V62h-6v-9.2a21 21 0 0 1-9.3-3.9l-6.5 6.6-4.3-4.3 6.6-6.5A21 21 0 0 1 11.2 35H2v-6h9.2a21 21 0 0 1 3.9-9.3L8.5 13l4.3-4.3 6.5 6.6A21 21 0 0 1 29 11.2zM32 20a12 12 0 1 0 0 24 12 12 0 0 0 0-24z'];
+const SVC_COL = ['#ef3067', '#ffd02b', '#b06bff', '#2fe07a', '#ff7a1a'], TOOL_COL = ['#2fe07a', '#ffd02b', '#b06bff', '#ef3067', '#ff7a1a', '#3ec5ff'];   // the same colours as on the home page
+// a service line is two sentences: how the old masters did it, then how we do it. The second is the point and is marked like selected text.
+const svTwo = t => { const k = t.indexOf('. '); return k < 0 ? `<mark class="sv-b">${esc(t)}</mark>` : `<span class="sv-a">${esc(t.slice(0, k + 1))}</span> <mark class="sv-b">${esc(t.slice(k + 2))}</mark>`; };
+/* A word with its film playing inside the letters, the same idea as the key figures on the home page.
+   The letters are cut from the film, then washed with the service colour so a dark film can never make the word unreadable. */
+function filmWords(root) {
+  const items = $$('.sv-wd', root).map(w => ({ w, cv: $('canvas', w), v: $('video', w), t: w.dataset.w, col: w.dataset.c, on: false }));
+  if (!items.length) return;
+  const m = document.createElement('canvas').getContext('2d'), FONT = z => `700 ${z}px Oswald, "Arial Narrow", sans-serif`;
+  const paint = it => { if (!it.W) return; const c = it.cv.getContext('2d'), v = it.v, d = it.d;
+    c.setTransform(d, 0, 0, d, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, it.W, it.H); c.textBaseline = 'alphabetic'; c.font = FONT(it.fs);
+    let film = false;
+    if (v.readyState >= 2 && v.videoWidth) { const z = Math.max(it.W / v.videoWidth, it.H / v.videoHeight), w = v.videoWidth * z, h = v.videoHeight * z; film = true;
+      try { it.sx.drawImage(v, (it.W - w) / 2 * d, (it.H - h) / 2 * d, w * d, h * d); } catch (e) { film = false; } }
+    if (!film) { c.fillStyle = it.col; c.fillText(it.t, it.x, it.y); return; }
+    c.fillStyle = '#fff'; c.fillText(it.t, it.x, it.y); c.globalCompositeOperation = 'source-in'; c.drawImage(it.sc, 0, 0, it.W, it.H);
+    c.globalCompositeOperation = 'source-atop'; c.globalAlpha = .42; c.fillStyle = '#000'; c.fillRect(0, 0, it.W, it.H);   /* the film is held back so a bright shot cannot bleach the word to white */
+    c.globalCompositeOperation = 'screen'; c.globalAlpha = .92; c.fillStyle = it.col; c.fillText(it.t, it.x, it.y); c.globalAlpha = 1; };
+  const lay = () => items.forEach(it => { const W = it.w.clientWidth; if (!W) return; const d = Math.min(devicePixelRatio || 1, 1.5);
+    m.font = FONT(200); const mt = m.measureText(it.t), L = mt.actualBoundingBoxLeft, tw = L + mt.actualBoundingBoxRight, A = mt.actualBoundingBoxAscent, D = mt.actualBoundingBoxDescent;
+    const k = Math.min(W / tw, innerHeight * (innerWidth < 860 ? .24 : .46) / (A + D)), H = Math.ceil((A + D) * k) + 2;
+    Object.assign(it, { W: Math.ceil(tw * k) + 2, H, fs: 200 * k, x: L * k + 1, y: A * k + 1, d });
+    it.cv.width = Math.round(it.W * d); it.cv.height = Math.round(H * d); it.cv.style.cssText = `width:${it.W}px;height:${H}px`;
+    if (!it.sc) { it.sc = document.createElement('canvas'); it.sx = it.sc.getContext('2d'); } it.sc.width = it.cv.width; it.sc.height = it.cv.height; paint(it); });
+  const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(x => x.w === e.target); if (!it) return; it.on = e.isIntersecting; if (it.on) { const pl = it.v.play(); if (pl && pl.catch) pl.catch(() => {}); } else it.v.pause(); }), { rootMargin: '12% 0px' });
+  // the word is wiped in once, when it has really arrived on screen, and then stays
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.parentNode.classList.add('in'); io2.unobserve(e.target); } }), { rootMargin: '-16% 0px -16% 0px' });
+  items.forEach(it => { io.observe(it.w); io2.observe(it.w); });
+  const loop = () => { if (!items[0].cv.isConnected || root.hidden) { io.disconnect(); io2.disconnect(); removeEventListener('resize', lay); return; } items.forEach(it => it.on && paint(it)); requestAnimationFrame(loop); };
+  lay(); addEventListener('resize', lay); if (document.fonts && document.fonts.load) document.fonts.load('700 100px Oswald').then(lay).catch(() => {}); requestAnimationFrame(loop);
+}
 function pageServices(el) {
   el.innerHTML = `
     ${pzHero({ film: 'services', tag: '[ SERVICES · 05 ] [ TOOLS · 11 ]', lines: ['Services', '&amp; tools'], sum: 'Eleven tools. One number: revenue.', count: '16', countLabel: '/ 05 SERVICES · 11 TOOLS' })}
     <section class="pz-sec sv-list">
-      ${NJO.services.map((s, i) => `<article class="sv-row" style="--c:${CCOL[(i + 2) % 6]}">
-        <div class="sv-l"><h2 class="sv-word">${esc(s.word)}</h2></div>
-        <div class="sv-r"><h3>${esc(s.title)}</h3><p class="sv-line">${esc(s.line)}</p>
-          <ul class="sv-pts">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-          <div class="sv-proof"><span class="mono">[ A RESULT WE'RE PROUD OF ]</span><p>${esc(s.proof)}</p></div></div>
-        <img class="pz-gh" src="media/svc-${i + 1}.webp" alt="" loading="lazy">
+      ${NJO.services.map((s, i) => `<article class="sv-row" style="--c:${SVC_COL[i % 5]}">
+        <h3 class="sv-t">${esc(s.title)}</h3>
+        <div class="sv-wd" data-w="${esc(String(s.word).toUpperCase())}" data-c="${SVC_COL[i % 5]}"><h2>${esc(s.word)}</h2><canvas aria-hidden="true"></canvas><video muted loop playsinline preload="none" src="media/svc-${i + 1}.mp4"></video></div>
+        <div class="sv-two">
+          <p class="sv-th">${svTwo(s.line)}</p>
+          <div class="sv-do"><ol>${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+            <p class="sv-pf"><b>${TR("A result we're proud of")}</b>${esc(s.proof)}</p></div>
+        </div>
       </article>`).join('')}
       <div class="pz-cta"><a class="tk" data-tk="line" href="#cases">View all case studies</a></div>
     </section>
     <section class="pz-sec">
       ${pzHead('[ THE TOOLBOX · 11 ]', 'The eleven tools', 'Open a tool to read what is inside.')}
-      <div class="cz-list tl-list">${NJO.toolbox.map((t, i) => `<div class="tl-it" style="--c:${CCOL[i % 6]}">
+      <div class="cz-list tl-list">${NJO.toolbox.map((t, i) => `<div class="tl-it" style="--c:${TOOL_COL[i % 6]}">
         <button class="cz-row tl-row" data-cur="link" aria-expanded="false">
-          <span class="cz-no mono">${z2(i + 1)}</span><h3 class="cz-name">${esc(t[0])}</h3><span class="tl-sub">${esc(t[1])}</span><span class="cz-go tl-plus"><i></i></span>
+          <span class="tl-sg"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="${NJO_SIGNS[i % NJO_SIGNS.length]}"/></svg></span><h3 class="cz-name">${esc(t[0])}</h3><span class="tl-sub">${esc(t[1])}</span><span class="cz-go tl-plus"><i></i></span>
           <img class="cz-gh full" src="media/tool-${i + 1}.webp" alt="" loading="lazy">
         </button>
         <div class="tl-open"><div><p>${esc(t[2])}</p><em>${esc(t[3])}</em></div></div>
@@ -195,7 +232,7 @@ function pageServices(el) {
     </section>
     ${pzEnd('Not sure which<br>tool you need?', 'A free tasting session')}`;
   $$('.tl-row', el).forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('open'); $$('.tl-it.open', el).forEach(x => { x.classList.remove('open'); $('.tl-row', x).setAttribute('aria-expanded', 'false'); }); if (!was) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } });
-  pageShade(el);
+  filmWords(el); pzReveal(el); pageShade(el);
 }
 
 /* ---------- how we work ---------- */
@@ -203,10 +240,11 @@ function pageWork(el) {
   el.innerHTML = `
     ${pzHero({ film: 'work', tag: '[ HOW WE WORK · 06 STAGES ]', lines: ['How', 'we work'], sum: 'We’re great at creating beautiful visuals. But we only believe in sales figures. A clear roadmap: every stage has an accountable department, a document and a KPI.', count: '06', countLabel: '/ STAGES' })}
     <section class="pz-sec st-list">
-      ${NJO.stages.map((s, i) => `<article class="pz-st st-row" style="--c:${CCOL[i % 6]}">
+      <div class="st-rail" aria-hidden="true"><i></i></div>
+      ${NJO.stages.map((s, i) => `<article class="pz-st st-row" style="--c:${CCOL[i % 6]};--r:${[1.4, -1.1, .9, -1.5, 1.2, -.8][i % 6]}deg">
         <div class="st-n">${z2(i + 1)}</div>
-        <div class="st-b"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>
-        <dl class="st-m"><div><dt class="mono">[ LED BY ]</dt><dd>${esc(s[2])}</dd></div><div><dt class="mono">[ YOU RECEIVE ]</dt><dd>${esc(s[3])}</dd></div></dl>
+        <div class="st-b"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="st-by"><span class="mono">[ LED BY ]</span><b>${esc(s[2])}</b></div></div>
+        <div class="st-doc"><span class="mono">[ YOU RECEIVE ]</span><p>${esc(s[3])}</p><i class="st-kpi">KPI</i></div>
       </article>`).join('')}
     </section>
     <section class="pz-sec cp-story pz-story">
@@ -225,9 +263,9 @@ function pageWork(el) {
       </article>`).join('')}</div>
     </section>
     <section class="pz-sec">
-      ${pzHead('[ PRINCIPLES · 10 YEARS WITHOUT MAGIC PILLS ]', 'What we believe in', 'We’re an agency that puts business first: ten years of hands-on experience, 22 countries, 34 industries and one number in every project — revenue. We’re not magicians. We’re just very good at what we do.')}
+      ${pzHead('[ PRINCIPLES · 10 YEARS WITHOUT MAGIC PILLS ]', 'What we believe in', 'We’re an agency that puts business first: ten years of hands-on experience, 22 countries, 34 industries and one number in every project: revenue. We’re not magicians. We’re just very good at what we do.')}
       <div class="pr-list">${NJO.principles.map((p, i) => `<article class="pz-st pr-row" style="--c:${CCOL[(i + 1) % 6]}"><span class="cz-no mono">${z2(i + 1)}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join('')}</div>
-      <div class="nf"><span class="mono">[ WHO WE’RE NOT A GOOD FIT FOR ]</span><ul>${NJO.notfor.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>
+      <div class="pz-st nf"><span class="mono">[ WHO WE’RE NOT A GOOD FIT FOR ]</span><ul>${NJO.notfor.map(n => `<li><b>${TR('Visa refused')}</b>${esc(n)}</li>`).join('')}</ul></div>
     </section>
     ${pzEnd('Ten years.<br>Zero magic pills', 'Book a tasting session')}`;
   pzReveal(el); pageShade(el);

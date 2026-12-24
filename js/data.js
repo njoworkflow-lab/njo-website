@@ -204,12 +204,12 @@ Object.assign(window.NJO, {
     b2: ['Strategy for ₽0', 'Book now', "We'll review your business challenge and prepare a draft strategy free of charge"]
   },
   painGroups: [
-    ['Chaos and lack of structure', ["There's no system — everything falls on me", "I don't know where to start", "Everything is on fire, but I don't know what's causing it", "We're doing everything at once and getting nowhere", "We're growing without a plan", 'We start from scratch every month']],
-    ['Money and sales', ["We're advertising, but we're not selling", 'Our advertising budget disappears into thin air', 'Leads are getting more expensive', "We've got leads, but no sales", "We have no idea what's actually working", 'Sales have hit a ceiling', "Revenue fluctuates — we can't plan ahead"]],
+    ['Chaos and lack of structure', ["There's no system. Everything falls on me", "I don't know where to start", "Everything is on fire, but I don't know what's causing it", "We're doing everything at once and getting nowhere", "We're growing without a plan", 'We start from scratch every month']],
+    ['Money and sales', ["We're advertising, but we're not selling", 'Our advertising budget disappears into thin air', 'Leads are getting more expensive', "We've got leads, but no sales", "We have no idea what's actually working", 'Sales have hit a ceiling', "Revenue fluctuates. We can't plan ahead"]],
     ['Customers', ['Customers come but never return', 'We rely on word of mouth', 'Everything depends on a couple of major clients', "We're not attracting new customers"]],
-    ['Channels', ['Marketplaces are eating into our margins', "Retail chains won't stock our products", 'Instagram was blocked — sales fell', 'We have a website, but no enquiries', "Dealers aren't selling"]],
-    ['Brand and product', ['Nobody knows who we are', 'Competitors are undercutting us', 'Everyone looks the same — customers choose on price', 'Our brand is outdated', "We launched a new product, but it didn't take off"]],
-    ['Team and contractors', ['Five contractors, zero accountability', 'The agency reports on reach', 'We have a marketer, but no results', 'We hired three marketers — they all left', "There's no time to deal with marketing"]],
+    ['Channels', ['Marketplaces are eating into our margins', "Retail chains won't stock our products", 'Instagram was blocked. Sales fell', 'We have a website, but no enquiries', "Dealers aren't selling"]],
+    ['Brand and product', ['Nobody knows who we are', 'Competitors are undercutting us', 'Everyone looks the same. Customers choose on price', 'Our brand is outdated', "We launched a new product, but it didn't take off"]],
+    ['Team and contractors', ['Five contractors, zero accountability', 'The agency reports on reach', 'We have a marketer, but no results', 'We hired three marketers. They all left', "There's no time to deal with marketing"]],
     ['Strategy and growth', ['Our strategy is sitting in a folder', "We want to grow, but don't know in which direction", "We want to expand into the regions, but don't know how", "We want to export, but we're afraid to take the leap"]]
   ],
   wall: [

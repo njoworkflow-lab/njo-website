@@ -4,10 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NJO Business Solutions · Sales growth</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261223b">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261224a">
+<link rel="stylesheet" href="css/site.css?v=20261224a">
 <meta name="description" content="Not an ad agency. Business, technology and creative in one team, under one number in the report: revenue. Strategy, branding, production and digital in 22 countries.">
 <meta name="theme-color" content="#0d0d0e">
 <link rel="canonical" href="https://njobusinesssolutions.com/">
@@ -35,7 +33,7 @@
 <div id="cur" aria-hidden="true"><span></span></div>
 
 <header id="hd">
-  <a class="hd-logo" href="#home" data-cur="link" aria-label="NJO, home"><img src="media/logo-white.webp" alt="NJO New Journey Onward"></a>
+  <a class="hd-logo" href="#home" data-cur="link" aria-label="NJO, home"><img src="media/logo-white.svg" alt="NJO New Journey Onward"></a>
   <button class="hd-bar" id="hdBar" data-cur="link" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><b id="hdLabel">ARRIVAL</b><span class="hd-m"><u class="m-o">Menu</u><u class="m-c">Close</u><em></em></span></button>
   <div class="hd-r"><span class="mono hd-lang"><a href="#" data-lang="en" data-cur="link">EN</a> / <a href="#" data-lang="ru" data-cur="link">RU</a></span><a class="tk" data-tk="pink" href="#contact">Strategy for ₽0</a></div>
 </header>
@@ -69,7 +67,7 @@
       <div class="hero" id="heroTxt">
         <div class="pip" data-cur="film" data-film="reel"><span class="mono">[ SHOWREEL ]</span><video data-auto muted loop playsinline preload="metadata" poster="media/reel-p.webp" src="media/reel-s.mp4"></video></div>
         <div class="ar-txt">
-          
+          <p class="hero-type" id="heroType" aria-hidden="true"><span></span></p>
           <h1 class="mega">SALES<br>GROWTH<i class="dot"></i></h1>
           <div class="ar-cta">
             <div class="cta-i"><a class="tk" data-tk="pink" data-stub="Book now" href="#contact">Strategy for ₽0</a><small>We'll review your business challenge and prepare a draft strategy free of charge</small></div>
@@ -93,13 +91,14 @@
       <div class="ar-cta"><a class="tk" data-tk="pink" data-stub="View" href="#cases">All case studies</a><a class="tk" data-tk="line" href="#services">All services</a></div>
     </div>
     <div class="sx-right" id="svRight"></div>
+    <div class="ar-cta sx-cta-m"><a class="tk" data-tk="pink" data-stub="View" href="#cases">All case studies</a><a class="tk" data-tk="line" href="#services">All services</a></div>
   </section>
 
   <!-- 03 · key figures -->
   <section class="spacer" id="numbers" data-label="KEY FIGURES" style="height:430vh">
     <div class="fx" id="fxNum">
       <div class="nw-stage"><div class="nw-cyl" id="nwCyl"></div></div>
-      <div class="nw-bot"><div class="nw-rail" id="nwRail"></div><div class="mq small" id="mqCountries"></div></div>
+      <div class="nw-bot"><div class="nw-rail" id="nwRail"></div><div class="nw-cap" id="nwCap"></div></div>
     </div>
   </section>
 
@@ -109,7 +108,7 @@
     <div class="mq big" id="mqNames1"></div>
     <div class="mq big rev" id="mqNames2"></div>
     <div class="cl-rows" id="clRows"></div>
-    <div class="cl-foot"><h3>PLUS 700+ PROJECTS ACROSS 34 INDUSTRIES<i class="dot"></i></h3><div class="mq small rev" id="mqInd"></div></div>
+    <div class="cl-foot"><div class="cl-ind" id="clInd"></div><h3>PLUS 700+ PROJECTS ACROSS 34 INDUSTRIES<i class="dot"></i></h3></div>
   </section>
 
   <!-- 05 · passports -->
@@ -125,6 +124,7 @@
           <div class="ps-col"><span class="mono">[ PERIOD OF VALIDITY ]</span><div id="psVal"></div></div>
           <div class="ps-col"><span class="mono">[ PASSPORT STAMPS ]</span><div class="ps-stamps" id="psStamps"></div></div>
         </div>
+        <div class="ps-mrz" id="psMrz" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -169,15 +169,15 @@
   <!-- 11 · principles -->
   <section class="s-pr" id="principles" data-label="PRINCIPLES">
     <span class="mono">[ 10 YEARS WITHOUT MAGIC PILLS ]</span>
-    <p class="pr-big">We're an agency that puts business first: ten years of hands-on experience, 22 countries, 34 industries and one number in every project — revenue<i class="dot"></i></p>
-    <div class="mq big outline" id="mqBeliefs"></div>
+    <div class="pr-two"><ol class="pr-five" id="prFive"></ol><div class="pr-no" id="prNo"></div></div>
+    <p class="pr-big">We're an agency that puts business first: ten years of hands-on experience, 22 countries, 34 industries and one number in every project: revenue<i class="dot"></i></p>
+
   </section>
 
   <!-- 12 · team -->
-  <section class="spacer" id="teamhome" data-label="TEAM" style="height:200vh">
+  <section class="spacer" id="teamhome" data-label="TEAM" style="height:170vh">
     <div class="fx" id="fxTeam">
-      <video class="bgv" data-auto muted loop playsinline preload="metadata" src="media/bg-team.mp4"></video><div class="shade"></div>
-      <div class="pip" data-cur="film" data-film="betagran"><video data-auto muted loop playsinline preload="metadata" src="media/film-betagran.mp4"></video></div>
+      <video class="bgv" data-auto muted loop playsinline preload="metadata" poster="media/bg-team3.jpg" src="media/bg-team3.mp4"></video><div class="shade"></div>
       <div class="ar-txt">
         <h2 class="h1">THE TEAM THAT DOESN'T<br>GIVE A DAMN ABOUT<br>YOUR LIKES<i class="dot"></i></h2>
         <div class="ar-cta"><a class="tk" data-tk="line" data-stub="Meet" href="#team">The team</a></div>
@@ -213,22 +213,22 @@
   </div>
   <div class="ft-clocks mono" id="ftClocks"></div>
   <div class="ft-links mono"><a href="#cases" data-cur="link">CASES</a><a href="#services" data-cur="link">SERVICES</a><a href="#work" data-cur="link">HOW WE WORK</a><a href="#team" data-cur="link">TEAM</a><a href="#contact" data-cur="link">CONTACT</a></div>
-  <img class="ft-mark" src="media/logo-white.webp" alt="">
+  <img class="ft-mark" src="media/logo-white.svg" alt="">
 </footer>
 
 <div id="film" hidden><video controls playsinline></video><button class="mono" id="filmX" data-cur="link">[ CLOSE ]</button></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="js/data.js?v=20261223b"></script>
-<script src="js/clients.js?v=20261223b"></script>
-<script src="js/data.ru.js?v=20261223b"></script>
-<script src="js/ui.ru.js?v=20261223b"></script>
-<script src="js/lang.js?v=20261223b"></script>
-<script src="js/app.js?v=20261223b"></script>
-<script src="js/home.js?v=20261223b"></script>
-<script src="js/pages.js?v=20261223b"></script>
-<script src="js/boot.js?v=20261223b"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/data.js?v=20261224a"></script>
+<script src="js/clients.js?v=20261224a"></script>
+<script src="js/data.ru.js?v=20261224a"></script>
+<script src="js/ui.ru.js?v=20261224a"></script>
+<script src="js/lang.js?v=20261224a"></script>
+<script src="js/app.js?v=20261224a"></script>
+<script src="js/home.js?v=20261224a"></script>
+<script src="js/pages.js?v=20261224a"></script>
+<script src="js/boot.js?v=20261224a"></script>
 </body>
 </html>
