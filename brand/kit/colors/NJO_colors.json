@@ -1,0 +1,194 @@
+{
+  "INK": {
+    "name": "Ink",
+    "hex": "#1c1719",
+    "rgb": [
+      28,
+      23,
+      25
+    ],
+    "cmyk_approx": [
+      0,
+      18,
+      11,
+      89
+    ],
+    "use": "Primary dark: backgrounds, headlines on light"
+  },
+  "PINK": {
+    "name": "NJO Pink",
+    "hex": "#ef3067",
+    "rgb": [
+      239,
+      48,
+      103
+    ],
+    "cmyk_approx": [
+      0,
+      80,
+      57,
+      6
+    ],
+    "use": "Accent: plaques, key numbers, eyebrows, CTAs"
+  },
+  "PAPER": {
+    "name": "Paper",
+    "hex": "#f2eeec",
+    "rgb": [
+      242,
+      238,
+      236
+    ],
+    "cmyk_approx": [
+      0,
+      2,
+      2,
+      5
+    ],
+    "use": "Primary light background"
+  },
+  "CREAM": {
+    "name": "Cream",
+    "hex": "#f4efec",
+    "rgb": [
+      244,
+      239,
+      236
+    ],
+    "cmyk_approx": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "use": "Headlines on dark, cover plaques"
+  },
+  "CARD": {
+    "name": "Card White",
+    "hex": "#faf7f5",
+    "rgb": [
+      250,
+      247,
+      245
+    ],
+    "cmyk_approx": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "use": "Logo cards, photo frames, sticker borders"
+  },
+  "BLUSH": {
+    "name": "Blush",
+    "hex": "#f7c9d4",
+    "rgb": [
+      247,
+      201,
+      212
+    ],
+    "cmyk_approx": [
+      0,
+      19,
+      14,
+      3
+    ],
+    "use": "Status chips, secondary plaques, soft accents"
+  },
+  "DEEP": {
+    "name": "Deep Wine",
+    "hex": "#7a1032",
+    "rgb": [
+      122,
+      16,
+      50
+    ],
+    "cmyk_approx": [
+      0,
+      87,
+      59,
+      52
+    ],
+    "use": "Rare deep accent, print shadows"
+  },
+  "MUTED_DARK": {
+    "name": "Mist (text on dark)",
+    "hex": "#cfc4c8",
+    "rgb": [
+      207,
+      196,
+      200
+    ],
+    "cmyk_approx": [
+      0,
+      5,
+      3,
+      19
+    ],
+    "use": "Body text on Ink"
+  },
+  "GREY_DARK": {
+    "name": "Smoke (labels on dark)",
+    "hex": "#b8acb1",
+    "rgb": [
+      184,
+      172,
+      177
+    ],
+    "cmyk_approx": [
+      0,
+      7,
+      4,
+      28
+    ],
+    "use": "Captions, stat labels on Ink"
+  },
+  "FOOT": {
+    "name": "Ash (footnotes)",
+    "hex": "#8c7f85",
+    "rgb": [
+      140,
+      127,
+      133
+    ],
+    "cmyk_approx": [
+      0,
+      9,
+      5,
+      45
+    ],
+    "use": "Footnotes, sources"
+  },
+  "LINE_DARK": {
+    "name": "Hairline on dark",
+    "hex": "#3a3236",
+    "rgb": [
+      58,
+      50,
+      54
+    ],
+    "cmyk_approx": [
+      0,
+      14,
+      7,
+      77
+    ],
+    "use": "Dividers and card borders on Ink"
+  },
+  "MUTED_LIGHT": {
+    "name": "Graphite (text on light)",
+    "hex": "#5a4f54",
+    "rgb": [
+      90,
+      79,
+      84
+    ],
+    "cmyk_approx": [
+      0,
+      12,
+      7,
+      65
+    ],
+    "use": "Body text on Paper"
+  }
+}

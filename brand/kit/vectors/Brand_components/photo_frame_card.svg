@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540"><defs><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="24" stdDeviation="25" flood-color="#1c1719" flood-opacity="0.32"/></filter></defs><g transform="rotate(3 380 270)"><rect x="30" y="30" width="700" height="460" fill="#faf7f5" filter="url(#s)"/><rect x="46" y="46" width="668" height="428" fill="#d9d0cc"/></g></svg>
