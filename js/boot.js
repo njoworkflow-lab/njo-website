@@ -15,7 +15,8 @@
     order.forEach((i, k) => setTimeout(() => cells[i].style.opacity = 0, fast ? 0 : 60 + k * 5));
     setTimeout(() => pre.classList.add('done'), fast ? 50 : 1150);
   }
-  start();
+  // if anything fails while the site starts (a blocked file, an old browser), the curtain still opens and the page is shown without the effects
+  try { start(); } catch (e) { try { console.error(e); } catch (x) {} document.documentElement.classList.add('no-fx'); }
   if (fast) { n.textContent = '100'; open(); return; }
   const t = setInterval(() => { v = Math.min(100, v + 3 + Math.random() * 9); n.textContent = String(Math.floor(v)).padStart(3, '0'); if (v >= 100) { clearInterval(t); setTimeout(open, 180); } }, 45);
 })();

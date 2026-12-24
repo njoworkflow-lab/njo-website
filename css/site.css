@@ -490,7 +490,7 @@ h1.mega{font:800 clamp(60px,11.4vw,208px)/.84 var(--sans);letter-spacing:-.045em
 .in-card:hover .in-bg{opacity:.95;transform:scale(1.1)}
 .pg-strip video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;background:#000}
 
-/* NUMBERS · rebuilt as one system (23 Dec): figures drawn on canvas to one ink height with film inside the glyphs, labels fitted, sizes from the free height */
+/* NUMBERS · rebuilt as one system: figures drawn on canvas to one ink height with film inside the glyphs, labels fitted, sizes from the free height */
 #fxNum{background:#060607}
 #fxNum::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(244,242,241,.085) 1px,transparent 1.5px) 4px 4px/9px 9px}
 .nw-vids{position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}.nw-vids video{width:2px;height:2px}
@@ -946,3 +946,247 @@ html.lang-ru .ps-l1{padding-top:.14em;margin-top:-.14em}
 
 /* phone: the blue stamp stays inside short screens; the open menu can scroll if the screen is short */
 @media(max-width:860px){.ps-stamps{height:142px}.ps-st.s1{top:82px}#menu{overflow-y:auto;justify-content:flex-start}}
+
+/* ---------- enhancement pass 16 ---------- */
+/* the cursor never hides what it points at. Labelled states become an outlined ticket that hangs beside the pointer; a small square marks the exact point. */
+#curDot{position:fixed;left:0;top:0;z-index:151;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border:1.5px solid var(--pink);opacity:0;transition:opacity .15s}
+body.has-cur #curDot.on{opacity:1}
+#cur.is-link,#cur.is-drag{background:rgba(239,48,103,.13);box-shadow:inset 0 0 0 1.5px var(--pink)}
+#cur.is-link span,#cur.is-drag span{color:var(--pink)}
+#cur.is-link{margin:12px 0 0 12px}
+#cur.is-drag,body.cur-low #cur.is-drag{margin:16px 0 0 -32px;background:rgba(13,13,14,.5);outline:0}
+/* footer page names in pink; the big logo is now a vector file with a clean registered sign */
+.ft-links a{color:var(--pink)}.ft-links a:hover{color:var(--fg)}
+/* every industry card starts its headline on the same line, whatever its length */
+.in-card .in-tx{justify-content:flex-start;padding-top:clamp(14px,4.5vh,48px)}
+
+/* ---------- services, redesigned ---------- */
+/* computer: the text stops being a slide. The thought leads; "our way" is marked like selected text; the four steps are an index, not bullets; the proof is a stamp. */
+.sx-cta-m,.sx-m{display:none}
+.sx-left{gap:18px}
+.sx-left h2{font-size:clamp(15px,1.2vw,19px);letter-spacing:.03em;color:var(--c,var(--pink));order:-1}
+.sx-line{font:800 clamp(25px,2.45vw,40px)/1.08 var(--sans);letter-spacing:-.03em;max-width:none}
+.sx-a{display:block;font-weight:500;font-size:.56em;line-height:1.3;letter-spacing:-.01em;color:#8e8b91;margin-bottom:.55em;max-width:30ch}
+.sx-b{background:linear-gradient(var(--c,var(--pink)),var(--c,var(--pink))) 0 0/0% 100% no-repeat;color:var(--fg);padding:.02em .14em .06em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .75s cubic-bezier(.7,0,.2,1),color .25s .3s}
+.sx-line.on .sx-b{background-size:100% 100%;color:#0d0d0e}
+.sx-left ul{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;counter-reset:sx;width:100%;max-width:500px}
+.sx-left li{padding:10px 0 12px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.3;counter-increment:sx}
+.sx-left li::before{content:"0" counter(sx);position:static;display:block;width:auto;height:auto;background:none;font:500 10.5px var(--mono);letter-spacing:.1em;color:var(--c,var(--pink));margin-bottom:5px}
+.sx-proof{border:1.5px solid var(--c,var(--pink));padding:10px 14px 11px;transform:rotate(-1.3deg);transform-origin:0 50%;max-width:35ch;font-size:14.5px;line-height:1.35}
+.sx-proof b{color:var(--c,var(--pink))}
+/* phone: five tall posters. The word runs up the left edge, bottom to top, the full height; the film fills the rest with a slanted edge; each poster carries its own words. */
+@media(max-width:859px){
+  .sx-left{display:none}
+  .s-sx{padding-top:8vh}.sx-right{padding-top:0}
+  .sx-item.m{display:grid;grid-template-columns:var(--sw,96px) minmax(0,1fr);column-gap:6px;margin:0 0 7vh}
+  .sx-item.m .sx-w{height:100%;width:auto;overflow:visible}
+  .sx-item.m .sx-word{writing-mode:vertical-rl;transform:rotate(180deg);left:auto;right:0;top:auto;bottom:0;line-height:.8;font-size:100px;transform-origin:50% 50%}
+  .sx-item.m .sx-card{height:100%;border-radius:0 18px 18px 0;clip-path:polygon(30px 0,100% 0,100% 100%,0 100%)}
+  .sx-m{display:block;position:absolute;left:0;right:0;bottom:0;z-index:2;padding:70px 16px 16px 26px;background:linear-gradient(180deg,rgba(13,13,14,0),rgba(13,13,14,.8) 34%,rgba(13,13,14,.95))}
+  .sx-m h3{font:800 19px/1.05 var(--sans);letter-spacing:-.01em;text-transform:uppercase;color:var(--c);margin-bottom:9px}
+  .sx-ml{font:700 17px/1.18 var(--sans);letter-spacing:-.02em}
+  .sx-ml .sx-a{font-size:12.5px;margin-bottom:5px;color:#a5a2a8}
+  .sx-ml .sx-b{background:none;color:var(--fg);padding:0;margin:0}
+  .sx-mp{margin-top:13px;border:1.5px solid var(--c);padding:8px 10px 9px;font-size:12.5px;line-height:1.35;transform:rotate(-1.2deg);transform-origin:0 50%;color:#ecebea}
+  .sx-mp b{display:block;font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+  .sx-mb{display:flex;align-items:center;gap:9px;margin-top:14px;padding:8px 0;background:none;border:0;color:var(--fg);font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;min-height:44px}
+  .sx-mb i{position:relative;width:16px;height:16px;background:var(--c);flex:none}
+  .sx-mb i::before,.sx-mb i::after{content:"";position:absolute;left:4px;right:4px;top:7.25px;height:1.5px;background:#0d0d0e;transition:transform .3s var(--ease)}
+  .sx-mb i::after{transform:rotate(90deg)}.sx-m.open .sx-mb i::after{transform:rotate(0)}
+  .sx-mo{list-style:none;counter-reset:sm;max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+  .sx-m.open .sx-mo{max-height:260px}
+  .sx-mo li{counter-increment:sm;display:grid;grid-template-columns:26px 1fr;padding:7px 0;border-top:1px solid rgba(244,242,241,.16);font-size:13px;line-height:1.3;color:#e4e1e3}
+  .sx-mo li::before{content:"0" counter(sm);font:500 9.5px var(--mono);letter-spacing:.08em;color:var(--c);padding-top:2px}
+  .sx-cta-m{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 6vh}
+}
+
+/* ---------- enhancement batch 2: passports, countries, industries, how we work, principles ---------- */
+/* passports: one page that flows down from the headline; three columns that start on one line; larger facts and stamps; machine-readable lines at the foot */
+.ps-in{display:flex;flex-direction:column;padding:15vh var(--m) 3vh}
+.ps-pass{position:static;left:auto;right:auto;bottom:auto;margin-top:clamp(18px,4.6vh,52px);grid-template-columns:minmax(0,1fr) minmax(0,1.08fr) minmax(0,1.14fr);align-items:start}
+.ps-p{font-size:19px;line-height:1.38;max-width:31ch}
+.ps-v{padding:11px 0;gap:18px}.ps-v b{font-size:38px;min-width:158px}.ps-v span{font-size:15px;line-height:1.3}
+.ps-stamps{height:min(250px,31vh)}
+.ps-st{font-size:11.5px;max-width:280px;padding:13px 17px}.ps-st b{font-size:27px}
+.ps-st.s0{top:46px}.ps-st.s1{left:36%;top:auto;bottom:0}.ps-st.s2{left:50%}
+.ps-mrz{margin-top:auto;border-top:1px solid rgba(244,242,241,.2);padding-top:10px;font:500 13px/1.55 var(--mono);letter-spacing:.24em;color:rgba(244,242,241,.5);white-space:nowrap;overflow:hidden}
+.ps-mrz span{display:block}
+@media(max-width:860px){
+  .ps-in{padding:12.5vh var(--m) 2.4vh}
+  .ps-pass{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .ps-p{font-size:15px;max-width:none}
+  .ps-v{padding:6px 0;gap:12px}.ps-v b{font-size:23px;min-width:92px}.ps-v span{font-size:13px}
+  .ps-stamps{height:158px;margin-top:0}
+  .ps-st{font-size:10px;max-width:178px;padding:8px 10px}.ps-st b{font-size:17px}
+  .ps-st.s0{top:8px;padding:12px 15px}.ps-st.s1{left:26%;bottom:0}.ps-st.s2{left:47%;top:0}
+  .ps-mrz{font-size:8.5px;letter-spacing:.2em;padding-top:7px}
+}
+/* numbers: the countries stand still as the caption of "22 countries" */
+/* (the still caption was replaced by the passport stamps further down) */
+/* clients: the 34 industries as a still index, then the closing line large */
+.cl-ind{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;padding:6px var(--m) 40px}
+.cl-ind b{display:block;font:500 10.5px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--pink);border-top:1px solid var(--line);padding-top:10px;margin-bottom:10px;min-height:3.9em}
+.cl-ind span{display:block;font-size:13px;line-height:1.55;color:#bdbac0}
+.cl-ind span::first-letter{text-transform:uppercase}
+.cl-foot h3{font-size:clamp(26px,4.7vw,80px);line-height:.94;letter-spacing:-.04em;text-transform:uppercase;max-width:17ch;padding-bottom:9vh}
+@media(max-width:860px){.cl-ind{grid-template-columns:1fr 1fr;gap:20px 14px}.cl-ind b{min-height:0}}
+/* how we work: six papers, each with its department, its document and its KPI stamp */
+.hw-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:50px 0 40px;border-top:0}
+.hw-doc{position:relative;display:flex;flex-direction:column;min-height:262px;padding:14px 14px 16px;background:#141416;border:1px solid #2e2e33;transform:rotate(var(--r,0deg));box-shadow:0 16px 34px rgba(0,0,0,.4);will-change:transform}
+.hw-doc::before{content:"";position:absolute;right:-1px;top:-1px;border:11px solid;border-color:var(--bg) var(--bg) #2e2e33 #2e2e33}
+.hw-doc header{display:flex;flex-direction:column;gap:9px;min-height:84px;padding-right:20px;font-size:9.5px;line-height:1.45;color:var(--dim)}
+.hw-doc header b{font:700 36px/1 var(--poster);letter-spacing:0;color:var(--fg)}
+.hw-doc h3{font:800 clamp(15px,1.22vw,19px)/1.12 var(--sans);letter-spacing:-.01em;text-transform:uppercase;margin:12px 0 16px}
+.hw-doc footer{margin-top:auto;border-top:1px dashed #3d3d43;padding-top:10px}
+.hw-doc footer .mono{font-size:9.5px;color:var(--pink)}
+.hw-doc footer p{margin-top:5px;font-size:14px;line-height:1.3;color:#ecebea}
+.hw-stamp{position:absolute;right:11px;top:50%;font:700 14px/1 var(--poster);font-style:normal;letter-spacing:.1em;color:var(--pink);border:2px solid var(--pink);padding:6px 8px 5px;transform:rotate(-12deg);background:rgba(20,20,22,.72)}
+@media(max-width:860px){.hw-line{grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 30px}.hw-doc{min-height:214px}.hw-doc header{min-height:78px}}
+/* principles: five still lines, and the three refusals stamped like a refused visa; the statement closes the scene */
+.pr-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:calc(var(--g)*2.5);align-items:start;padding:20px var(--m) 7vh}
+.pr-five{list-style:none;counter-reset:pf}
+.pr-five li{counter-increment:pf;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;padding:17px 0 20px;border-top:1px solid var(--line)}
+.pr-five li::before{content:"0" counter(pf);font:500 11px var(--mono);letter-spacing:.1em;color:var(--pink);padding-top:8px}
+.pr-five h3{font:800 clamp(26px,3.2vw,54px)/.95 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+.pr-five p{grid-column:2;margin-top:8px;font-size:16px;line-height:1.36;color:#cfccd0;max-width:54ch}
+.pr-no{display:flex;flex-direction:column;gap:24px;padding-top:4px}
+.pr-no>.mono{color:var(--dim)}
+.pr-ref{max-width:410px;padding:14px 18px 16px;border:3px double var(--pink);color:var(--pink);transform:rotate(var(--r,-2deg));transform-origin:50% 50%}
+.pr-ref b{display:block;font:700 27px/1 var(--poster);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.pr-ref span{display:block;font:500 14px/1.4 var(--sans);color:#f3dde2}
+.pr-ref.r0{--r:-2.3deg}.pr-ref.r1{--r:1.5deg;margin-left:9%}.pr-ref.r2{--r:-1deg;margin-left:3%}
+.s-pr .pr-big{padding-top:0;padding-bottom:9vh}
+@media(max-width:860px){.pr-two{grid-template-columns:1fr;gap:30px}.pr-five li{grid-template-columns:34px minmax(0,1fr)}.pr-five p{font-size:14.5px}.pr-ref.r1,.pr-ref.r2{margin-left:0}.pr-ref b{font-size:22px}.pr-ref span{font-size:13px}}
+/* stamps that do not sit on each other's words; the KPI stamp sits beside the number, not on the title */
+.ps-pass{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.3fr)}
+.ps-st{font-size:11px;max-width:250px;padding:11px 15px}.ps-st b{font-size:24px}
+.ps-st.s0{left:0;top:16px;padding:18px 26px}.ps-st.s2{left:52%;top:0}.ps-st.s1{left:27%;top:auto;bottom:0}
+.hw-stamp{top:16px;right:30px}
+@media(max-width:860px){
+  .ps-pass{grid-template-columns:1fr}
+  .ps-stamps{height:164px}
+  .ps-st{font-size:9.5px;max-width:164px;padding:7px 9px}.ps-st b{font-size:15px;margin-bottom:4px}
+  .ps-st.s0{left:0;top:4px;padding:11px 14px}.ps-st.s2{left:50%;top:0}.ps-st.s1{left:22%;bottom:0}
+  .hw-stamp{top:14px;right:26px;font-size:12px;padding:5px 6px 4px}
+}
+/* tool cards: a sign with a meaning for each tool, in the same heavy black as before */
+.tl-s{flex:none;width:54px;height:54px;fill:#0d0d0e;transition:transform .5s var(--ease)}
+.tl-card:hover .tl-s{transform:rotate(-8deg) scale(1.08)}
+@media(max-width:860px){.tl-s{width:44px;height:44px}}
+/* words inside the banner (note O3): a pain is typed, selected, deleted; the headline is the answer */
+.hero-type{height:2em;margin-bottom:14px;font:500 clamp(11.5px,1.02vw,15px)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.hero-type span{display:inline-block;padding:.42em .55em .4em;margin-left:-.55em;background:linear-gradient(var(--pink),var(--pink)) 0 0/0% 100% no-repeat;transition:background-size .3s cubic-bezier(.7,0,.2,1),color .18s .08s,opacity .3s}
+.hero-type span::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:.25em;vertical-align:-.16em;background:var(--pink);animation:caret 1s steps(1) infinite}
+.hero-type.sel span{background-size:100% 100%;color:#0d0d0e}.hero-type.sel span::after{background:#0d0d0e}
+.hero-type.del span{opacity:0}
+@keyframes caret{50%{opacity:0}}
+@media(max-width:860px){.hero-type{font-size:10.5px;letter-spacing:.08em;margin-bottom:10px}}
+
+/* ---------- services text, numbers foot ---------- */
+/* services text on a computer: it starts on one fixed line under the header for every service (it used to be centred, so a long one slid up under the header);
+   the buttons stand at the foot and no longer jump; the marked line has room for its descenders; the grey thought is lighter so it reads */
+@media(min-width:860px){
+  .sx-left{justify-content:flex-start;height:min(100vh,860px);padding:clamp(120px,17.5vh,190px) 0 clamp(18px,3.4vh,40px);gap:clamp(10px,2.1vh,20px);min-height:0}   /* on a tall screen the buttons stay near the text instead of falling to the far foot */
+  .sx-left h2{font-size:clamp(15px,1.25vw,20px);letter-spacing:.04em;line-height:1.15}
+  .sx-line{font-size:clamp(22px,min(2.4vw,5vh),40px);line-height:1.22;letter-spacing:-.022em}
+  .sx-a{font-size:.6em;line-height:1.3;color:#b9b6bc;margin-bottom:.55em;max-width:34ch}
+  .sx-b{padding:.015em .16em;margin:0 -.16em}
+  .sx-left ul{flex:none}
+  .sx-left li{font-size:clamp(13px,2vh,14.5px);padding:clamp(7px,1.3vh,10px) 0 clamp(8px,1.5vh,12px);color:#e4e1e3}
+  .sx-proof{flex:none;font-size:clamp(13px,2vh,14.5px);margin-top:2px}
+  .sx-left .ar-cta{margin-top:auto;gap:10px;flex-wrap:wrap;flex:none}
+  .sx-left .tk{height:44px;font-size:11px}.sx-left .tk-b{padding:0 16px 0 15px}
+  .sx-left .tk-s.w{width:42px;padding:0}.sx-left .tk-s.w b{display:none}
+}
+/* numbers: the 22 countries as a passport page of entry stamps. Pale under every figure, inked by the figure they belong to. */
+.nw-cap{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 9px;padding:6px var(--m) 4px;min-height:0;opacity:1;transform:none;transition:none}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:37px;padding:1px 13px 0;border:1px solid currentColor;border-radius:3px;color:rgba(244,242,241,.3);transform:rotate(var(--r)) translateY(var(--y));transition:color .45s,transform .35s var(--ease)}
+.st small{display:block;color:inherit;font:500 6.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;margin-bottom:3.5px;opacity:.8;white-space:nowrap}
+.st b{display:block;color:inherit;margin:0;font:600 15.5px/1 var(--poster);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.st.gs{margin-left:16px}
+.st.g1{border-radius:50%;padding:1px 19px 0}
+.st.g2{border-radius:19px;padding:1px 16px 0}
+.st.g3{outline:1px solid currentColor;outline-offset:2px;margin-right:3px}
+.st.g3.gs{margin-left:19px}
+.st.g4{border-style:dashed;border-radius:50%;padding:1px 19px 0}
+.st:hover{color:#f4f2f1;transform:rotate(0deg) translateY(var(--y)) scale(1.08);z-index:2}
+.nw-cap[data-m=of] .st.of{color:#ff7a1f;animation:stA .5s var(--ease) backwards;animation-delay:calc(var(--i)*22ms)}
+.nw-cap[data-m=of] .st:not(.of){color:rgba(244,242,241,.2)}
+.nw-cap[data-m=all] .st{color:#ff3d86;animation:stB .5s var(--ease) backwards;animation-delay:calc(var(--i)*24ms)}
+.nw-cap[data-m=five] .st{animation:stC .5s var(--ease) backwards;animation-delay:calc(var(--i)*14ms)}
+.nw-cap[data-m=five] .st small{opacity:1}
+.nw-cap[data-m=five] .g0{color:#ff3d86}.nw-cap[data-m=five] .g1{color:#ff7a1f}.nw-cap[data-m=five] .g2{color:#3ec5ff}.nw-cap[data-m=five] .g3{color:#39e27c}.nw-cap[data-m=five] .g4{color:#ffc531}
+@keyframes stA{from{transform:rotate(calc(var(--r) - 7deg)) translateY(var(--y)) scale(1.5);opacity:0}}
+@keyframes stB{from{transform:rotate(calc(var(--r) - 7deg)) translateY(var(--y)) scale(1.5);opacity:0}}
+@keyframes stC{from{transform:rotate(calc(var(--r) + 6deg)) translateY(var(--y)) scale(1.35);opacity:0}}
+@media(max-width:760px){
+  .nw-cap{gap:6px 5px;padding:2px 14px 2px;min-height:0;grid-template-columns:none}
+  .st{height:25px;padding:0 8px}.st small{display:none}.st b{font-size:10.5px;letter-spacing:.05em}
+  .st.g1,.st.g4{padding:0 11px}.st.g2{padding:0 10px;border-radius:13px}.st.gs,.st.g3.gs{margin-left:7px}.st.g3{outline-offset:1.5px}
+}
+@media(prefers-reduced-motion:reduce){.nw-cap .st{animation:none!important}}
+
+/* ---------- inner pages, pass 2: Services and tools, How we work ---------- */
+/* section heads: the small label was removed before launch and left the headline squeezed into its narrow column (it broke into seven lines). The headline now has the wide column and its sentence sits beside it. */
+.pz-head{grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);align-items:end}
+.pz-head h2{max-width:none;text-wrap:balance}
+.pz-head p{padding-bottom:.55em;max-width:44ch}
+/* services: each one opens with its word across the page, its film inside the letters; then the thought on the left and the work on the right */
+.sv-list .sv-row{display:block;padding:8vh var(--m) 9vh;overflow:visible}
+.sv-t{font:800 clamp(15px,1.25vw,20px)/1.15 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:16px}
+.sv-wd{position:relative;line-height:0;margin-bottom:clamp(22px,4.4vh,44px)}
+.sv-wd canvas{display:block;max-width:100%;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.7,0,.2,1)}
+.sv-wd.in canvas{clip-path:inset(0 0 0 0)}
+.sv-wd video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.sv-wd h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--g);align-items:start}
+.sv-th{font:800 clamp(25px,3vw,50px)/1.22 var(--sans);letter-spacing:-.024em;max-width:17ch}
+.sv-a{display:block;font-weight:500;font-size:.5em;line-height:1.32;letter-spacing:-.01em;color:#b9b6bc;margin-bottom:.65em;max-width:30ch}
+.sv-b{background:linear-gradient(var(--c),var(--c)) 0 0/0% 100% no-repeat;color:var(--fg);padding:.015em .16em;margin:0 -.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.7,0,.2,1) .45s,color .25s .75s}
+.sv-row.in .sv-b{background-size:100% 100%;color:#0d0d0e}
+.sv-do{display:grid;row-gap:28px}
+.sv-do ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);counter-reset:sv}
+.sv-do li{counter-increment:sv;padding:14px 0 17px;border-top:1px solid var(--line);font:500 clamp(16px,1.3vw,19px)/1.3 var(--sans);color:#e7e4e6}
+.sv-do li::before{content:"0" counter(sv);display:block;font:500 11px var(--mono);letter-spacing:.1em;color:var(--c);margin-bottom:8px}
+.sv-pf{justify-self:start;border:1.5px solid var(--c);padding:13px 18px 15px;transform:rotate(-1.2deg);transform-origin:0 50%;max-width:54ch;font-size:clamp(15.5px,1.2vw,18px);line-height:1.38}
+.sv-pf b{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+/* the eleven tools: the sign of each tool stands where the hidden number left a hole */
+.tl-sg{position:relative;z-index:2;width:44px;height:44px;align-self:center}
+.tl-sg svg{display:block;width:100%;height:100%;fill:rgba(244,242,241,.4);transition:fill .3s,transform .5s var(--ease)}
+.tl-row:hover .tl-sg svg,.tl-it.open .tl-sg svg{fill:var(--c)}.tl-row:hover .tl-sg svg{transform:rotate(-8deg) scale(1.08)}
+/* how we work: the six stages are a route. A marker walks down the line as you read; each stage hands over its paper, stamped KPI when you reach it. */
+.st-list{position:relative}
+.st-rail{position:absolute;left:19px;top:0;bottom:0;width:1px;background:rgba(244,242,241,.2);z-index:1}
+.st-rail i{position:sticky;top:50vh;display:block;width:11px;height:11px;margin-left:-5px;background:var(--pink)}
+.st-row{grid-template-columns:minmax(0,2.4fr) minmax(0,5.4fr) minmax(0,4.2fr)}
+.st-by{display:grid;row-gap:7px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line);max-width:46ch}
+.st-by .mono{color:var(--dim)}.st-by b{font:500 17px/1.3 var(--sans)}
+.st-doc{position:relative;align-self:start;display:flex;flex-direction:column;min-height:176px;padding:18px 20px 20px;background:#141416;border:1px solid #2e2e33;transform:rotate(var(--r,0deg));box-shadow:0 18px 36px rgba(0,0,0,.4);margin-top:6px}
+.st-doc::before{content:"";position:absolute;right:-1px;top:-1px;border:13px solid;border-color:var(--bg) var(--bg) #2e2e33 #2e2e33}
+.st-doc .mono{color:var(--c);font-size:10.5px}
+.st-doc p{margin-top:auto;padding-top:34px;font:500 clamp(18px,1.55vw,24px)/1.22 var(--sans);letter-spacing:-.01em;max-width:22ch}
+.st-kpi{position:absolute;right:38px;top:20px;font:700 17px/1 var(--poster);font-style:normal;letter-spacing:.1em;color:var(--pink);border:2px solid var(--pink);padding:7px 10px 6px;transform:rotate(-11deg) scale(1.7);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1) .25s,opacity .2s .25s}
+.st-row.on .st-kpi{transform:rotate(-11deg) scale(1);opacity:1}
+/* the engagement models: no empty column where the hidden number was */
+.md-row{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr)}.md-row .cz-no{display:none}
+/* who we are not for: three refusals, stamped like on the home page */
+.nf{display:block}.nf .mono{display:block;margin-bottom:26px}
+.nf ul{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:22px}
+.nf li{padding:16px 20px 20px;border:1.5px solid var(--pink);font:500 clamp(16px,1.3vw,19.5px)/1.32 var(--sans);max-width:none;transform:rotate(-1.5deg) scale(1.25);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.nf li:nth-child(2){transform:rotate(1.2deg) scale(1.25);transition-delay:.14s}.nf li:nth-child(3){transform:rotate(-.7deg) scale(1.25);transition-delay:.28s}
+.nf.on li{transform:rotate(-1.5deg);opacity:1}.nf.on li:nth-child(2){transform:rotate(1.2deg)}.nf.on li:nth-child(3){transform:rotate(-.7deg)}
+.nf li::before,.nf li::after{content:none}
+.nf li b{display:block;font:700 clamp(19px,1.7vw,26px)/1 var(--poster);letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:11px}
+@media(max-width:860px){
+  .pz-head{grid-template-columns:1fr}
+  .sv-list .sv-row{padding:6vh var(--m) 7vh}
+  .sv-two{grid-template-columns:1fr;row-gap:24px}.sv-th{max-width:none}
+  .sv-do ol{grid-template-columns:1fr 1fr;column-gap:14px}.sv-do li{font-size:14.5px;padding:11px 0 13px}
+  .tl-sg{width:26px;height:26px;align-self:start;margin-top:4px}
+  .st-rail{left:7px}
+  .st-row{grid-template-columns:1fr}
+  .st-doc{min-height:132px;margin:10px 6px 0 0}.st-doc p{padding-top:22px}
+  .md-row{grid-template-columns:1fr}
+  .nf ul{grid-template-columns:1fr;padding:0 9px}.nf li{padding:13px 16px 16px}
+  .nf li,.nf li:nth-child(2),.nf li:nth-child(3){transform:rotate(-1deg) scale(1.04)}.nf.on li{transform:rotate(-1deg)}.nf.on li:nth-child(2){transform:rotate(.8deg)}.nf.on li:nth-child(3){transform:rotate(-.5deg)}   /* on a phone the stamps never reach past the edge of the screen */
+}

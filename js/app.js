@@ -31,12 +31,13 @@ addEventListener('resize', () => $$('.tk-ok').forEach(drawTicket));
 function initCursor() {
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const c = $('#cur'), t = $('span', c); document.body.classList.add('has-cur');
+  const dot = document.createElement('i'); dot.id = 'curDot'; document.body.appendChild(dot);   // the exact point, shown while the label hangs beside it
   let x = APP.mx, y = APP.my;
   addEventListener('pointermove', e => { APP.mx = e.clientX; APP.my = e.clientY; }, { passive: true });
   addEventListener('pointerdown', () => c.classList.add('is-down')); addEventListener('pointerup', () => c.classList.remove('is-down'));
-  const set = kind => { c.className = kind ? 'is-' + kind : ''; t.textContent = kind === 'link' ? '→' : kind === 'film' ? 'PLAY' : kind === 'drag' ? '← DRAG →' : ''; };
+  const set = kind => { c.className = kind ? 'is-' + kind : ''; dot.className = kind === 'link' || kind === 'drag' ? 'on' : ''; t.textContent = kind === 'link' ? '→' : kind === 'film' ? 'PLAY' : kind === 'drag' ? '← DRAG →' : ''; };
   addEventListener('pointerover', e => { const k = e.target.closest && e.target.closest('[data-cur]'); set(k ? k.getAttribute('data-cur') : (e.target.closest && e.target.closest('a,button') ? 'link' : '')); });
-  (function loop() { x = lerp(x, APP.mx, .28); y = lerp(y, APP.my, .28); c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
+  (function loop() { x = lerp(x, APP.mx, .28); y = lerp(y, APP.my, .28); c.style.transform = `translate(${x}px,${y}px)`; dot.style.transform = `translate(${APP.mx}px,${APP.my}px)`; requestAnimationFrame(loop); })();
 }
 
 /* ---------- clocks for the seven offices ---------- */
@@ -54,6 +55,10 @@ function initHeader() {
   $('#hdBar').addEventListener('click', () => toggleMenu());
   $$('#menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') { toggleMenu(false); closeFilm(); } });
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href="#home"]'); if (!a || APP.view !== 'home' || (location.hash && location.hash !== '#home')) return;
+    e.preventDefault(); toggleMenu(false); if (APP.lenis) APP.lenis.scrollTo(0, { duration: 1.1 }); else scrollTo({ top: 0, behavior: 'smooth' }); });
+  // Back closes an open film instead of leaving the page
+  addEventListener('popstate', () => { const f = $('#film'); if (f && !f.hidden) closeFilm(true); });
 }
 function toggleMenu(on) {
   const b = document.body; on = on === undefined ? !b.classList.contains('menu-open') : on;
@@ -63,8 +68,9 @@ function toggleMenu(on) {
 }
 
 /* ---------- film overlay ---------- */
-function openFilm(k) { const f = $('#film'), v = $('video', f); v.src = k.startsWith('wall/') ? `media/${k}.mp4` : `media/film-${k}.mp4`; f.hidden = false; v.play().catch(() => {}); if (APP.lenis) APP.lenis.stop(); }
-function closeFilm() { const f = $('#film'); if (f.hidden) return; const v = $('video', f); v.pause(); v.removeAttribute('src'); v.load(); f.hidden = true; if (APP.lenis) APP.lenis.start(); }
+function openFilm(k) { const f = $('#film'), v = $('video', f); v.src = k.startsWith('wall/') ? `media/${k}.mp4` : `media/film-${k}.mp4`; f.hidden = false; v.play().catch(() => {}); if (APP.lenis) APP.lenis.stop(); try { history.pushState({ i: NAV.i, film: 1 }, ''); } catch (e) {} }
+function closeFilm(fromBack) { const f = $('#film'); if (f.hidden) return; const v = $('video', f); v.pause(); v.removeAttribute('src'); v.load(); f.hidden = true; if (APP.lenis) APP.lenis.start();
+  let hs = null; try { hs = history.state; } catch (e) {} if (!fromBack && hs && hs.film) history.back(); }
 
 /* ---------- a film shown as a field of dots; the cursor turns the dots pink ---------- */
 class DotVideo {
@@ -107,20 +113,40 @@ class DotVideo {
 
 /* ---------- page switching (hash names only) ---------- */
 const VIEWS = { home: 'ARRIVAL', cases: 'CASES', services: 'SERVICES & TOOLS', work: 'HOW WE WORK', team: 'TEAM', contact: 'CONTACT' };
+const TITLES = { cases: 'Cases', services: 'Services and tools', work: 'How we work', team: 'Team', contact: 'Contact' }, BASE_TITLE = document.title;
+/* Remembering the visitor's place: every history entry gets a number and keeps its own scroll position.
+   A new page starts at the top; Back, Forward and Reload return to where the visitor was. */
+const NAV = { i: 0, max: 0, pos: {}, restoring: false };
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+try { const sv = JSON.parse(sessionStorage.getItem('njo-nav') || '{}'); NAV.pos = sv.pos || {}; NAV.max = sv.max || 0; } catch (e) {}
+function navSave() { try { sessionStorage.setItem('njo-nav', JSON.stringify({ pos: NAV.pos, max: NAV.max })); } catch (e) {} }
+function navRemember() { if (!NAV.restoring) NAV.pos[NAV.i] = Math.round(scrollY); }
+addEventListener('scroll', (() => { let t = 0; return () => { navRemember(); clearTimeout(t); t = setTimeout(navSave, 250); }; })(), { passive: true });
+addEventListener('pagehide', () => { navRemember(); navSave(); });
+function navGo(y) { if (APP.lenis) { try { APP.lenis.resize(); } catch (e) {} APP.lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y); }
 function route(first) {
   let h = (location.hash || '#home').slice(1), name = h, arg = null;
   if (h.startsWith('case-')) { name = 'case'; arg = h.slice(5); }
   if (h.startsWith('cases-')) { name = 'cases'; arg = h.slice(6); }
   if (!VIEWS[name] && name !== 'case') name = 'home';
+  let hs = null; try { hs = history.state; } catch (e) {}
+  const known = hs && typeof hs.i === 'number';
+  if (known) NAV.i = hs.i; else { NAV.max += 1; NAV.i = NAV.max; try { history.replaceState({ i: NAV.i }, ''); } catch (e) {} navSave(); }
+  const back = known ? (NAV.pos[NAV.i] || 0) : 0; NAV.restoring = true;
   APP.view = name;
   $$('.view').forEach(v => v.hidden = v.id !== 'v-' + name);
   document.body.classList.toggle('inner', name !== 'home'); document.body.classList.remove('light');
   if (name !== 'home') { renderPage(name, arg); setLabel(name === 'case' ? window.TR('CASES /') + ' ' + ((NJO.cases.find(c => c.id === arg) || {}).name || '').toUpperCase() : VIEWS[name]); }
   buildTickets(); toggleMenu(false);
-  if (APP.lenis) APP.lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0);
+  const cs = name === 'case' ? (NJO.cases.find(c => c.id === arg) || {}).name : '';
+  document.title = name === 'home' ? BASE_TITLE : (name === 'case' && cs ? cs : window.TR(TITLES[name] || 'Cases')) + ' · ' + BASE_TITLE;
+  navGo(0);
   if (window.ScrollTrigger) { ScrollTrigger.getAll().forEach(t => name === 'home' ? t.enable(false) : t.disable(false)); requestAnimationFrame(() => ScrollTrigger.refresh()); }
   if (name === 'home' && !first) setLabel('ARRIVAL');
   if (name === 'home') requestAnimationFrame(() => { dispatchEvent(new Event('resize')); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  // back to where the visitor was, once the page has its full height (it can grow for a moment while it lays itself out)
+  if (back > 0) { const again = n => { const top = document.documentElement.scrollHeight - innerHeight; navGo(Math.max(0, Math.min(back, top))); if (top < back - 4 && n > 0) setTimeout(() => again(n - 1), 140); else setTimeout(() => { NAV.restoring = false; }, 60); }; requestAnimationFrame(() => requestAnimationFrame(() => again(10))); }
+  else NAV.restoring = false;
 }
 
 /* ---------- the aquarium: a hidden film behind the dotted background; the cursor lets a little of it through ---------- */
